@@ -2374,8 +2374,8 @@ sub correct_ele { # may update $ele_corr; uses $ele_corr
     return "" if $j < 0 && $i < 0;
     my ($lat, $lon, $ele, $sec, $tim) =
       $j >= 0
-      ? ($WLAT[$j], $WLON[$j], $WELE[$j], $WTIM[$j], $WSEC[$j])
-      : ( $LAT[$i],  $LON[$i],  $ELE[$i],  $TIM[$j], $SEC[$i]);
+      ? ($WLAT[$j], $WLON[$j], $WELE[$j], $WSEC[$j], $WTIM[$j])
+      : ( $LAT[$i],  $LON[$i],  $ELE[$i],  $SEC[$i], $TIM[$i]);
     return "" if $ele eq "";
     my $prev_i = PREV($i);
     $ele_corr = neg_geoid_height($lat, $lon, $ele, $tim) if ($j >= 0 || !defined $prev_i || defined $SEC[$prev_i]) ;
