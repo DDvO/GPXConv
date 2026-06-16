@@ -247,8 +247,8 @@ my $num_pruned_exts  = 0;
 
 # trackpoint data from regular infile(s), followed by data from alternative input
 # array with doubly linked list structure for efficient element insertion and deletion
-my @PREV; # index of point before (initially current index - 1)
-my @NEXT; # index of point after  (initially current index + 1)
+my @PREV; # index of point before (initially current index - 1), otherwise undef
+my @NEXT; # index of point after  (initially current index + 1), otherwise undef
 sub PREV { return defined $_[0] ? $PREV[$_[0]] : undef; }
 sub NEXT { return defined $_[0] ? $NEXT[$_[0]] : undef; }
 my @TXT; # text (containing trkpt output) to prepend when printing
@@ -2082,9 +2082,8 @@ sub push_phase {
     my $max__spd       = 0;
     my $max__spd_index;
 
-    my $i = NEXT($start_index);
-    for (my $prev_i = PREV($i);
-         $i <= $end_index;
+    for (my $prev_i = $start_index, my $i = NEXT($start_index);
+         defined $i;
          $prev_i = $i, $i = NEXT($i)) {
         # check_PREV_NEXT($i);
         $dist += $DIS[$i];
@@ -2094,6 +2093,7 @@ sub push_phase {
         $spd_ = $SPD[$i];
         ($max_rate, $max_rate_index) = ($rate, $i) if $rate ne "" && ($diff_ele >= 0 ? $rate > $max_rate : $rate < $max_rate);
         ($max__spd, $max__spd_index) = ($spd_, $i) if $spd_ ne "" && $spd_ > $max__spd;
+        last if $i == $end_index;
     }
     my $avg_spd  = $duration ? $dist / $duration : "";
     my $avg_rate = rate($diff_ele, $duration);
