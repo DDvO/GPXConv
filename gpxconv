@@ -1962,25 +1962,20 @@ check_waypoints();
 ## smoothen trackpoints
 
 # smoothen each point, by weightened average with (smoothened) previous point and (original) next point
-sub average {
-
+sub smoothen {
     sub weight {
         #   my $d = 1.5*$avg_timediff; # max dist of influence
         #   return max(0, ($d-$_[0])/$d);
         return 1 / (1 + $_[0] / $avg_timediff);
     }
-    my $x1 = $_[0];
-    my $x  = $_[1];
-    my $x2 = $_[2];
-    my $diff_time1 = $_[3];
-    my $diff_time2 = $_[4];
+sub average {
+        my ($x1, $x, $x2, $dt1, $dt2) = @_;
+        my $w1 = weight($dt1);
+        my $w2 = weight($dt2);
+        return ($x1 * $w1 + $x + $x2 * $w2)
+            /  (      $w1 +  1 +       $w2);
+    }
 
-    #return $x;
-    return ($x1 * weight($diff_time1) + $x + $x2 * weight($diff_time2)) /
-      (weight($diff_time1) + 1 + weight($diff_time2));
-}
-
-if ($smoothing) {
     my $pending_recalculation = 0;
     my ($prev_i, $i, $next_i);
     for ($i = $PART_START_INDEX[$all]; defined $i && defined $next_i; $prev_i = $i, $i = $next_i) {
@@ -2010,6 +2005,7 @@ if ($smoothing) {
     }
     recalculate_all($i) if $pending_recalculation;
 }
+smoothen() if $smoothing;
 
 ## perform general statistics, optionally also for parts (segements or days)
 ## with optional ascent/descent phase analysis and optional energy calculation
