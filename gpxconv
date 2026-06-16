@@ -1085,7 +1085,7 @@ sub read_tracks
     while ($_ = ($merge ? <M> : <>)) {
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
         push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
-        $num_pruned_cmts  += s#[ \t]*<cmts>.*?</cmt>\n?##sg              if $prune_cmts;
+        $num_pruned_cmts  += s#[ \t]*<cmt>.*?</cmt>\n?##sg               if $prune_cmts;
         $num_pruned_descs += s#[ \t]*<desc>.+?</desc>\n?##sg             if PRUNE_DESCS;
         $num_pruned_links += s#[ \t]*<link.*?>.+?</link>\n?##sg          if PRUNE_LINKS;
         $num_pruned_exts  += s#[ \t]*<extensions>.*?</extensions>\n?##sg if $prune_exts;
