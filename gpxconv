@@ -1978,10 +1978,12 @@ sub average {
 
     my $pending_recalculation = 0;
     my ($prev_i, $i, $next_i);
-    for ($i = $PART_START_INDEX[$all]; defined $i && defined $next_i; $prev_i = $i, $i = $next_i) {
+    for ($prev_i = $PART_START_INDEX[$all], $i = NEXT($prev_i);
+         defined $prev_i && defined $i;
+         $prev_i = $i, $i = $next_i) {
         # check_PREV_NEXT($i);
         $next_i = NEXT($i);
-        next if !defined $prev_i;
+        last unless defined $next_i;
 
         my $sec = $SEC[$i];
         my $diff_time1 = diff_defined($sec, $SEC[$prev_i]);
