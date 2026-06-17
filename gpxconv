@@ -1071,7 +1071,7 @@ sub read_tracks
     my $time_gap_length = 0;
 
     $/ = "<trkpt ";
-    open M, $merge || abort("FATAL: cannot open alternative GPX source file $merge: $.") if $merge;
+    (open M, $merge) || abort("FATAL: cannot open alternative GPX source file $merge: $.") if $merge;
 
     my $state = 0;
     my ($prev_lat, $prev_lon, $prev_ele, $prev_sec, $prev_dis);
@@ -2333,7 +2333,7 @@ sub neg_geoid_height { # potentially $updates $found_corr and $ele_corr
     (my $fh, my $tmp_GeoidEval) = tempfile();
     system "wget --quiet -O $tmp_GeoidEval "
       . "http://geographiclib.sourceforge.net/cgi-bin/GeoidEval?input=$lat+$lon";
-    open G, $tmp_GeoidEval || abort("FATAL: cannot open geoid data file $tmp_GeoidEval: $.");
+    (open G, $tmp_GeoidEval) || abort("FATAL: cannot open geoid data file $tmp_GeoidEval: $.");
 
     while (<G>) {
         if (m#EGM84</a>\s*=\s*<font.*?>\s*(-?[\.\d]+)\s*</font>#i) {
