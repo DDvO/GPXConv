@@ -232,7 +232,6 @@ my $num_removed_min_angle = 0;
 my $num_points_output = 0;
 my $ele_corr         = DEFAULT_ELE_CORRECTION;
 my $smoothing        = ENABLE_SMOOTHING;
-my $num_smoothened   = 0;
 my $phases           = ANALYZE_PHASES;
 my $weight;
 my $prune_wpts       = PRUNE_WPTS;
@@ -1961,6 +1960,8 @@ check_waypoints();
 
 ## smoothen trackpoints
 
+my $num_smoothening_candidates = 0 if $smoothing;
+my $num_smoothened             = 0 if $smoothing;
 # smoothen each point, by weightened average with (smoothened) previous point and (original) next point
 sub smoothen {
     sub weight {
@@ -1990,6 +1991,7 @@ sub average {
         my $diff_time2 = diff_defined($SEC[$next_i], $sec);
         if (defined $diff_time1 && defined $diff_time2 && !$SEG[$i] && !$SEG[$next_i] # && $section($i) && !section($next_i)
             && max($diff_time1, $diff_time2) <= SMOOTHING_MAX_GAP) {
+            $num_smoothening_candidates++;
             my ($prev_ele, $ele, $next_ele) = ($ELE[$prev_i], $ELE[$i], $ELE[$next_i]);
             my ($old_lat, $old_lon) = ($LAT[$i], $LON[$i]);
             $LAT[$i] = average($LAT[$prev_i], $LAT[$i], $LAT[$next_i], $diff_time1, $diff_time2);
@@ -1998,8 +2000,14 @@ sub average {
                 if $prev_ele ne "" && $ele ne "" && $next_ele ne "";
             recalculate_all($i, $old_lat == $LAT[$i] && $old_lon == $LON[$i] ? $i : undef);
             $pending_recalculation = 1;
-            # individiual points are not marked as smoothened; this is done globally
-            $num_smoothened++;
+            # individiual points are not marked as smoothened
+            # only the total number of effectively smoothened point is reported
+            if (int(0.5 + ($old_lat - $LAT[$i])/10000) ||
+                int(0.5 + ($old_lon - $LON[$i])/10000) ||
+                int(0.5 + ($ele     - $ELE[$i])      )) {
+                debug_log "smoothened point $i at $TIM[$i]: lat $old_lat -> $LAT[$i], lon $old_lon -> $LON[$i], ele $ele -> $ELE[$i], avg_timediff = $avg_timediff";
+                $num_smoothened++;
+            }
         } elsif ($pending_recalculation) {
             recalculate_all($i);
             $pending_recalculation = 0;
@@ -2796,7 +2804,7 @@ $final_text .= points($num_removals_loss )." ignored due to descent rate more th
 $final_text .= points($num_removals_diff )." ignored due to time difference less than $MIN_TIMEDIFF sec\n"        if $num_removals_diff;
 $final_text .= plural($num_ext_below, "extension element")." with name '$min_ext' and value below $min_ext_limit pruned\n" if $min_ext;
 $final_text .= plural($num_ext_above, "extension element")." with name '$max_ext' and value above $max_ext_limit pruned\n" if $max_ext;
-$final_text .= points($num_smoothened)." being at most ${ \SMOOTHING_MAX_GAP } seconds apart smoothened\n" if $smoothing;
+$final_text .= "$num_smoothened of ".points($num_smoothening_candidates)." being up to ${ \SMOOTHING_MAX_GAP } seconds apart smoothened\n" if $smoothing;
 $final_text .= points($num_inserted_trkpts)." inserted ".(INSERT_SEGMENT ? "and ".points($num_duplicated_trkpts)." duplicated " : "").
     "due to time gaps > ".INSERTION_MAX_GAP." seconds\n" if $insert_points;
 
