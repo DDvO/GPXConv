@@ -8,12 +8,12 @@
 <cmt>
 GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: start
-At lat,lon,ele = 0.16000,0.00000,4 time = 2001-01-01T11:02:00Z: max speed        =    67 km/h
+At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max speed        =    67 km/h
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: min altitude     =     1 m
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: max altitude     =     9 m
-At lat,lon,ele = 0.14000,0.00000,6 time = 2001-01-01T11:04:00Z: max rolling average  ascent (slope) =  0 degrees
+At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max rolling average  ascent (slope) =  0 degrees
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: max rolling average descent (slope) = none
-At lat,lon,ele = 0.17000,0.00000,3 time = 2001-01-01T11:01:00Z: max  ascent rate =   +60 m/h at 67 km/h
+At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max  ascent rate =  +128 m/h at 67 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: max descent rate =     0 m/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: end
 total length               = 8.891 km
@@ -22,6 +22,7 @@ total moving time          = 0:06:00 h
 total average moving speed = 66.7 km/h
 1 section merged from alternative input
 7 merged points
+1 of 5 points being up to 60 seconds apart smoothened
 3 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end
@@ -34,7 +35,7 @@ GPXConv statistics end
 <trkpt lat="0.16000" lon="0.00000"><ele>4</ele><time>2001-01-01T11:02:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
 <trkpt lat="0.15000" lon="0.00000"><ele>5</ele><time>2001-01-01T11:03:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
 <trkpt lat="0.14000" lon="0.00000"><ele>6</ele><time>2001-01-01T11:04:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
-<trkpt lat="0.13000" lon="0.00000"><ele>7</ele><time>2001-01-01T11:05:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
+<trkpt lat="0.13000" lon="0.00000"><ele>6</ele><time>2001-01-01T11:05:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
 <trkpt lat="0.12000" lon="0.00000"><ele>8</ele><time>2001-01-01T11:06:00Z</time><src>computed speed</src><extensions><speed>67</speed></extensions></trkpt>
 <trkpt lat="0.11667" lon="0.00000"><ele>8</ele><time>2001-01-01T11:27:20Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
 <trkpt lat="0.11333" lon="0.00000"><ele>9</ele><time>2001-01-01T11:48:40Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
