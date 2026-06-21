@@ -17,7 +17,7 @@ At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: min altitude    
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: max altitude     =     9 m
 At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max rolling average  ascent (slope) =  0 degrees
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: max rolling average descent (slope) = none
-At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max  ascent rate =  +120 m/h at 67 km/h
+At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max  ascent rate =  +100 m/h at 67 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: max descent rate =     0 m/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: end
 total length               = 8.891 km
@@ -26,7 +26,7 @@ total moving time          = 0:06:00 h
 total average moving speed = 66.7 km/h
 1 section merged from alternative input
 7 merged points
-1 of 5 points being up to 60 seconds apart smoothened
+2 of 5 points being up to 60 seconds apart smoothened
 3 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end
