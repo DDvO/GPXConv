@@ -39,6 +39,7 @@ total length               = 1.128 km
 gross duration             = 1:00:00 h
 total moving time          = 0:01:52 h
 total average moving speed = 36.3 km/h
+average deviation between recorded and computed speed (for points up to 2 seconds apart) = 40 %
 1 point ignored due to altitude less than -450 m
 1 point ignored due to direction change out of range -170..+170 degrees
 3 points ignored due to speed out of range 0..200 km/h
@@ -64,7 +65,7 @@ GPXConv statistics end
 <trkpt lat="0.00000" lon="1.00000"><ele>  45</ele><time>1970-01-01T00:45:00Z</time><cmt>2 previous points ignored; test for correct recalculation by remove_trkpt; segment moving time 10 sec</cmt></trkpt>
 <trkpt lat="0.00040" lon="1.00000"><ele>  15</ele><time>1970-01-01T00:45:06Z</time><cmt>2 previous points ignored; max descent rate = -18000 at 32 km/h</cmt><src>computed speed</src><extensions><speed> 32</speed></extensions></trkpt>
 <trkpt lat="0.00070" lon="1.00000"><ele>  15</ele><time>1970-01-01T00:45:08Z</time><cmt>max speed = 60 km/h</cmt><src>computed speed</src><extensions><speed> 60</speed></extensions></trkpt>
-<trkpt lat="0.00070" lon="0.99970"><ele>  15</ele><time>1970-01-01T00:45:10Z</time><cmt>max speed = 60 km/h</cmt><src>computed speed</src><extensions><speed> 60</speed></extensions></trkpt>
+<trkpt lat="0.00070" lon="0.99970"><ele>  15</ele><time>1970-01-01T00:45:10Z</time><cmt>computed speed = 60 km/h</cmt><extensions><speed> 40</speed></extensions></trkpt>
 </trkseg>
 <trkseg>
 <trkpt lat="0.00000" lon="1.00000"><ele>  90</ele><time>1970-01-01T00:48:00Z</time><cmt>segment moving time 22 sec</cmt></trkpt>

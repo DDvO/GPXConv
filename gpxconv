@@ -1801,11 +1801,13 @@ sub sanitize
 
             if (!section($i) && # not at merge start/pause
                 !($FLG[$i] & COMPUTED_SPEED)) { # not already computed speed (due to interpolation of missing time)
+                # debug "$tim: speed $spd vs. computed. $comp_spd timediff=$timediff";
                 if ($comp_spd ne "" && $spd ne "" && $timediff ne "" && $timediff <= MAX_TIMEDIFF_RECORDED_SPEED) {
                     my $spd_diff = abs($comp_spd - $spd);
                     $spd_prec_len = max($spd_prec_len, length(spd_str($spd_diff))); # used only for spd_string
                     $sum_speed_deviation += $spd_diff;
                     $sum_speed += $comp_spd + $spd; # will later divide by 2 for average;
+                    # debug "$tim: sum speed deviation=$sum_speed_deviation sum speed=$sum_speed";
                     warn_trkpt($i, "before  ",
                                "speed recorded: ".spd_string($spd)." computed: ".spd_string($comp_spd)." ".
                                "deviation: "    . spd_string($spd_diff) . " km/h" .
@@ -2769,8 +2771,8 @@ $final_text .=
     "$ascent__phases_suppressed ascent phases and $descent_phases_suppressed descent phases " .
     "not reported because they are below the threshold of +/-$PHASES_REPORT_THRESHOLD m\n"
     if $phases && $PHASES_REPORT_THRESHOLD > ELE_THRESHOLD;
-$final_text .= "average deviation between recorded and computed speed (for points at most ".MAX_TIMEDIFF_RECORDED_SPEED." seconds apart) = ".
-    int(0.5 + 100 * $sum_speed_deviation / ($sum_speed / 2))." %\n" if $sum_speed;
+$final_text .= "average deviation between recorded and computed speed (for points up to ".MAX_TIMEDIFF_RECORDED_SPEED." seconds apart) = ".
+    nearest(1, 100 * $sum_speed_deviation / ($sum_speed / 2))." %\n" if $sum_speed;
 $final_text .= plural($num_pruned_wpts,         "waypoint")    . " pruned\n" if $num_pruned_wpts;
 $final_text .= plural($num_auto_wpts, "automatic waypoint")." pruned\n" if $num_auto_wpts;
 $final_text .= plural($num_ignored_hdrs,      "GPX header")." ignored (apart from any included names and waypoints)\n" if $num_ignored_hdrs;
