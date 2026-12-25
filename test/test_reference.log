@@ -92,7 +92,7 @@ At lat,lon,ele = 44.00000,2.00400,  90 time = 2001-01-01T09:59:20Z: segment 102 
 At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 total descent    =   -40 m; avg rate  = -3600 m/h
 At lat,lon,ele = 44.00000,2.00400,  90 time = 2001-01-01T09:59:20Z: segment 102 max rolling average  ascent (slope) = none
 At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 max rolling average descent (slope) = -90 degrees
-At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 max  ascent rate =    +0 m/h
+At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 max  ascent rate = none
 At lat,lon,ele = 44.00000,2.00400,  80 time = 2001-01-01T09:59:30Z: segment 102 max descent rate = -3600 m/h at 4 km/h
 At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 end; length      = 0.040 km; duration = 0:00:40 h; moving time = 0:00:40 h; average moving speed = 3.6 km/h
 At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 max speed        =     0 km/h

@@ -2615,10 +2615,11 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     my $Max_desc = (Avg_slope($MAX_DESC[$p], $MAX_DESC_INDEX[$p])) =~ s/\+0/0/r;
 
     # make sure to report max ascent & descent rates always pairwise
-    ($MAX_GAIN[$p], $MAX_GAIN_INDEX[$p]) = (0, $PART_END_INDEX[$p]) if !defined $MAX_GAIN_INDEX[$p] && defined $MAX_LOSS_INDEX[$p];
-    ($MAX_LOSS[$p], $MAX_LOSS_INDEX[$p]) = (0, $PART_END_INDEX[$p]) if !defined $MAX_LOSS_INDEX[$p] && defined $MAX_GAIN_INDEX[$p];
-    my $Max_gain = sprintf RAT_PRECISION, $MAX_GAIN[$p] // 0; # relevant only if defined $MAX_GAIN_INDEX[$p]
-    my $Max_loss = sprintf RAT_PRECISION, $MAX_LOSS[$p] // 0; # relevant only if defined $MAX_LOSS_INDEX[$p]
+    $MAX_GAIN_INDEX[$p] = $PART_END_INDEX[$p] if !defined $MAX_GAIN_INDEX[$p] && defined $MAX_LOSS_INDEX[$p];
+    $MAX_LOSS_INDEX[$p] = $PART_END_INDEX[$p] if !defined $MAX_LOSS_INDEX[$p] && defined $MAX_GAIN_INDEX[$p];
+    sub Max_rate { return defined $_[0] ? (sprintf RAT_PRECISION, $_[0])." m/h" : "none"; }
+    my $Max_gain = Max_rate($MAX_GAIN[$p]); # relevant only if defined $MAX_GAIN_INDEX[$p]
+    my $Max_loss = Max_rate($MAX_LOSS[$p]); # relevant only if defined $MAX_LOSS_INDEX[$p]
     $Max_loss =~ s/\+0/ 0/;
 
     #my $Avg_gain=sprintf RAT_PRECISION, $avg_gain;
@@ -2640,9 +2641,9 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     my $descent_text  = "total descent    = $text_descent";
     my $max__asc_text = "max rolling average  ascent (slope) = $Max__asc";
     my $max_desc_text = "max rolling average descent (slope) = $Max_desc";
-    my $max_gain_text = "max  ascent rate = $Max_gain m/h".
+    my $max_gain_text = "max  ascent rate = $Max_gain".
         ($Max_gain_spd eq "" ? "" : " at $Max_gain_spd km/h"); # relevant only if defined $MAX_GAIN_INDEX[$p]
-    my $max_loss_text = "max descent rate = $Max_loss m/h".
+    my $max_loss_text = "max descent rate = $Max_loss".
         ($Max_loss_spd eq "" ? "" : " at $Max_loss_spd km/h"); # relevant only if defined $MAX_LOSS_INDEX[$p]
     my $part_end_text = $Part."end";
     my $sep = $p == $all ? "\ntotal" : ";";

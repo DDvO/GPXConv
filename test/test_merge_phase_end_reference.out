@@ -10,7 +10,7 @@
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max speed = 8 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z total descent = -25 m; avg rate = -1800 m/h]</name><src>GPXConv</src><sym>⬇️</sym></wpt>
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max rolling average descent (slope) = -3 degrees]</name><src>GPXConv</src><sym>↘️</sym></wpt>
-<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max ascent rate = +0 m/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max ascent rate = none]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max descent rate = -1800 m/h at 8 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z 2nd descent = -25 m; distance = 0.114 km; duration = 0:00:50 h]</name><src>GPXConv</src></wpt>
 <wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z 2nd max speed = 8 km/h; avg speed = 8 km/h]</name><src>GPXConv</src></wpt>
@@ -27,7 +27,7 @@ At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: total  ascent  
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: total descent    =   -25 m; avg rate  = -1800 m/h
 At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max rolling average descent (slope) = -3 degrees
-At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate =    +0 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate = none
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max descent rate = -1800 m/h at 8 km/h
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: end
 total length               = 0.228 km

@@ -16,7 +16,7 @@ At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: total  ascent  
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: total descent    =   -25 m; avg rate  = -1800 m/h
 At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max rolling average descent (slope) = -3 degrees
-At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate =    +0 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate = none
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max descent rate = -1800 m/h at 8 km/h
 At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: end
 total length               = 0.228 km
