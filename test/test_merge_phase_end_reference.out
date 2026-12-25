@@ -1,0 +1,53 @@
+<gpx creator="GPXConv v2.9.3" version="1.1">
+<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00200" maxlon="0.00000"/></metadata>
+<!-- ascent phase ends at 1st point, which is where merging is paused -->
+<wpt lat="0.00000" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
+<wpt lat="0.00000" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
+<wpt lat="0.00000" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average ascent (slope) = none]</name><src>GPXConv</src><sym>↗️</sym></wpt>
+<wpt lat="0.00100" lon="0.00000"><ele>25</ele><time>1970-01-01T00:00:50Z</time><name>[1970-01-01T00:00:50Z max altitude = 25 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
+<wpt lat="0.00100" lon="0.00000"><ele>25</ele><time>1970-01-01T00:00:50Z</time><name>[1970-01-01T00:00:50Z total ascent = +25 m; avg rate = +1800 m/h]</name><src>GPXConv</src><sym>⬆️</sym></wpt>
+<wpt lat="0.00100" lon="0.00000"><ele>25</ele><time>1970-01-01T00:00:50Z</time><name>[1970-01-01T00:00:50Z 1st ascent = +25 m; distance = 0.114 km; duration = 0:00:50 h]</name><src>GPXConv</src></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max speed = 8 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z total descent = -25 m; avg rate = -1800 m/h]</name><src>GPXConv</src><sym>⬇️</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max rolling average descent (slope) = -3 degrees]</name><src>GPXConv</src><sym>↘️</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max ascent rate = +0 m/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z max descent rate = -1800 m/h at 8 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z 2nd descent = -25 m; distance = 0.114 km; duration = 0:00:50 h]</name><src>GPXConv</src></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z 2nd max speed = 8 km/h; avg speed = 8 km/h]</name><src>GPXConv</src></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z 2nd max rate = -1800 m/h; avg rate =-1800 m/h]</name><src>GPXConv</src></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><name>[1970-01-01T00:01:40Z end; total length = 0.228 km; gross duration = 0:01:40 h; total moving time = 0:00:50 h; total average moving speed = 8.2 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<trk>
+<cmt>
+GPXConv statistics (not including periods between segments)
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: start
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max speed        =     8 km/h
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: max altitude     =    25 m
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: total  ascent    =   +25 m; avg rate  = +1800 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: total descent    =   -25 m; avg rate  = -1800 m/h
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max rolling average descent (slope) = -3 degrees
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate =    +0 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max descent rate = -1800 m/h at 8 km/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: end
+total length               = 0.228 km
+gross duration             = 0:01:40 h
+total moving time          = 0:00:50 h
+total average moving speed = 8.2 km/h
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: 1st ascent    =   +25  m;   distance   = 0.114 km; duration = 0:00:50 h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd descent   =   -25  m;   distance   = 0.114 km; duration = 0:00:50 h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd max speed =     8 km/h; avg speed  =    8 km/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd max rate  = -1800  m/h; avg rate   =-1800  m/h
+1 section merged from alternative input
+1 merged point
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+</cmt>
+<trkseg>
+<trkpt lat="0.00000" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:00:00Z</time><cmt>start alternative</cmt></trkpt>
+<trkpt lat="0.00100" lon="0.00000"><ele>25</ele><time>1970-01-01T00:00:50Z</time><cmt>pause alternative</cmt></trkpt>
+<trkpt lat="0.00200" lon="0.00000"><ele> 0</ele><time>1970-01-01T00:01:40Z</time><src>computed speed</src><extensions><speed>8</speed></extensions></trkpt>
+</trkseg>
+</trk>
+</gpx>

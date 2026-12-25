@@ -37,6 +37,9 @@ mv test_merge_distance{,_reference}.out
 mv test_missing_time{,_reference}.log
 mv test_missing_time{,_reference}.out
 
+mv test_merge_phase_end{,_reference}.log
+mv test_merge_phase_end{,_reference}.out
+
 mv test_interpolated_time{,_reference}.log
 mv test_interpolated_time{,_reference}.out
 

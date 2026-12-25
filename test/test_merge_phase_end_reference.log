@@ -1,0 +1,35 @@
+INFO   : initial track, from file test_merge_phase_end1.gpx
+INFO   : first   segment at <trkpt lat="0.001" lon="0" <ele>25 1970-01-01T00:00:50Z
+INFO   : last   segment end <trkpt lat="0.002" lon="0" <ele> 0 1970-01-01T00:01:40Z
+INFO   : initial track from alternative input test_merge_phase_end2.gpx
+INFO   : first   segment at <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
+INFO   : last   segment end <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
+INFO   : start using alternative input before regular input
+INFO   :      end of alternative input,          next regular point 0:00:50 h after <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
+
+INFO   : GPXConv statistics (not including periods between segments)
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: start
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max speed        =     8 km/h
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: max altitude     =    25 m
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: total  ascent    =   +25 m; avg rate  = +1800 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: total descent    =   -25 m; avg rate  = -1800 m/h
+At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max rolling average descent (slope) = -3 degrees
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max  ascent rate =    +0 m/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: max descent rate = -1800 m/h at 8 km/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: end
+total length               = 0.228 km
+gross duration             = 0:01:40 h
+total moving time          = 0:00:50 h
+total average moving speed = 8.2 km/h
+At lat,lon,ele = 0.00100,0.00000,25 time = 1970-01-01T00:00:50Z: 1st ascent    =   +25  m;   distance   = 0.114 km; duration = 0:00:50 h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd descent   =   -25  m;   distance   = 0.114 km; duration = 0:00:50 h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd max speed =     8 km/h; avg speed  =    8 km/h
+At lat,lon,ele = 0.00200,0.00000, 0 time = 1970-01-01T00:01:40Z: 2nd max rate  = -1800  m/h; avg rate   =-1800  m/h
+1 section merged from alternative input
+1 merged point
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+INFO   : output 3 points

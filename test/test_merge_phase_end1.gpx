@@ -1,0 +1,3 @@
+<!-- ascent phase ends at 1st point, which is where merging is paused -->
+<trkpt lat="0.001" lon="0"><ele>25</ele><time>1970-01-01T00:00:50Z</time></trkpt>
+<trkpt lat="0.002" lon="0"><ele>0</ele><time>1970-01-01T00:01:40Z</time></trkpt>
