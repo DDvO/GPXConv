@@ -55,3 +55,9 @@ echo "### test_merge_with_gaps ###########################################"
 ../gpxconv -smooth test_merge_with_gaps1.gpx -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts >test_merge_with_gaps.out 2>test_merge_with_gaps.log;
     diff test_merge_with_gaps{_reference,}.out;
     diff test_merge_with_gaps{_reference,}.log
+
+echo
+echo "### test_distance ##################################################"
+../gpxconv -smooth test_distance.gpx >test_distance.out 2>test_distance.log;
+    diff test_distance{_reference,}.out;
+    diff test_distance{_reference,}.log

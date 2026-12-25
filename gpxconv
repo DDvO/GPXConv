@@ -705,10 +705,8 @@ sub recalculate_SPD {
     $SPD[$i] = $DIS[$i] / $diff_time if $diff_time;
 }
 sub recalculate_all {
-    my ($i, $old_i) = @_;
+    my ($i, $const_2d) = @_; # $const_2d may be set only if lat/lon did not change for both $i and PREV($i)
     $DIR[$i] = undef; # invalidate cached direction
-    my $const_2d = defined $old_i &&
-        ($old_i == $i || $LAT[$old_i] == $LAT[$i] && $LON[$old_i] == $LON[$i]);
     recalculate_DIS($i, $const_2d);
     recalculate_SPD($i);
 }
@@ -1204,7 +1202,7 @@ sub read_tracks
                         # fill in altitude in last point of segment before
                         $FLG[$i - 1] |= SUBSTITUTED_ELE;
                         $ELE[$i - 1]  = $prev_ele = $ele;
-                        recalculate_all($i - 1, $i - 1); # 2d part did not change
+                        recalculate_all($i - 1, 1); # 2d part did not change
                         $dis = distance_3d($sq_dis2d, $ele, $prev_ele); # recalculation of 3d part
                         $ele_miss_length += $DIS[$i - 1] if $ele_miss_start != $i_start;
                         warn_trkpt($i - 1, "at segment end    ",
@@ -1313,14 +1311,14 @@ sub read_tracks
                         $FLG[$j] |= INTERPOLATED_ELE;
                         $ele_full_len = max($ele_full_len, length($ELE[$j]));
                         my $prev_dis = $DIS[$j];
-                        recalculate_all($j, $j); # 2d part did not change
+                        recalculate_all($j, 1); # 2d part did not change
                         $tim_miss_length += $DIS[$j] - $prev_dis if $tim_miss_start != $i_start && $TIM[$j] eq "";
                         # not changing $ele nor $prev_ele such that below time interpolation is not affected
                         my $Tim = $TIM[$j] ne "" ? $TIM[$j] : "NO_TIME";
                         debug_log "interpolating missing ele at point $j $Tim: new ele=$ELE[$j] dis=$DIS[$j]";
                     }
                     if ($i_end < $i) { # have been carrying over ele to end of last section
-                        recalculate_all($i_end, $i_end); # 2d part did not change
+                        recalculate_all($i_end, 1); # 2d part did not change
                     } else {
                         $dis = distance_3d($sq_dis2d, $ele, $ELE[$i_end - 1]); # recalculation of 3d part
                     }
@@ -1494,7 +1492,7 @@ sub remove_trkpt {
 
     $TXT[$next_i] = defined $TXT[$i] ? $TXT[$i] . ($TXT[$next_i] // "") : $TXT[$next_i]; # not actually needed before points get inserted on time gaps
     $SEG[$next_i] = 1 if !defined $prev_i || $SEG[$i]; # copy over any segment start
-    recalculate_all($next_i, $i);
+    recalculate_all($next_i);
 }
 
 sub merge_tracks
@@ -1535,7 +1533,7 @@ sub merge_tracks
         }
         # check_PREV_NEXT($i);
         # check_PREV_NEXT($j);
-        recalculate_all($j, $i);
+        recalculate_all($j);
     }
 
     while (1) {
@@ -1681,7 +1679,7 @@ sub merge_tracks
                 info_trkpt($prev_i, ($in_merge == 0 ? "pause using" : "     end of").
                            " alternative input,          next regular point $end_diff after");
                 $in_merge = -2 if $in_merge == -1;
-                recalculate_all($i, $prev_i);
+                recalculate_all($i);
                 $FLG[$i] |= PAUSE_MERGE;
                 debug_log point_str($i).": switched back to base input";
                 warn_skipped_merged_ratio($i);
@@ -1788,8 +1786,8 @@ sub sanitize
                                ." m after gap of ".timediff_string($prev_timediff)." and ".dis_string($DIS[$prev_i]));
                     $ELE[$prev_i]  = $ELE[$i];
                     $FLG[$prev_i] |= CORRECTED_ELE;
-                    recalculate_all($prev_i, $prev_i); # 2d part did not change
-                    recalculate_all($i, $i); # 2d part did not change
+                    recalculate_all($prev_i, 1); # 2d part did not change
+                    recalculate_all($i, 1); # 2d part did not change
                 }
             }
 
@@ -2004,7 +2002,7 @@ sub average {
             $LON[$i] = average($prev_orig_lon, $orig_lon, $LON[$next_i], $diff_time1, $diff_time2);
             $ELE[$i] = average($prev_orig_ele, $orig_ele, $ELE[$next_i], $diff_time1, $diff_time2)
                 if $prev_orig_ele ne "" && $orig_ele ne "" && $ELE[$next_i] ne "";
-            recalculate_all($i, $orig_lat == $LAT[$i] && $orig_lon == $LON[$i] ? $i : undef);
+            recalculate_all($i); # including 2d part because also previous point may have been moved
             $pending_recalculation = 1;
             # individiual points are not marked as smoothened
             # only the total number of effectively smoothened point is reported

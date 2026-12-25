@@ -1,0 +1,25 @@
+INFO   : initial track, from file test_distance.gpx
+INFO   : first   segment at <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:00:00Z
+INFO   : last   segment end <trkpt lat="0.001" lon="0" <ele>   0 1970-01-01T00:01:50Z
+WARNING: ignoring <trkpt lat="0.001" lon="0" <ele>-500 1970-01-01T00:01:40Z as altitude is less than -450
+
+INFO   : GPXConv statistics (not including 1 sanitized trackpoint nor periods between segments)
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: start
+At lat,lon,ele = 0.00038,0.00000,   0 time = 1970-01-01T00:00:10Z: max speed        =    25 km/h
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00038,0.00000,   0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 25 km/h
+At lat,lon,ele = 0.00038,0.00000,   0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 25 km/h
+At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:01:50Z: end
+total length               = 0.222 km
+gross duration             = 0:01:50 h
+total moving time          = 0:01:40 h
+total average moving speed = 8.0 km/h
+1 point ignored due to altitude less than -450 m
+0 of 2 points being up to 60 seconds apart smoothened
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+INFO   : output 5 points
