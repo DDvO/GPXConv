@@ -2950,8 +2950,8 @@ sub print_part_close {
     $head =~ s/(<trk>.*?<cmt>)/$1\n$stats\n/s; # prepend stats to track comment
     print $out ($head =~ s/(<trk>)/$wpts$1/sr); # prepend collected and computed waypoints to track
 
-    my $recent_dist = 0 if defined $min_dist;
-    my $recent_angle = 0 if defined $min_angle;
+    my $recent_dist  = 0; # used only if defined $min_dist
+    my $recent_angle = 0; # used only if defined $min_angle
     my $safetynet_count = $#TIM;
     for (my $i = $PART_START_INDEX[$p]; ; $i = NEXT($i)) {
         # check_PREV_NEXT($i);
