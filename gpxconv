@@ -1325,6 +1325,7 @@ sub read_tracks
                 }
                 $ele_miss_start = $i_start;
             }
+            my $i_prev = $i - 1; # index of last point before the current one that is not ignored due to its interpolated time
             if ($tim ne "" && $tim_miss_start != $i_start) { # fill in missing time by interpolation, assuming constant speed
                 my $i_end = $i;
                 if ($seg)
@@ -1344,12 +1345,11 @@ sub read_tracks
                     : ($ele ne "" && $ELE[$tim_miss_start] ne "") ? abs($ele - $ELE[$tim_miss_start]) / $sec_diff : 0;
                 if ($sec_gradient != 0) {
                     debug_log "interpolating missing time over ".dis_string($tim_miss_length).", sec_diff = $sec_diff";
+                    $i_prev = $tim_miss_start - 1 unless $seg;
                     for (my $j = $tim_miss_start; $j < $i_end; $j++) {
                         $sec_curr += ($tim_miss_length > 0 ? $DIS[$j] : 1) * $sec_gradient;
                         if (!$seg && $sec_curr - $sec_prev < $min_input_timediff) {
-                            ++$num_ignored_diff; # silently ignore
-                            cut_trkpt($j);
-                            $DIS[$j + 1] += $DIS[$j];
+                            ++$num_ignored_diff; # silently ignore, by not linking point $j
                             next;
                         }
                         $SEC[$j]  = int($sec_curr);
@@ -1358,12 +1358,18 @@ sub read_tracks
                         $SPD[$j] = $const_spd;
                         debug_log "interpolating missing time at point $j with ele=$ELE[$j] new time=$TIM[$j] dis=$DIS[$j]";
                         $sec_prev = $sec_curr;
+                        next if $seg;
+                        if ($i_prev != $j - 1) { # point(s) directly before have been ignored
+                            ($NEXT[$i_prev], $PREV[$j]) = ($j, $i_prev);
+                            recalculate_DIS($j);
+                        }
+                        $i_prev = $j;
                     }
                     recalculate_SPD($i_end) if $i_end < $i;
                 }
                 $tim_miss_start = $i_start;
             }
-            push @PREV, $#TIM;
+            push @PREV, $i_prev;
             push @NEXT, $#TIM + 2;
             push @TXT, undef;
             push @IGN, 0;
@@ -1381,6 +1387,11 @@ sub read_tracks
             push @SRC, $src;
             push @FIX, $fix;
             push @EXT, $exts;
+
+            if ($i_prev != $i - 1) { # point(s) directly before have been ignored
+                $NEXT[$i_prev] = $i;
+                recalculate_DIS($i); # not changing $dis, which is used below for the distance from the point read before
+            }
 
             # detect and report missing altitude
             my $ele_solution  = "cannot calculate ascent/descent";
@@ -1472,7 +1483,6 @@ sub check_PREV_NEXT {
     }
 }
 
-sub cut_trkpt { return remove_trkpt(shift, -1); }
 sub remove_trkpt {
     my ($i, $count_ignored) = @_;
     $count_ignored //= 0;
@@ -1483,7 +1493,6 @@ sub remove_trkpt {
     $PART_END_INDEX  [$all] = $prev_i unless defined $next_i;
     # check_PREV_NEXT($prev_i);
     # check_PREV_NEXT($next_i);
-    return if $count_ignored == -1;
 
     # optionally indicate that previous point has been ignored, in addition to any points ignored before the removed point:
     # debug "IGN[".($next_i // 0)."]==".($IGN[$next_i // 0])." += IGN[".$i."]==$IGN[$i] + $count_ignored";
