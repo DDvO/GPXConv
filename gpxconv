@@ -1352,8 +1352,9 @@ sub read_tracks
                             ++$num_ignored_diff; # silently ignore, by not linking point $j
                             next;
                         }
-                        $SEC[$j]  = int($sec_curr);
-                        $TIM[$j]  = epoch_to_str(int($sec_curr));
+                        # tolerate floating-point error, but do not round up, which could reach or exceed time of next point:
+                        $SEC[$j]  = int($sec_curr + 0.001);
+                        $TIM[$j]  = epoch_to_str($SEC[$j]);
                         $FLG[$j] |= INTERPOLATED_TIM | COMPUTED_SPEED;
                         $SPD[$j] = $const_spd;
                         debug_log "interpolating missing time at point $j with ele=$ELE[$j] new time=$TIM[$j] dis=$DIS[$j]";

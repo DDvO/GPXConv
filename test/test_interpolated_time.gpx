@@ -1,0 +1,4 @@
+<!-- 2nd point gets 3 seconds, calculated as slightly less due to floating-point error -->
+<trkpt lat="0.0000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.0003" lon="0"><ele>0</ele></trkpt>
+<trkpt lat="0.0005" lon="0"><ele>0</ele><time>1970-01-01T00:00:05Z</time></trkpt>

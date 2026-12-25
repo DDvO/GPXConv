@@ -75,6 +75,12 @@ echo "### test_missing_time ##############################################"
     diff test_missing_time{_reference,}.log
 
 echo
+echo "### test_interpolated_time #########################################"
+../gpxconv test_interpolated_time.gpx >test_interpolated_time.out 2>test_interpolated_time.log;
+    diff test_interpolated_time{_reference,}.out;
+    diff test_interpolated_time{_reference,}.log
+
+echo
 echo "### test_merge_missing_time ########################################"
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;
