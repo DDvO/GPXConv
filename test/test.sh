@@ -57,6 +57,12 @@ echo "### test_merge_with_gaps ###########################################"
     diff test_merge_with_gaps{_reference,}.log
 
 echo
+echo "### test_merge_phases ##############################################"
+../gpxconv -cycle -phases test_merge_phases1.gpx -merge test_merge_phases2.gpx >test_merge_phases.out 2>test_merge_phases.log;
+    diff test_merge_phases{_reference,}.out;
+    diff test_merge_phases{_reference,}.log
+
+echo
 echo "### test_distance ##################################################"
 ../gpxconv -smooth test_distance.gpx >test_distance.out 2>test_distance.log;
     diff test_distance{_reference,}.out;

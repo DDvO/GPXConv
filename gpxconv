@@ -2177,8 +2177,9 @@ my $seg = 0 if $segs;
 my $day = 0, my $prev_date, my $date if $days;
 my ($part_start_sec, $part_end_sec);
 
+my @POS; # position in track; needed for comparing order because indexes of merged points are not in track order
 # phase analysis ignores merge start/pause
-for (my $direction, my $prev_sec, my $timediff,
+for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
      my $prev_turn_index, my $prev_turn_ele, my $prev_turn_sec,
      my $local_max_index = 0, my $local_min_index = 0,
      my $local_max_sec, my $local_min_sec,
@@ -2186,7 +2187,8 @@ for (my $direction, my $prev_sec, my $timediff,
      my $prev_i, my $next_i,
      my $i = $PART_START_INDEX[$all]; defined $i; $prev_i = $i, $i = $next_i) {
     # check_PREV_NEXT($i);
-     $next_i = NEXT($i);
+    $next_i = NEXT($i);
+    $POS[$i] = $pos++;
 
     my ( $lat    , $lon    , $ele    , $tim    , $sec    , $dis    , $spd    ) =
         ($LAT[$i], $LON[$i], $ELE[$i], $TIM[$i], $SEC[$i], $DIS[$i], $SPD[$i]);
@@ -2248,7 +2250,7 @@ for (my $direction, my $prev_sec, my $timediff,
         $local_max_sec = $SEC[$local_max_index];
         $local_min_sec = $SEC[$local_min_index];
         my $at_end = !defined $next_i || $SEG[$next_i] || $ELE[$next_i] eq ""; # at track or segment end or just before missing altitude data
-        if ($direction >= 0 && $local_max_index > $prev_turn_index
+        if ($direction >= 0 && $POS[$local_max_index] > $POS[$prev_turn_index]
              && ($at_end || $ele ne "" && $ele <= $local_max_ele - ELE_THRESHOLD))
         {    # at end or when actually starting going down
             my $diff_ele = $local_max_ele - $prev_turn_ele;
@@ -2275,7 +2277,7 @@ for (my $direction, my $prev_sec, my $timediff,
             ($local_min_ele, $local_min_index) = ($ele, $i);
             $direction = -1;
             goto check_next;
-        } elsif ($direction <= 0 && $local_min_index > $prev_turn_index
+        } elsif ($direction <= 0 && $POS[$local_min_index] > $POS[$prev_turn_index]
             && ($at_end || $ele ne "" && $ele >= $local_min_ele + ELE_THRESHOLD))
         {    #  at end or when actually starting going up
             my $diff_ele = $local_min_ele - $prev_turn_ele;

@@ -25,6 +25,9 @@ mv test_merge{,_reference}_out_2.gpx
 cp test_merge_with_gaps{,_reference}.log
 cp test_merge_with_gaps{,_reference}.out
 
+mv test_merge_phases{,_reference}.log
+mv test_merge_phases{,_reference}.out
+
 mv test_distance{,_reference}.log
 mv test_distance{,_reference}.out
 
