@@ -705,7 +705,7 @@ sub recalculate_SPD {
     $SPD[$i] = $DIS[$i] / $diff_time if $diff_time;
 }
 sub recalculate_all {
-    my ($i, $const_2d) = @_; # $const_2d may be set only if lat/lon did not change for both $i and PREV($i)
+    my ($i, $const_2d) = @_; # $const_2d may be set as an optimization, only if $DIS2[$i] is already correct for the positions of PREV($i) and $i
     $DIR[$i] = undef; # invalidate cached direction
     recalculate_DIS($i, $const_2d);
     recalculate_SPD($i);
@@ -1492,7 +1492,8 @@ sub remove_trkpt {
 
     $TXT[$next_i] = defined $TXT[$i] ? $TXT[$i] . ($TXT[$next_i] // "") : $TXT[$next_i]; # not actually needed before points get inserted on time gaps
     $SEG[$next_i] = 1 if !defined $prev_i || $SEG[$i]; # copy over any segment start
-    recalculate_all($next_i);
+    my $const_2d = defined $prev_i && ($LAT[$prev_i] == $LAT[$i] && $LON[$prev_i] == $LON[$i]);
+    recalculate_all($next_i, $const_2d);
 }
 
 sub merge_tracks
@@ -1517,6 +1518,8 @@ sub merge_tracks
     sub insert_trkpt { # insert $j virtually before $i
         # my ($i, $j) = @_;
         my $before_i = defined $i ? PREV($i) : $PART_END_INDEX[$all];
+        my $const_2d = defined $before_i && defined PREV($j) # not at first alternative point
+            && ($LAT[$before_i] == $LAT[PREV($j)] && $LON[$before_i] == $LON[PREV($j)]);
         $PREV[$j]= $before_i;
         $NEXT[$j]= $i;
         $TXT[$j] = undef;
@@ -1533,7 +1536,7 @@ sub merge_tracks
         }
         # check_PREV_NEXT($i);
         # check_PREV_NEXT($j);
-        recalculate_all($j);
+        recalculate_all($j, $const_2d);
     }
 
     while (1) {
@@ -1679,7 +1682,7 @@ sub merge_tracks
                 info_trkpt($prev_i, ($in_merge == 0 ? "pause using" : "     end of").
                            " alternative input,          next regular point $end_diff after");
                 $in_merge = -2 if $in_merge == -1;
-                recalculate_all($i);
+                recalculate_all($i); # including 2d part because PREV($i) is now a merged point
                 $FLG[$i] |= PAUSE_MERGE;
                 debug_log point_str($i).": switched back to base input";
                 warn_skipped_merged_ratio($i);
@@ -2004,7 +2007,9 @@ sub average {
             $LON[$i] = average($prev_orig_lon, $orig_lon, $LON[$next_i], $diff_time1, $diff_time2);
             $ELE[$i] = average($prev_orig_ele, $orig_ele, $ELE[$next_i], $diff_time1, $diff_time2)
                 if $prev_orig_ele ne "" && $orig_ele ne "" && $ELE[$next_i] ne "";
-            recalculate_all($i); # including 2d part because also previous point may have been moved
+            my $const_2d = $LAT[$i] == $orig_lat && $LON[$i] == $orig_lon &&
+                $LAT[$prev_i] == $prev_orig_lat && $LON[$prev_i] == $prev_orig_lon; # also previous point may have been moved
+            recalculate_all($i, $const_2d);
             $pending_recalculation = 1;
             # individiual points are not marked as smoothened
             # only the total number of effectively smoothened point is reported
