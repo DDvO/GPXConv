@@ -87,6 +87,18 @@ echo "### test_missing_altitude ##########################################"
     diff test_missing_altitude{_reference,}.log
 
 echo
+echo "### test_no_sanitize ###############################################"
+../gpxconv -no_sanitize test_no_sanitize.gpx >test_no_sanitize.out 2>test_no_sanitize.log;
+    diff test_no_sanitize{_reference,}.out;
+    diff test_no_sanitize{_reference,}.log
+
+echo
+echo "### test_merge_speed_no_sanitize ###################################"
+../gpxconv -no_sanitize test_merge_speed1.gpx -merge test_merge_speed2.gpx >test_merge_speed_no_sanitize.out 2>test_merge_speed_no_sanitize.log;
+    diff test_merge_speed_no_sanitize{_reference,}.out;
+    diff test_merge_speed_no_sanitize{_reference,}.log
+
+echo
 echo "### test_merge_missing_time ########################################"
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;

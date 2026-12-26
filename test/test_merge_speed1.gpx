@@ -1,0 +1,2 @@
+<!-- 2nd merged point has interpolated time and is far from last regular point, so its speed needs more digits than the last one -->
+<trkpt lat="0.0000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>

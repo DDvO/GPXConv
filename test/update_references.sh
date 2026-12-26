@@ -40,6 +40,12 @@ mv test_interpolated_time{,_reference}.out
 mv test_missing_altitude{,_reference}.log
 mv test_missing_altitude{,_reference}.out
 
+mv test_no_sanitize{,_reference}.log
+mv test_no_sanitize{,_reference}.out
+
+mv test_merge_speed_no_sanitize{,_reference}.log
+mv test_merge_speed_no_sanitize{,_reference}.out
+
 mv test_merge_missing_time{,_reference}.log
 mv test_merge_missing_time{,_reference}.out
 

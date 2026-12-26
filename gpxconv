@@ -1758,6 +1758,7 @@ my $avg_timediff if $smoothing;
 
 my ($num_removals_ele, $num_removals_dir, $num_removals_spd, $num_removals_acc, $num_removals_dec,
     $num_removals_gain, $num_removals_loss, $num_removals_diff) = (0, 0, 0, 0, 0, 0, 0, 0);
+# also fills in computed speed (average since previous point) where recorded speed is not available
 sub sanitize
 {
     my $num_removals_in_row = 0;
@@ -1911,7 +1912,25 @@ sub sanitize
     $avg_timediff = $num_pts_mov ? $sum_timediff_mov0 / $num_pts_mov : 0 if $smoothing;
     # $SUM_TIMEDIFF_MOV[$all] will be calculated independently, as points may have been ignored or smoothened
 }
-sanitize() if $sanitize;
+
+# without sanitize(), still use computed speed (average since previous point) where recorded speed is not available
+sub fill_missing_speeds {
+    for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
+        if ($SPD[$i] ne "") {
+            $spd_prec_len = max($spd_prec_len, length(spd_str($SPD[$i]))) # used only for spd_string
+                if $FLG[$i] & INTERPOLATED_TIM; # already has computed speed, but not yet considered for $spd_prec_len
+        } elsif (!$SEG[$i] && !section($i)) { # not at segment start or merge start/pause
+            (undef, undef, undef, undef, $SPD[$i]) = comp_diffs($i); # also updates $spd_prec_len
+            $FLG[$i] |= COMPUTED_SPEED if $SPD[$i] ne "";
+        }
+    }
+}
+
+if ($sanitize) {
+    sanitize();
+} else {
+    fill_missing_speeds();
+}
 
 abort("FATAL: no trackpoint (possibly after ignoring some)") if $#TIM < 0;
 
