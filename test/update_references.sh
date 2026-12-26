@@ -30,3 +30,6 @@ mv test_distance{,_reference}.out
 
 mv test_merge_distance{,_reference}.log
 mv test_merge_distance{,_reference}.out
+
+mv test_merge_missing_time{,_reference}.log
+mv test_merge_missing_time{,_reference}.out

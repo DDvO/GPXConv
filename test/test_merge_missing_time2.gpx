@@ -1,0 +1,2 @@
+<!-- point without time gets skipped on merging -->
+<trkpt lat="0.001" lon="0"><ele>0</ele></trkpt>

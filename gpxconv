@@ -1641,9 +1641,9 @@ sub merge_tracks
                 if ($in_merge == 0) {
                     # advance alternative input until next point no more too close to regular point
                     while ($in_merge != -2 &&
-                           (((!defined $sec || !defined $sec2) &&
-                             $lat == $lat2 && $lon == $lon2 && eq_nonempty($ele, $ele2))
-                            || $sec2 < $sec + $MIN_TIMEDIFF)) {
+                           (!defined $sec2 # skip point without time because it cannot be compared
+                            || (defined $sec ? $sec2 < $sec + $MIN_TIMEDIFF
+                                : $lat == $lat2 && $lon == $lon2 && eq_nonempty($ele, $ele2)))) {
                         # advance $merge as far as possible to get past regular input
                         debug_log point_str($j).": skipping merge";
                         $in_merge = -2 if ++$j > $#TIM;
