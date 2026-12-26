@@ -1777,6 +1777,8 @@ sub sanitize
         my ($prev_i, $next_i) = (PREV($i), NEXT($i));
 
         debug_log "consider sanitizing ".point_str($i)." spd=".spd_or_none($spd // "");
+        $spd_prec_len = max($spd_prec_len, length(spd_str($spd))) # used only for spd_string
+            if $spd ne "" && $FLG[$i] & COMPUTED_SPEED; # speed already computed on interpolating time or merging
         my $ignore = 0;
 
         # handle cases that do not involve earlier points and lead to removing current point
@@ -1916,13 +1918,9 @@ sub sanitize
 # without sanitize(), still use computed speed (average since previous point) where recorded speed is not available
 sub fill_missing_speeds {
     for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
-        if ($SPD[$i] ne "") {
-            $spd_prec_len = max($spd_prec_len, length(spd_str($SPD[$i]))) # used only for spd_string
-                if $FLG[$i] & INTERPOLATED_TIM; # already has computed speed, but not yet considered for $spd_prec_len
-        } elsif (!$SEG[$i] && !section($i)) { # not at segment start or merge start/pause
-            (undef, undef, undef, undef, $SPD[$i]) = comp_diffs($i); # also updates $spd_prec_len
-            $FLG[$i] |= COMPUTED_SPEED if $SPD[$i] ne "";
-        }
+        next if $SPD[$i] ne "" || $SEG[$i] || section($i); # already has speed or at segment start or merge start/pause
+        (undef, undef, undef, undef, $SPD[$i]) = comp_diffs($i);
+        $FLG[$i] |= COMPUTED_SPEED if $SPD[$i] ne "";
     }
 }
 
@@ -2372,6 +2370,8 @@ for (my $direction, my $prev_sec, my $timediff,
 }
 $lat_prec_len = max(length(lat_str($max_lat)), length(lat_str($min_lat)));
 $lon_prec_len = max(length(lon_str($max_lon)), length(lon_str($min_lon)));
+$spd_prec_len = max($spd_prec_len, length(spd_str($MAX_SPD[$all]))) # used only for spd_string
+    if defined $MAX_SPD[$all]; # speeds may have been changed since computed first, e.g., by smoothening
 
 #$sec_diff = $SEC[$max_ele_index] - $SEC[$min_ele_index];
 #$avg_gain = rate($max_ele - $min_ele, $sec_diff);

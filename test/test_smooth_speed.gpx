@@ -1,0 +1,4 @@
+<!-- speeds are 9 km/h before smoothening; smoothened 2nd point has a speed with more digits -->
+<trkpt lat="0.000000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.000045" lon="0"><ele>0</ele><time>1970-01-01T00:00:02Z</time></trkpt>
+<trkpt lat="0.000270" lon="0"><ele>0</ele><time>1970-01-01T00:00:12Z</time></trkpt>

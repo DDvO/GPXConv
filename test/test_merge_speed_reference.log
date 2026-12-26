@@ -1,0 +1,28 @@
+INFO   : initial track, from file test_merge_speed1.gpx
+INFO   : first   segment at <trkpt lat="0.0000" lon="0" <ele>0 1970-01-01T00:00:00Z
+INFO   : last   segment end <trkpt lat="0.0000" lon="0" <ele>0 1970-01-01T00:00:00Z
+INFO   : initial track from alternative input test_merge_speed2.gpx
+INFO   : first   segment at <trkpt lat="0.0100" lon="0" <ele>0 1970-01-01T00:00:00Z
+WARNING: no time         at <trkpt lat="0.0101" lon="0" <ele>0 NO_TIME             ; trying to interpolate time
+WARNING: no time      up to <trkpt lat="0.0101" lon="0" <ele>0 1970-01-01T00:00:10Z for 1 point over a distance of 0.011 km
+INFO   : last   segment end <trkpt lat="0.0102" lon="0" <ele>0 1970-01-01T00:00:20Z
+INFO   : start using alternative input after end of regular input;   first point at <trkpt lat="0.0101" lon="0" <ele>0 1970-01-01T00:00:10Z
+INFO   :      end of alternative input                                        after <trkpt lat="0.0102" lon="0" <ele>0 1970-01-01T00:00:20Z
+WARNING: ignoring <trkpt lat="0.0101" lon="0" <ele>0 1970-01-01T00:00:10Z at speed = 404 km/h as recorded speed is higher than 200
+WARNING: ignoring <trkpt lat="0.0102" lon="0" <ele>0 1970-01-01T00:00:20Z at speed = 204 km/h as speed is higher than 200
+WARNING: ignored 2 points in a row
+
+INFO   : GPXConv statistics (not including 2 sanitized trackpoints nor periods between segments)
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: end
+1 section merged from alternative input
+2 merged points
+2 points ignored due to speed out of range 0..200 km/h
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+INFO   : output 1 point

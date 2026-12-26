@@ -46,6 +46,12 @@ mv test_no_sanitize{,_reference}.out
 mv test_merge_speed_no_sanitize{,_reference}.log
 mv test_merge_speed_no_sanitize{,_reference}.out
 
+mv test_merge_speed{,_reference}.log
+mv test_merge_speed{,_reference}.out
+
+mv test_smooth_speed{,_reference}.log
+mv test_smooth_speed{,_reference}.out
+
 mv test_merge_missing_time{,_reference}.log
 mv test_merge_missing_time{,_reference}.out
 

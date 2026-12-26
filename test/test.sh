@@ -99,6 +99,18 @@ echo "### test_merge_speed_no_sanitize ###################################"
     diff test_merge_speed_no_sanitize{_reference,}.log
 
 echo
+echo "### test_merge_speed ###############################################"
+../gpxconv test_merge_speed1.gpx -merge test_merge_speed2.gpx >test_merge_speed.out 2>test_merge_speed.log;
+    diff test_merge_speed{_reference,}.out;
+    diff test_merge_speed{_reference,}.log
+
+echo
+echo "### test_smooth_speed ##############################################"
+../gpxconv -smooth test_smooth_speed.gpx >test_smooth_speed.out 2>test_smooth_speed.log;
+    diff test_smooth_speed{_reference,}.out;
+    diff test_smooth_speed{_reference,}.log
+
+echo
 echo "### test_merge_missing_time ########################################"
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;
