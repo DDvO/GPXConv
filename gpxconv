@@ -1077,6 +1077,7 @@ sub read_tracks
     my $prev_avail_ele = "";
     (my $ele_miss_length = 0, my $tim_miss_length = 0);
     my $i = $i_start;
+    my %dis_read; # distance from point read before, for points where that has been ignored due to its interpolated time
 
     { local $SIG{"__WARN__"} = sub { abort $_[0] }; # https://www.perlmonks.org/?node_id=11149744 Diamond errors
     while ($_ = ($merge ? <M> : <>)) {
@@ -1306,13 +1307,14 @@ sub read_tracks
                 my $ele_gradient = $ele_miss_length > 0 ? $ele_diff / $ele_miss_length : $ele_diff / ($i - $ele_miss_start + 1);
                 if ($ele_gradient != 0) {
                     for (my $j = $ele_miss_start; $j < $i_end; $j++) {
-                        $ele_curr += ($ele_miss_length > 0 ? $DIS[$j] : 1) * $ele_gradient;
+                        my $dis_j = $dis_read{$j} // $DIS[$j]; # like for $ele_miss_length
+                        $ele_curr += ($ele_miss_length > 0 ? $dis_j : 1) * $ele_gradient;
                         $ELE[$j]  = sprintf ELE_PRECISION3, $ele_curr;
                         $FLG[$j] |= INTERPOLATED_ELE;
                         $ele_full_len = max($ele_full_len, length($ELE[$j]));
                         my $prev_dis = $DIS[$j];
                         recalculate_all($j, 1); # 2d part did not change
-                        $tim_miss_length += $DIS[$j] - $prev_dis if $tim_miss_start != $i_start && $TIM[$j] eq "";
+                        $tim_miss_length += $DIS[$j] - $prev_dis if $tim_miss_start != $i_start && $j >= $tim_miss_start;
                         # not changing $ele nor $prev_ele such that below time interpolation is not affected
                         my $Tim = $TIM[$j] ne "" ? $TIM[$j] : "NO_TIME";
                         debug_log "interpolating missing ele at point $j $Tim: new ele=$ELE[$j] dis=$DIS[$j]";
@@ -1362,6 +1364,7 @@ sub read_tracks
                         next if $seg;
                         if ($i_prev != $j - 1) { # point(s) directly before have been ignored
                             ($NEXT[$i_prev], $PREV[$j]) = ($j, $i_prev);
+                            $dis_read{$j} = $DIS[$j];
                             recalculate_DIS($j);
                         }
                         $i_prev = $j;
@@ -1391,6 +1394,7 @@ sub read_tracks
 
             if ($i_prev != $i - 1) { # point(s) directly before have been ignored
                 $NEXT[$i_prev] = $i;
+                $dis_read{$i} = $dis;
                 recalculate_DIS($i); # not changing $dis, which is used below for the distance from the point read before
             }
 
