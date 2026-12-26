@@ -73,3 +73,9 @@ echo "### test_merge_missing_time ########################################"
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;
     diff test_merge_missing_time{_reference,}.log
+
+echo
+echo "### test_merge_same_position #######################################"
+../gpxconv test_merge_same_position1.gpx -merge test_merge_same_position2.gpx >test_merge_same_position.out 2>test_merge_same_position.log;
+    diff test_merge_same_position{_reference,}.out;
+    diff test_merge_same_position{_reference,}.log

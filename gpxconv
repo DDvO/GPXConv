@@ -1647,6 +1647,7 @@ sub merge_tracks
                         # advance $merge as far as possible to get past regular input
                         debug_log point_str($j).": skipping merge";
                         $in_merge = -2 if ++$j > $#TIM;
+                        ($lat2, $lon2, $ele2) = ($LAT[$j], $LON[$j], $ELE[$j]);
                         ($tim2, $sec2) = ($TIM[$j], $SEC[$j]);
                     }
                 }
