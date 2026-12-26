@@ -27,3 +27,6 @@ cp test_merge_with_gaps{,_reference}.out
 
 mv test_distance{,_reference}.log
 mv test_distance{,_reference}.out
+
+mv test_merge_distance{,_reference}.log
+mv test_merge_distance{,_reference}.out

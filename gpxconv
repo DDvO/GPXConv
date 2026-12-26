@@ -1729,7 +1729,9 @@ sub read_all
     $PREV[$PART_START_INDEX[$all]] = undef;
     $NEXT[$PART_END_INDEX[  $all]] = undef;
     if ($merge) {
+        my $merge_start = $#TIM + 1;
         read_tracks($merge); # alternative input
+        $PREV[$merge_start] = undef; # first alternative point has no previous point
         merge_tracks();
     }
 }

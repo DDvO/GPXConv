@@ -61,3 +61,9 @@ echo "### test_distance ##################################################"
 ../gpxconv -smooth test_distance.gpx >test_distance.out 2>test_distance.log;
     diff test_distance{_reference,}.out;
     diff test_distance{_reference,}.log
+
+echo
+echo "### test_merge_distance ############################################"
+../gpxconv test_merge_distance1.gpx -merge test_merge_distance2.gpx >test_merge_distance.out 2>test_merge_distance.log;
+    diff test_merge_distance{_reference,}.out;
+    diff test_merge_distance{_reference,}.log

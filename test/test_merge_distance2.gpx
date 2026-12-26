@@ -1,0 +1,2 @@
+<!-- distance from last regular point to first merged point must not get lost -->
+<trkpt lat="0.001" lon="0"><ele>0</ele><time>1970-01-01T00:00:20Z</time></trkpt>
