@@ -399,7 +399,9 @@ sub stacktrace {
 sub str_to_epoch {
     stacktrace() unless $_[0] eq '' || $_[0];
     my $s = $_[0];
-    return undef unless $s =~ m/^\d{2,4}-\d{1,2}-\d{1,2}(T(\d{1,2}(:\d{1,2}(:\d{1,2}(\.\d{1,})?)?)?)?)?\s*([A-Z]+|[+-]\d+)$/; # pre-parse because parsedate() is not very strict
+    return undef unless $s =~ m/^\d{2,4}-\d{1,2}-\d{1,2}(T(\d{1,2}(:\d{1,2}(:\d{1,2}(\.\d{1,})?)?)?)?)?\s*([A-Z]+|[+-]\d{1,2}(:?\d\d)?)$/; # pre-parse because parsedate() is not very strict
+    # handle numerical time zone offset here because parsedate() gives wrong results for negative ones
+    my $offset = $s =~ s/([+-])(\d{1,2}):?(\d\d)?$/Z/ ? "${1}1" * 60 * ($2 * 60 + ($3 // 0)) : 0; # in seconds
 
 # within a day, may use: seconds + 60 * (minute + 60 * hour)
 # return DateTime::Format::ISO8601->parse_datetime($s)->epoch();
@@ -415,8 +417,9 @@ sub str_to_epoch {
     $s =~ s/T/ /;
     $s =~ s/Z/+0000/;
     my $sec = Time::ParseDate::parsedate($s);
-    $sec += $1 if defined $sec && $s =~ m/:\d\d(\.\d+)/; # fractional seconds
-    return $sec;
+    return undef unless defined $sec;
+    $sec += $1 if $s =~ m/:\d\d(\.\d+)/; # fractional seconds
+    return $sec - $offset;
 }
 
 sub epoch_to_str {
@@ -545,12 +548,14 @@ sub parse_point {
     my $tim = "", my $sec;
     if ($str =~ s#[ \t]*(<time>\s*([^\s<]+)\s*</time>)\n?##s) { # empty element is treated like missing one
         $tim = my $orig_tim = $2;
+        $tim =~ s/(\.\d{3})\d+/$1/; # ignore any digits beyond milliseconds, as epoch_to_str() does not support them
         $tim =~ s/\.0+Z/Z/;
-        $tim_len = max($tim_len, length($tim));
         $sec = str_to_epoch($tim);
         $sec = 0 if $orig_tim eq "NO" || $orig_tim eq "NO_TIME";
         abort("FATAL: error parsing time value '$orig_tim' in point: $_[0]")
             unless defined $sec;
+        $tim = epoch_to_str($sec) if $tim =~ m/[+-][\d:]+$/; # convert time with numerical time zone offset to UTC
+        $tim_len = max($tim_len, length($tim));
         $sec += 0.001 if $tim =~ m/\.999Z/; # for some reason, at least OruxMaps on Android often reports 0.001 seconds less than a full second
         if (TIME_CORRECTION) {
             $sec += TIME_CORRECTION;
