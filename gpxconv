@@ -2042,8 +2042,8 @@ sub average {
             $pending_recalculation = 1;
             # individiual points are not marked as smoothened
             # only the total number of effectively smoothened point is reported
-            if (int(0.5 + abs($orig_lat - $LAT[$i])/10000) ||
-                int(0.5 + abs($orig_lon - $LON[$i])/10000) ||
+            if (int(0.5 + abs($orig_lat - $LAT[$i]) * 100000) || # see LAT_PRECISION
+                int(0.5 + abs($orig_lon - $LON[$i]) * 100000) || # see LON_PRECISION
                               $orig_ele ne "" && $ELE[$i] ne "" &&
                 int(0.5 + abs($orig_ele        - $ELE[$i]))) {
                 debug_log "smoothened point $i at $TIM[$i]: lat $orig_lat -> $LAT[$i], lon $orig_lon -> $LON[$i], ele $orig_ele -> $ELE[$i], avg_timediff = $avg_timediff";
