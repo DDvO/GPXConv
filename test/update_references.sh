@@ -66,3 +66,8 @@ mv test_merge_missing_time{,_reference}.out
 
 mv test_merge_same_position{,_reference}.log
 mv test_merge_same_position{,_reference}.out
+
+mv test_split{,_reference}.log
+mv test_split{,_reference}.out
+mv test_split{,_reference}_out_1.gpx
+mv test_split{,_reference}_out_2.gpx

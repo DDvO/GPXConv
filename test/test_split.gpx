@@ -1,0 +1,9 @@
+<!-- 1st waypoint is between the parts and thus must go only to overall output, while 2nd waypoint must go also to 2nd part -->
+<wpt lat="0.000" lon="0"><ele>0</ele><time>1970-01-01T00:00:30Z</time><name>between parts</name></wpt>
+<wpt lat="0.001" lon="0"><ele>0</ele><time>1970-01-01T00:01:00Z</time><name>in part 2</name></wpt>
+<trkseg>
+<trkpt lat="0.000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+</trkseg>
+<trkseg>
+<trkpt lat="0.001" lon="0"><ele>0</ele><time>1970-01-01T00:01:00Z</time></trkpt>
+</trkseg>

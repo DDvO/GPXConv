@@ -993,6 +993,10 @@ if ($prune_exts) {
     warning("-max_ext option has little effect since -prune_exts is given") if $max_ext;
 }
 abort "cannot smoothen tracks without sanitizing" if $smoothing && !$sanitize; # TODO maybe fix this limitation
+if ($split && !$segs && !$days) {
+    warning("-split option has no effect since neither -segs nor -days is given");
+    $split = undef;
+}
 
 $part_start  = 1 unless defined $part_start;
 $part_offset = 0 unless defined $part_offset;
@@ -2936,7 +2940,7 @@ sub print_point {
         print $out "</trkpt>\n";
 }
 
-sub print_part {
+sub print_part_close {
     my ($out, $p, $head, $wpts) = @_;
     my $stats = $stats_start.$STAT[$p].$final_text.$stats_end;
     info($stats) if $p == $all;
@@ -2987,29 +2991,40 @@ sub print_part {
     close $out;
 }
 
-my $all_wpts = "";
-if ($split) {
-    my $j = 0; # index for waypoints, which are assumed to be in same (time-wise) order as trackpoints and parts
+sub wpt_part { # the part that waypoint $j belongs to (based on @WIDX, else @WSEC), or undef if not found
+    my $j = $_[0];
+    # use track position of related trackpoint; it is undefined if there is none or it has been removed
+    my $pos = $WIDX[$j] == -1 ? undef : $POS[$WIDX[$j]];
+    my $sec = $WSEC[$j];
+    return undef if !(defined $pos || defined $sec);
     for (my $p = $all + 1; $p <= $part_last; $p++) {
-        my $part_wpts = "";
-        my $p_start_sec = $SEC[$PART_START_INDEX[$p]];
-        while ($j <= $#WTIM && (!defined $WSEC[$j] || !defined $p_start_sec || $WSEC[$j] < $p_start_sec)) {
-            last if $WIDX[$j] == $PART_START_INDEX[$p]; # fallback independent of availability of time info
-            $j++;
-        }
-        my $p_end_sec = $SEC[$PART_END_INDEX[$p]];
-        my $found_same_idx = 0;
-        while ($j <= $#WTIM && (!defined $WSEC[$j] || !defined $p_end_sec || $WSEC[$j] <= $p_end_sec)) {
-            if ($WIDX[$j] == $PART_END_INDEX[$p]) { # fallback independent of availability of time info
-                $found_same_idx = 1;
-            } else {
-                last if $found_same_idx;
-            }
-            my $wpt_str = wpt($j);
-            $all_wpts  .= $wpt_str; # assuming that the parts cover all data
-            $part_wpts .= $wpt_str if $WIDX[$j] != -1;
-            $j++;
-        }
+        my ($start, $end) = ($PART_START_INDEX[$p], $PART_END_INDEX[$p]);
+        next unless defined $start && defined $end;
+        return $p if defined $pos ? $POS[$start] <= $pos && $pos <= $POS[$end]
+            : defined $SEC[$start] && defined $SEC[$end] && $SEC[$start] <= $sec && $sec <= $SEC[$end];
+    }
+    return undef;
+}
+
+my $all_wpts = "";
+my @PART_WPTS;
+my $num_wpts_no_part = 0; # number of input waypoints not belonging to any part
+for (my $j = 0; $j <= $#WTIM; $j++) {
+    my $wpt_str = wpt($j);
+    $all_wpts .= $wpt_str;
+    next unless $split;
+    my $p = wpt_part($j);
+    if (defined $p) {
+        $PART_WPTS[$p] .= $wpt_str;
+    } elsif (defined $WSTR[$j]) { # input waypoint
+        $num_wpts_no_part++;
+    }
+}
+info(plural($num_wpts_no_part, "input waypoint")." not within the time range of any split part, included only in overall output")
+    if $num_wpts_no_part;
+
+if ($split) {
+    for (my $p = $all + 1; $p <= $part_last; $p++) {
         my $part_head = $HEAD;
         my $part_name = part_number('0', $p);
         $part_head =~ s|(<trk>)|$1<name><![CDATA[$split]]></name>|s unless $part_head =~ m|<trk>\s*<name>|s;
@@ -3018,17 +3033,13 @@ if ($split) {
         my $file_name = $split."_$part_name.gpx";
         my $out;
         open($out, "> $file_name") || abort("FATAL: cannot open spilt GPX output file $file_name: $.");
-        print_part($out, $p, $part_head, $part_wpts);
-    }
-} else {
-    for (my $j = 0; $j <= $#WTIM; $j++) {
-        $all_wpts .= wpt($j);
+        print_part_close($out, $p, $part_head, $PART_WPTS[$p] // "");
     }
 }
 
 my $all_head = $HEAD;
 print_line(""); # empty line before stats
-print_part($out, $all, $all_head, $all_wpts);
+print_part_close($out, $all, $all_head, $all_wpts);
 info("output ".points($num_points_output)
      .(defined $min_dist ? ", removing ".points($num_removed_min_dist)." closer than $min_dist m" : "")
      .(defined $min_angle ? ", removing ".points($num_removed_min_angle)." changing course less than $min_angle°" : ""));
