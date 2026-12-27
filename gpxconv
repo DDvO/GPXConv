@@ -3085,6 +3085,7 @@ if ($split) {
 
 my $all_head = $HEAD;
 print_line(""); # empty line before stats
+$num_points_output = $num_removed_min_dist = $num_removed_min_angle = 0; # do not count also the points in split parts
 print_part_close($out, $all, $all_head, $all_wpts);
 info("output ".points($num_points_output)
      .(defined $min_dist ? ", removing ".points($num_removed_min_dist)." closer than $min_dist m" : "")
