@@ -22,7 +22,7 @@ total moving time          = 0:06:00 h
 total average moving speed = 66.7 km/h
 1 section merged from alternative input
 7 merged points
-2 of 5 points being up to 60 seconds apart smoothened
+smoothened 2 of 5 points with both neighbors up to 60 seconds apart
 3 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end
