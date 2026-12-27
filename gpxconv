@@ -261,7 +261,6 @@ my @TIM; # or "" if not available
 my @SEC; # computed from @TIM, possibly adapted, or undefined if not available
 my @DIS2;# square sum of the LAT and COS(LAT)*LON differences from point before, 0 for first point
 my @DIS; # derived from LAT and LON, and ELE if available, also from point before, 0 for first point
-my @ANG; # horizontal direction change (i.e., turning angle) between last, current, and next point, undef if not available
 my @DIR; # the direction arriving at each point from the previous one, undef if not (yet) computed or invalidated
 my @SPD; # as recorded or computed (average from previous point if FLG contains COMPUTED_SPEED), or "" if not available
 my @CMT; # as given in input but without <cmt> and </cmt> tags, or "" if not available
@@ -828,28 +827,32 @@ sub get_direction { # compute and store in @DIR the direction from PREV($i) to $
     return $DIR[$i] = atan2($curr_lon_diff, $curr_lat_diff);
 }
 
-sub comp_angle { # calculate horizontal direction change (i.e., turning angle)
-    # between last, current, and next point, or undef if not available
+sub turning_angle { # calculate horizontal direction change between last, current, and next point, or undef if not available
+    my $i = $_[0];
+    my $next_i = NEXT($i);
+    return undef if !defined $next_i || $SEG[$next_i] || section($i) || section($next_i); # at end of segment or at merge start/pause
+    my ($theta1, $theta2) = (get_direction($i), get_direction($next_i));
+    return undef unless defined $theta1 && defined $theta2;
+    # debug (($theta1 * RAD2DEG)." <$i> ".($theta2* RAD2DEG));
+    my $theta_diff = ($theta2 - $theta1) * RAD2DEG; # not using '% 360' because it cuts off fractions
+    $theta_diff -= 360 if $theta_diff >=  180;
+    $theta_diff += 360 if $theta_diff <  -180;
+    return $theta_diff;
+}
+
+sub comp_angle { # for spike detection, calculate turning angle if average speed before and after current point is high enough
     # provides almost no efficiency penalty
     my ($i, $timediff, $dis) = @_;
     my ($theta_diff, $spd2) = (undef, "");
 
     my $next_i = NEXT($i);
-    if (defined $next_i && !$SEG[$next_i] && !section($i) && !section($next_i)) { # next point exists and is not at segment start and not at merge start/pause
+    if (defined $next_i) {
         my $next_dis      =              $DIS[$next_i];
         my $next_timediff = diff_defined($SEC[$next_i], $SEC[$i]);
         my $timediff2 = $timediff eq "" || !defined $next_timediff  ? 0 : $timediff + $next_timediff;
         my      $dis2 = $dis      eq "" ||          $next_dis eq "" ? 0 : $dis      + $next_dis;
         $spd2 = $timediff2 <= 0 || $dis2 <= 0 ? "" : $dis2 / $timediff2; # average speed
-        if ($spd2 ne "" && MPS2KMPH * $spd2 > MAX_PLAUSIBLE_ANGLE_SPD_THRESHOLD) {
-            my ($theta1, $theta2) = (get_direction($i), get_direction($next_i));
-            if (defined $theta1 && defined $theta2) {
-                # debug (($theta1 * RAD2DEG)." <$i> ".($theta2* RAD2DEG));
-                $theta_diff = ($theta2 - $theta1) * RAD2DEG; # not using '% 360' because it cuts off fractions
-                $theta_diff -= 360 if $theta_diff >=  180;
-                $theta_diff += 360 if $theta_diff <  -180;
-            }
-        }
+        $theta_diff = turning_angle($i) if $spd2 ne "" && $spd2 > MAX_PLAUSIBLE_ANGLE_SPD_THRESHOLD / MPS2KMPH;
     }
     return ($theta_diff, $spd2);
 }
@@ -1825,7 +1828,6 @@ sub sanitize
             # handle cases that involve point(s) before and may lead to removing current point
             my ($diff_ele, $timediff, $rate, $dis, $comp_spd, $acc) = comp_diffs($i);
             my ($theta_diff, $spd2) = comp_angle($i, $timediff, $dis); # for spike detection
-            $ANG[$i] = $theta_diff;
 
             if (!section($i) && # not at merge start/pause
                 !($FLG[$i] & COMPUTED_SPEED)) { # not already computed speed (due to interpolation of missing time)
@@ -2968,10 +2970,12 @@ sub print_part_close {
                 $recent_dist = 0;
             }
             if (defined $min_angle && $i != $PART_START_INDEX[$p] && !$SEG[$i]) {
-                if (defined $ANG[$i]) {
-                    # debug_log "$TIM[$i] recent_angle $recent_angle += abs($ANG[$i])";
-                    $recent_angle += abs($ANG[$i]);
-                    if ($recent_angle < $min_angle && !($FLG[$i] & STATISTICS_WPT)) {
+                my $angle = turning_angle($i); # independent of speed and sanitizing, and including the effect of smoothing
+                if (defined $angle) {
+                    # debug_log "$TIM[$i] recent_angle $recent_angle += abs($angle)";
+                    $recent_angle += abs($angle);
+                    if ($recent_angle < $min_angle && !($FLG[$i] & STATISTICS_WPT)
+                        && !$TXT[$i]) { # not losing points inserted before for bridging time gap
                         debug_log "$TIM[$i] removed due to recent_angle $recent_angle";
                         $num_removed_min_angle++;
                         next;
