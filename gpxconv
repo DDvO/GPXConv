@@ -2215,8 +2215,6 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
         $prev_date = $date if $days;
     }
     $new_part = 1 if $segs && $SEG[$i];
-    $DURATION[$part] = diff_defined($part_end_sec, $part_start_sec)
-        if defined $part && ($new_part || !defined NEXT($i)); # implies $i != 0
     if ($new_part) {
         next_part(++$day) if $days;
         next_part(++$seg) if $segs;
@@ -2229,7 +2227,10 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
     }
     # preliminary values are updated on each iteration:
     $part_end_sec = $SEC[$i] if defined $SEC[$i];
-    $PART_END_INDEX[$part] = $i if defined $part;
+    if (defined $part) {
+        $PART_END_INDEX[$part] = $i;
+        $DURATION[$part] = diff_defined($part_end_sec, $part_start_sec);
+    }
 
     if ($SEG[$i]) { # track segment start (which includes the start: !defined $prev_i)
         # (re-)start climb phase recognition
