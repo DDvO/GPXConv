@@ -1180,7 +1180,7 @@ sub read_tracks
                         if $lat != $prev_lat || $lon != $prev_lon;
                     print_trkpt_curr("WARNING: point before      ",
                                      "has same time but different altitude: $prev_ele m")
-                        if $ele != $prev_ele;
+                        if diff_nonempty($ele, $prev_ele); # altitude may be missing at one or both points
                 }
             }
 
