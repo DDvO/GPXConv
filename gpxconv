@@ -1136,7 +1136,7 @@ sub read_tracks
 
         sub warn_smoothing {
             warning("smoothing has already been done on input")
-                if $smoothing && $_[0] =~ m#(\d+) points .*?smoothened($|\W)# && $1 > 0;
+                if $smoothing && $_[0] =~ m#(\d+) (of \d+ )?points? being .*?smoothened($|\W)# && $1 > 0; # "of ..." is not in older output
         }
         if ($state == 0) {
             # processing first header (of first input file)
@@ -1153,7 +1153,7 @@ sub read_tracks
             $state = 1; # expecting the very first trkpt
         } elsif (m#(<gpx[ >])#s) { # processing further GPX header, typically from next file
             ++$num_ignored_hdrs;
-            warn_smoothing($1) if m#\r?\nGPXConv statistics (.*?smoothened)(.*?)GPXConv statistics end\r?\n#;
+            warn_smoothing($1) if m#\r?\nGPXConv statistics (.*?)GPXConv statistics end\r?\n#s;
             if (!$merge && $#TIM >= 0) { # typically, new file
                 info_trkpt($i - 1, "end of  segment at") if $i != $i_start;
                 info("further track, from file $ARGV");
