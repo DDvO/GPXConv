@@ -10,7 +10,7 @@ echo "### test_minimal ###################################################"
     diff test_minimal.out{2,3};
     diff test_minimal.log{2,3}
 
-../gpxconv -info_wpts -warn_wpts test_minimal.gpx -merge test_minimal.gpx >test_minimal_merge.out  2>test_minimal_merge.log;
+        ../gpxconv -info_wpts -warn_wpts -lean_stat_wpts test_minimal.gpx -merge test_minimal.gpx >test_minimal_merge.out 2>test_minimal_merge.log;
     diff test_minimal_merge{_reference,}.out;
     diff test_minimal_merge{_reference,}.log
 #   diff test_minimal{,_merge}_reference.out

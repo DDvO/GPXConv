@@ -2651,9 +2651,9 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     my $text__ascent = sum_avg_rate($SUM__ASCENT[$p], $TIME__ASCENT[$p], $MISSING__ASCENT_TIME[$p]);
     my $text_descent = sum_avg_rate($SUM_DESCENT[$p], $TIME_DESCENT[$p], $MISSING_DESCENT_TIME[$p]);
 
-    my $max_spd_text  = "max speed        = $Max_spd km/h"; # may use "" if not defined
-    my $min_ele_text  = "min altitude     = $Min_ele m";    # may use "" if not defined
-    my $max_ele_text  = "max altitude     = $Max_ele m";    # may use "" if not defined
+    my $max_spd_text  = $Max_spd eq "" ? "" : "max speed        = $Max_spd km/h";
+    my $min_ele_text  = $Min_ele eq "" ? "" : "min altitude     = $Min_ele m";
+    my $max_ele_text  = $Max_ele eq "" ? "" : "max altitude     = $Max_ele m";
     my $ascent_text   = "total  ascent    = $text__ascent";
     my $descent_text  = "total descent    = $text_descent";
     my $max__asc_text = "max rolling average  ascent (slope) = $Max__asc";
@@ -2690,7 +2690,10 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     add_stat_point($MAX_GAIN_INDEX [$p], $Part.$max_gain_text, undef, EMOJI_PREFIX."⏫", $p);
     add_stat_point($MAX_LOSS_INDEX [$p], $Part.$max_loss_text, undef, EMOJI_PREFIX."⏬", $p);
     $LAT[$PART_END_INDEX[$all]] += 0.00001 if $p != $all && $p == $part_last; # make sure that last "part end" wpt is placed separately
-    my $extra = $lean_stat_wpts ? ("; $max_spd_text; $min_ele_text; $max_ele_text") =~ s/\s+/ /gr : "";
+    my $extra = "";
+    if ($lean_stat_wpts) {
+        $extra .= $_ eq "" ? "" : "; $_" for ($max_spd_text, $min_ele_text, $max_ele_text); # skip any not available
+    }
     add_stat_point($PART_END_INDEX [$p],       $part_end_text, $extra, EMOJI_PREFIX.($p == $all ? "⏹️" : $days ? "😴" : "🈁"), $p);
     # missing a "pause" symbol or the like for segment ends etc., was using "🎬" before instead of "🈁"
     $LAT[$PART_END_INDEX[$all]] -= 0.00001 if $p != $all && $p == $part_last; # make sure that last "part end" wpt is placed separately
