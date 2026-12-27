@@ -886,7 +886,7 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
             abort("cannot use both -segs and -$opt option") if $segs;
             $days = 1;
         }
-        if ($#ARGV - $i >= 1 && $arg1 =~ m/^\d/) {
+        if ($#ARGV - $i >= 1 && $arg1 =~ m/^\d+(\.\.|[-+.\d]*$)/) { # looks like a range, not like a file name such as 2024.gpx
             abort("argument '$arg1' of -$opt option is not of the form <n>..[<m>][(+|-)<d>] with natural numbers n, m, and integer d")
             unless $arg1 =~ m/^(\d+)\.\.(\d+)?([-+]\d+)?+$/ && $1 > 0;
             ($part_start, $part_end, $part_offset) = ($1, $2, $3); # $part_end < $part_start will lead to empty selection, just like without $opt
