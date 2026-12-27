@@ -1,0 +1,46 @@
+<gpx creator="GPXConv v2.9.3" version="1.1">
+<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="-179.99900" maxlat="0.00000" maxlon="179.99993"/></metadata>
+<!-- track crosses the 180 degree meridian twice; 2nd point should not be ignored, and its longitude smoothened to 179.99993,
+     the average of the first three points: relative to the meridian, (-0.0010 - 0.0002 + 0.0010) / 3 = -0.00007;
+     a point should be inserted at longitude 179.99950, in the middle of the 40 minutes gap between the last two points:
+     relative to the meridian, (0.0010 - 0.0020) / 2 = -0.0005; waypoint should be recognized as being close to the track -->
+<wpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
+<wpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
+<wpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
+<wpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average ascent (slope) = none]</name><src>GPXConv</src><sym>↗️</sym></wpt>
+<wpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
+<wpt lat="0.00000" lon="179.99993"><ele>0</ele><time>1970-01-01T00:00:10Z</time><name>[1970-01-01T00:00:10Z max ascent rate = +0 m/h at 37 km/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
+<wpt lat="0.00000" lon="179.99993"><ele>0</ele><time>1970-01-01T00:00:10Z</time><name>[1970-01-01T00:00:10Z max descent rate = 0 m/h at 37 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
+<wpt lat="0.00000" lon="-179.99980"><ele>0</ele><time>1970-01-01T00:00:15Z</time></wpt>
+<wpt lat="0.00000" lon="-179.99900"><ele>0</ele><time>1970-01-01T00:00:20Z</time><name>[1970-01-01T00:00:20Z max speed = 43 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
+<wpt lat="0.00000" lon="179.99800"><ele>0</ele><time>1970-01-01T00:40:20Z</time><name>[1970-01-01T00:40:20Z end; total length = 0.556 km; gross duration = 0:40:20 h; total moving time = 0:00:20 h; total average moving speed = 40.0 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<trk>
+<cmt>
+GPXConv statistics (not including periods between segments)
+At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: start
+At lat,lon,ele = 0.00000,-179.99900,0 time = 1970-01-01T00:00:20Z: max speed        =    43 km/h
+At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
+At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
+At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
+At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 37 km/h
+At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 37 km/h
+At lat,lon,ele = 0.00000, 179.99800,0 time = 1970-01-01T00:40:20Z: end
+total length               = 0.556 km
+gross duration             = 0:40:20 h
+total moving time          = 0:00:20 h
+total average moving speed = 40.0 km/h
+smoothened 1 of 1 point with both neighbors up to 60 seconds apart
+1 point inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+</cmt>
+<trkseg>
+<trkpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.00000" lon="179.99993"><ele>0</ele><time>1970-01-01T00:00:10Z</time><src>computed speed</src><extensions><speed>37</speed></extensions></trkpt>
+<trkpt lat="0.00000" lon="-179.99900"><ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>43</speed></extensions></trkpt>
+<trkpt lat="0.00000" lon="179.99950"><ele>0</ele><time>1970-01-01T00:20:20Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
+<trkpt lat="0.00000" lon="179.99800"><ele>0</ele><time>1970-01-01T00:40:20Z</time><src>computed speed</src><extensions><speed> 1</speed></extensions></trkpt>
+</trkseg>
+</trk>
+</gpx>

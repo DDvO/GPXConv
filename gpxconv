@@ -717,13 +717,28 @@ sub recalculate_all {
     recalculate_SPD($i);
 }
 
+# return the given longitude, shifted by 360 degrees if needed to be within 180 degrees of the given reference.
+# This is needed for calculating with longitudes of points on different sides of the 180 degree meridian.
+# With reference 0, the result is in the regular range -180..180.
+sub near_lon {
+    my ($lon, $ref_lon) = @_;
+    my $diff = $lon - $ref_lon;
+    return $diff > 180 ? $lon - 360 : $diff < -180 ? $lon + 360 : $lon;
+}
+# return near_lon($lon, $ref_lon) - $ref_lon, calculated directly for performance reasons
+sub diff_near_lon {
+    my ($lon, $ref_lon) = @_;
+    my $diff = $lon - $ref_lon;
+    return $diff > 180 ? $diff - 360 : $diff < -180 ? $diff + 360 : $diff;
+}
+
 # https://stackoverflow.com/questions/639695/how-to-convert-latitude-or-longitude-to-meters
 sub sq_distance_2d {
     my ($lat, $lon, $lat2, $lon2) = @_;
     my $diff_lat = ($lat - $lat2) * METERS_PER_DEGREE_LAT;
     return $diff_lat * $diff_lat if $lon == $lon2; # optimization in special case, no need to use cos()
     # using cos() directly is faster than caching it; using the mean latitude matters only for points far apart
-    my $diff_lon = ($lon - $lon2) * METERS_PER_DEGREE_LAT * cos(($lat + $lat2) / (2 * RAD2DEG));
+    my $diff_lon = diff_near_lon($lon, $lon2) * METERS_PER_DEGREE_LAT * cos(($lat + $lat2) / (2 * RAD2DEG));
     # my $diff_lon = ($lon * cos(deg2rad($lat)) - $prev_lon * cos(deg2rad($prev_lat))) * METERS_PER_DEGREE_LAT;
     return $diff_lat * $diff_lat + $diff_lon * $diff_lon;
 }
@@ -808,7 +823,7 @@ sub get_direction { # compute and store in @DIR the direction from PREV($i) to $
     my $curr_lat_diff = $LAT[$i] - $LAT[$prev_i];
     # scale to same unit as for latitude; using cos() directly is faster than approximating or caching it;
     # for performance reasons, not using the mean latitude of the two points, which would hardly be more accurate:
-    my $curr_lon_diff = ($LON[$i] - $LON[$prev_i]) * cos($LAT[$i] / RAD2DEG);
+    my $curr_lon_diff = diff_near_lon($LON[$i], $LON[$prev_i]) * cos($LAT[$i] / RAD2DEG);
     return undef unless $curr_lat_diff || $curr_lon_diff;
     return $DIR[$i] = atan2($curr_lon_diff, $curr_lat_diff);
 }
@@ -1979,7 +1994,7 @@ sub check_waypoints {
         my $diff_sec_i2_i1 = diff_defined($SEC[$i2], $SEC[$i1]);
         my $linear_factor = $diff_sec_i2_i1 ? ($sec - $SEC[$i1]) / $diff_sec_i2_i1 : 0;
         my $lat = $LAT[$i1] + ($LAT[$i2] - $LAT[$i1]) * $linear_factor;
-        my $lon = $LON[$i1] + ($LON[$i2] - $LON[$i1]) * $linear_factor;
+        my $lon = near_lon($LON[$i1] + diff_near_lon($LON[$i2], $LON[$i1]) * $linear_factor, 0);
         my $ele2 = $ELE[$i2] eq "" ? ($WELE[$j] eq "" ? $ELE[$i1] : $WELE[$j]) : $ELE[$i2];
         my $ele1 = $ELE[$i1] eq "" ? $ele2 : $ELE[$i1];
         my $ele = $ele1 eq "" || $ele2 eq "" ? ""
@@ -2037,7 +2052,8 @@ sub average {
             $num_smoothening_candidates++;
             # using original (pre-smoothing) value of prev to keep the filter symmetric (zero-phase):
             $LAT[$i] = average($prev_orig_lat, $orig_lat, $LAT[$next_i], $diff_time1, $diff_time2);
-            $LON[$i] = average($prev_orig_lon, $orig_lon, $LON[$next_i], $diff_time1, $diff_time2);
+            $LON[$i] = near_lon(average(near_lon($prev_orig_lon, $orig_lon), $orig_lon,
+                                        near_lon($LON[$next_i] , $orig_lon), $diff_time1, $diff_time2), 0);
             $ELE[$i] = average($prev_orig_ele, $orig_ele, $ELE[$next_i], $diff_time1, $diff_time2)
                 if $prev_orig_ele ne "" && $orig_ele ne "" && $ELE[$next_i] ne "";
             my $const_2d = $LAT[$i] == $orig_lat && $LON[$i] == $orig_lon &&
@@ -2047,7 +2063,7 @@ sub average {
             # individiual points are not marked as smoothened
             # only the total number of effectively smoothened point is reported
             if (int(0.5 + abs($orig_lat - $LAT[$i]) * 100000) || # see LAT_PRECISION
-                int(0.5 + abs($orig_lon - $LON[$i]) * 100000) || # see LON_PRECISION
+                int(0.5 + abs(diff_near_lon($orig_lon, $LON[$i])) * 100000) || # see LON_PRECISION
                               $orig_ele ne "" && $ELE[$i] ne "" &&
                 int(0.5 + abs($orig_ele        - $ELE[$i]))) {
                 debug_log "smoothened point $i at $TIM[$i]: lat $orig_lat -> $LAT[$i], lon $orig_lon -> $LON[$i], ele $orig_ele -> $ELE[$i], avg_timediff = $avg_timediff";
@@ -2764,7 +2780,7 @@ sub insert_points_in_gaps { # only done virtually, as string to be printed befor
             # my $sq_dis2d_delta  = $sq_dis2d / $n_spans / $n_spans;
             # my      $dis_delta  =    $dis   / $n_spans;
             my $lat_delta = ($lat - $LAT[$p]) / $n_spans;
-            my $lon_delta = ($lon - $LON[$p]) / $n_spans;
+            my $lon_delta = diff_near_lon($lon, $LON[$p]) / $n_spans;
             my $sec_delta = $diff_time / $n_spans; # 0 < $sec_delta <= INSERTION_MAX_GAP
             my $ele_delta = diff_nonempty($ele, $ELE[$p]);
             $ele_delta /= $n_spans if defined $ele_delta;
@@ -2815,7 +2831,7 @@ sub insert_points_in_gaps { # only done virtually, as string to be printed befor
                         if $src_wpts && $src && $src =~ m|$src_wpts|;
                 }
                 $lat += $lat_delta;
-                $lon += $lon_delta;
+                $lon = near_lon($lon + $lon_delta, 0);
                 $ele += $ele_delta if defined $ele_delta;
                 $sec += $sec_delta;
             }

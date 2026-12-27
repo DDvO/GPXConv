@@ -74,3 +74,6 @@ mv test_split{,_reference}_out_2.gpx
 
 mv test_angles{,_reference}.log
 mv test_angles{,_reference}.out
+
+mv test_meridian{,_reference}.log
+mv test_meridian{,_reference}.out

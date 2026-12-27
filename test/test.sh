@@ -156,3 +156,9 @@ echo "### test_angles ####################################################"
 ../gpxconv -min_angle 1 test_angles.gpx >test_angles.out 2>test_angles.log;
     diff test_angles{_reference,}.out;
     diff test_angles{_reference,}.log
+
+echo
+echo "### test_meridian ##################################################"
+../gpxconv -smooth test_meridian.gpx >test_meridian.out 2>test_meridian.log;
+    diff test_meridian{_reference,}.out;
+    diff test_meridian{_reference,}.log
