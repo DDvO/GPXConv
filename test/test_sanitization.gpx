@@ -10,7 +10,8 @@
 
 <trk>
  <trkseg>
-  <trkpt lat="0.0" lon="1.0">    <ele>0</ele><time>1969-12-31T23:30:00Z</time><cmt>recorded speed is negative; at track start</cmt><extensions><gpxtpx:TrackPointExtension><gpxtpx:speed>-0.01</gpxtpx:speed></gpxtpx:TrackPointExtension></extensions></trkpt>
+  <trkpt lat="0.0" lon="1.0"> <ele>-500</ele><time>1969-12-31T23:15:00Z</time><cmt>altitude is less than -450; at track start, with more points to be ignored than at track end</cmt></trkpt>
+  <trkpt lat="0.0" lon="1.0">    <ele>0</ele><time>1969-12-31T23:30:00Z</time><cmt>recorded speed is negative</cmt><extensions><gpxtpx:TrackPointExtension><gpxtpx:speed>-0.01</gpxtpx:speed></gpxtpx:TrackPointExtension></extensions></trkpt>
   <trkpt lat="0.0" lon="1.0">    <ele>0</ele><time>1969-12-31T23:45:00Z</time><cmt>recorded speed 360 is higher than 200</cmt><extensions><gpxtpx:TrackPointExtension><gpxtpx:speed>100</gpxtpx:speed></gpxtpx:TrackPointExtension></extensions></trkpt>
   <trkpt lat="0.0" lon="1.0">    <ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
   <trkpt lat="0.0" lon="1.00101"><ele>0</ele><time>1970-01-01T00:00:02Z</time><cmt>speed 202 is higher than 200</cmt></trkpt>

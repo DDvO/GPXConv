@@ -252,6 +252,7 @@ sub PREV { return defined $_[0] ? $PREV[$_[0]] : undef; }
 sub NEXT { return defined $_[0] ? $NEXT[$_[0]] : undef; }
 my @TXT; # text (containing trkpt output) to prepend when printing
 my @IGN; # number of points ignored immediately before this one
+my $num_ignored_final = 0; # number of points ignored at the end of the track, after the last one remaining
 my @SEG;
 my @FLG;
 my @LAT;
@@ -1488,8 +1489,8 @@ sub remove_trkpt {
     # check_PREV_NEXT($next_i);
 
     # optionally indicate that previous point has been ignored, in addition to any points ignored before the removed point:
-    # debug "IGN[".($next_i // 0)."]==".($IGN[$next_i // 0])." += IGN[".$i."]==$IGN[$i] + $count_ignored";
-    $IGN[$next_i // 0] += $IGN[$i] + $count_ignored; # do this also past end (wrapping around in array)
+    # debug "".(defined $next_i ? "IGN[$next_i]==$IGN[$next_i]" : $num_ignored_final)." += IGN[$i]==$IGN[$i] + $count_ignored";
+    (defined $next_i ? $IGN[$next_i] : $num_ignored_final) += $IGN[$i] + $count_ignored;
     return unless defined $next_i;
 
     $TXT[$next_i] = defined $TXT[$i] ? $TXT[$i] . ($TXT[$next_i] // "") : $TXT[$next_i]; # not actually needed before points get inserted on time gaps
@@ -1884,9 +1885,9 @@ sub sanitize
             remove_trkpt($i, 1); # also recalculates speed etc. of former point $next_i relative to its new previous point
         }
 
-        # debug "$i $tim $num_removals_in_row vs. $IGN[$i] $IGN[$next_i]";
+        # debug "$i $tim $num_removals_in_row vs. $IGN[$i] ".(defined $next_i ? $IGN[$next_i] : $num_ignored_final);
         my $num_removals_in_row2 = $IGN[$i];
-        my $curr_not_ignored = ($IGN[$next_i // 0] // 0) == 0; # also past end (wrapping around in array)
+        my $curr_not_ignored = (defined $next_i ? $IGN[$next_i] : $num_ignored_final) == 0;
         # warning("ignored $num_removals_in_row2 points in a row") if $num_removals_in_row2 > 1 && $curr_not_ignored;
         if (!$ignore) {
             abort_trkpt($i, "$tim internal inconsistency on number of most recent removals in a row: ".
@@ -1898,13 +1899,12 @@ sub sanitize
             abort_trkpt($i, "internal inconsistency on condition for reporting number of most recent removals in a row at");
         }
     }
-    my $num_removals_in_row_final = $IGN[$PART_START_INDEX[$all]]; # past end, wrapping around in array
-    # warning("ignored $num_removals_in_row_final points in a row") if $num_removals_in_row_final > 1;
+    # warning("ignored $num_ignored_final points in a row") if $num_ignored_final > 1;
     abort_trkpt($PART_END_INDEX[$all], "internal inconsistency on reporting number of final removals in a row: ".
-                "$num_removals_in_row vs. $num_removals_in_row_final at")
-        if       $num_removals_in_row !=  $num_removals_in_row_final;
+                "$num_removals_in_row vs. $num_ignored_final at")
+        if       $num_removals_in_row !=  $num_ignored_final;
     warning("ignored $num_removals_in_row points in a row") if $num_removals_in_row > 1;
-    # note that in the GPX output information on points sanitzed at the end of the track will get lost
+    # note that in the GPX output the number of points ignored at the end of the track will be given at its first point
 
     $avg_timediff = $num_pts_mov   ? $sum_timediff_mov0  / $num_pts_mov
                   : $num_pts_still ? $sum_timediff_still / $num_pts_still
@@ -1948,7 +1948,7 @@ sub check_waypoints {
             last;
         }
         # find trackpoint $i2 at or just after wpt
-        my $i2 = 0; # would be more efficient to do this just before the wpt loop, but then cannot deal with wpts not in time order
+        my $i2 = $PART_START_INDEX[$all]; # would be more efficient to do this just before the wpt loop, but then cannot deal with wpts not in time order
         my $i1; # most recent trackpoint having time info, otherwise undefined; ulimately becomes same as $i2 if no such trackpoint exists
         while (defined NEXT($i2) && (!defined $SEC[$i2] || $SEC[$i2] < $sec))
         {
@@ -2861,7 +2861,10 @@ my $stats_end = "elevation ". (!GEOID_ELE_CORRECTION ? "not corrected" :
     . TOOL_NAME." statistics end";
 
 # remove any instance of our comment on ignored points from the given variable and return the number of points it gave, else 0
-sub remove_ignored_count { return $_[0] =~ s#(\d+) (previous|final) points? ignored(; )?##s ? $1 : 0; }
+sub remove_ignored_count {
+    my $kind = $_[1] // "previous|final"; # optional
+    return $_[0] =~ s#(\d+) ($kind) points? ignored(; )?##s ? $1 : 0;
+}
 sub prepend_ignored_count {
     my ($count, $kind, $cmt) = @_;
     my $ign_str = plural($count, "$kind point")." ignored";
@@ -2880,9 +2883,11 @@ for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
 
     if (!DISABLE_TRKPT_CMT) {
         my $cmt = $CMT[$i];
-        if ($IGN[$i]) {
-            my $old_count = remove_ignored_count($cmt);
-            $cmt = prepend_ignored_count(($ARGV =~ m/^(test.*?\.out)\d$/ ? 0 : $old_count) + $IGN[$i], $i ? "previous" : "final", $cmt);
+        foreach (["final", defined PREV($i) ? 0 : $num_ignored_final], ["previous", $IGN[$i]]) {
+            my ($kind, $count) = @$_;
+            next unless $count;
+            my $old_count = remove_ignored_count($cmt, $kind);
+            $cmt = prepend_ignored_count(($ARGV =~ m/^(test.*?\.out)\d$/ ? 0 : $old_count) + $count, $kind, $cmt);
         }
         $cmt .= append_unless_present($cmt, "start alternative"    ) if $FLG[$i] & START_MERGE;
         $cmt .= append_unless_present($cmt, "pause alternative"    ) if $FLG[$i] & PAUSE_MERGE;
