@@ -1305,25 +1305,23 @@ sub read_tracks
                 my $ele_diff = $ele - $ele_curr;
                 # $ele_miss_length == 0 is special case of missing altitude over a stretch with all same lat/lon
                 my $ele_gradient = $ele_miss_length > 0 ? $ele_diff / $ele_miss_length : $ele_diff / ($i - $ele_miss_start + 1);
-                if ($ele_gradient != 0) {
-                    for (my $j = $ele_miss_start; $j < $i_end; $j++) {
-                        my $dis_j = $dis_read{$j} // $DIS[$j]; # like for $ele_miss_length
-                        $ele_curr += ($ele_miss_length > 0 ? $dis_j : 1) * $ele_gradient;
-                        $ELE[$j]  = sprintf ELE_PRECISION3, $ele_curr;
-                        $FLG[$j] |= INTERPOLATED_ELE;
-                        $ele_full_len = max($ele_full_len, length($ELE[$j]));
-                        my $prev_dis = $DIS[$j];
-                        recalculate_all($j, 1); # 2d part did not change
-                        $tim_miss_length += $DIS[$j] - $prev_dis if $tim_miss_start != $i_start && $j >= $tim_miss_start;
-                        # not changing $ele nor $prev_ele such that below time interpolation is not affected
-                        my $Tim = $TIM[$j] ne "" ? $TIM[$j] : "NO_TIME";
-                        debug_log "interpolating missing ele at point $j $Tim: new ele=$ELE[$j] dis=$DIS[$j]";
-                    }
-                    if ($i_end < $i) { # have been carrying over ele to end of last section
-                        recalculate_all($i_end, 1); # 2d part did not change
-                    } else {
-                        $dis = distance_3d($sq_dis2d, $ele, $ELE[$i_end - 1]); # recalculation of 3d part
-                    }
+                for (my $j = $ele_miss_start; $j < $i_end; $j++) {
+                    my $dis_j = $dis_read{$j} // $DIS[$j]; # like for $ele_miss_length
+                    $ele_curr += ($ele_miss_length > 0 ? $dis_j : 1) * $ele_gradient;
+                    $ELE[$j]  = sprintf ELE_PRECISION3, $ele_curr;
+                    $FLG[$j] |= INTERPOLATED_ELE;
+                    $ele_full_len = max($ele_full_len, length($ELE[$j]));
+                    my $prev_dis = $DIS[$j];
+                    recalculate_all($j, 1); # 2d part did not change
+                    $tim_miss_length += $DIS[$j] - $prev_dis if $tim_miss_start != $i_start && $j >= $tim_miss_start;
+                    # not changing $ele nor $prev_ele such that below time interpolation is not affected
+                    my $Tim = $TIM[$j] ne "" ? $TIM[$j] : "NO_TIME";
+                    debug_log "interpolating missing ele at point $j $Tim: new ele=$ELE[$j] dis=$DIS[$j]";
+                }
+                if ($i_end < $i) { # have been carrying over ele to end of last section
+                    recalculate_all($i_end, 1); # 2d part did not change
+                } else {
+                    $dis = distance_3d($sq_dis2d, $ele, $ELE[$i_end - 1]); # recalculation of 3d part
                 }
                 $ele_miss_start = $i_start;
             }
