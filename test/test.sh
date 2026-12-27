@@ -78,7 +78,7 @@ echo "### test_merge_distance ############################################"
 
 echo
 echo "### test_missing_time ##############################################"
-../gpxconv test_missing_time.gpx >test_missing_time.out 2>test_missing_time.log;
+../gpxconv -begin 1970-01-01T02:00:00+02:00 -end 1970-01-01T00:00:05 test_missing_time.gpx >test_missing_time.out 2>test_missing_time.log;
     diff test_missing_time{_reference,}.out;
     diff test_missing_time{_reference,}.log
 

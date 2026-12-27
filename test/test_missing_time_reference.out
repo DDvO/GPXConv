@@ -1,7 +1,8 @@
 <gpx creator="GPXConv v2.9.3" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00050" maxlon="0.00000"/></metadata>
 <!-- interpolated times of 2nd and 3rd point, 1 and 1.5 seconds, are too close to the first point;
-     times of 1st and 4th point, given with 7 decimals and/or time zone offset, should be 0 and 5 seconds -->
+     times of 1st and 4th point, given with 7 decimals but no time zone and with time zone offset, should be 0 and 5 seconds;
+     -begin and -end, given with time zone offset and without time zone, are the same times, so no point should be ignored -->
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
@@ -28,6 +29,8 @@ gross duration             = 0:00:05 h
 total moving time          = 0:00:05 h
 total average moving speed = 40.0 km/h
 2 points less than 2 sec apart filtered out
+0 points with time before 1970-01-01T00:00:00Z filtered out
+0 points with time after  1970-01-01T00:00:05Z filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end
