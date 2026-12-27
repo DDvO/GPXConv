@@ -1,6 +1,7 @@
 <gpx creator="GPXConv v2.9.3" version="1.1">
-<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00100" maxlon="0.00000"/></metadata>
-<!-- 3rd point is not moved by smoothing, while the 2nd one is; 5th point is ignored, 6th one has same position -->
+<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00101" maxlon="0.00000"/></metadata>
+<!-- 3rd point is not moved by smoothing, while the 2nd one is; 5th point is ignored, 6th one has same position;
+     7th point should have non-zero speed (1 km/h) despite its small distance (0.7 m), even though there was no movement before -->
 <wpt lat="0.00100" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
 <wpt lat="0.00100" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
 <wpt lat="0.00100" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
@@ -9,7 +10,7 @@
 <wpt lat="0.00038" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:10Z</time><name>[1970-01-01T00:00:10Z max speed = 25 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
 <wpt lat="0.00038" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:10Z</time><name>[1970-01-01T00:00:10Z max ascent rate = +0 m/h at 25 km/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00038" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:10Z</time><name>[1970-01-01T00:00:10Z max descent rate = 0 m/h at 25 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
-<wpt lat="0.00100" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:01:50Z</time><name>[1970-01-01T00:01:50Z end; total length = 0.222 km; gross duration = 0:01:50 h; total moving time = 0:01:40 h; total average moving speed = 8.0 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="0.00101" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:01:52Z</time><name>[1970-01-01T00:01:52Z end; total length = 0.223 km; gross duration = 0:01:52 h; total moving time = 0:01:42 h; total average moving speed = 7.9 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including 1 sanitized trackpoint nor periods between segments)
@@ -21,11 +22,11 @@ At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling a
 At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
 At lat,lon,ele = 0.00038,0.00000,   0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 25 km/h
 At lat,lon,ele = 0.00038,0.00000,   0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 25 km/h
-At lat,lon,ele = 0.00100,0.00000,   0 time = 1970-01-01T00:01:50Z: end
-total length               = 0.222 km
-gross duration             = 0:01:50 h
-total moving time          = 0:01:40 h
-total average moving speed = 8.0 km/h
+At lat,lon,ele = 0.00101,0.00000,   0 time = 1970-01-01T00:01:52Z: end
+total length               = 0.223 km
+gross duration             = 0:01:52 h
+total moving time          = 0:01:42 h
+total average moving speed = 7.9 km/h
 1 point ignored due to altitude less than -450 m
 smoothened 1 of 2 points with both neighbors up to 60 seconds apart
 0 points inserted due to time gaps > 1800 seconds
@@ -38,6 +39,7 @@ GPXConv statistics end
 <trkpt lat="0.00000" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>15</speed></extensions></trkpt>
 <trkpt lat="0.00000" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:00:30Z</time><src>computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
 <trkpt lat="0.00100" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:01:50Z</time><cmt>1 previous point ignored</cmt><src>computed speed</src><extensions><speed> 5</speed></extensions></trkpt>
+<trkpt lat="0.00101" lon="0.00000"><ele>   0</ele><time>1970-01-01T00:01:52Z</time><src>computed speed</src><extensions><speed> 1</speed></extensions></trkpt>
 </trkseg>
 </trk>
 </gpx>

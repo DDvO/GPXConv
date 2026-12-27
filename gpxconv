@@ -720,18 +720,10 @@ sub sq_distance_2d {
     # my $diff_lon = ($lon * cos(deg2rad($lat)) - $prev_lon * cos(deg2rad($prev_lat))) * METERS_PER_DEGREE_LAT;
     return $diff_lat * $diff_lat + $diff_lon * $diff_lon;
 }
-my @SQR;
-sub sqrt_with_cache {
-    my $sq_dis = $_[0];
-    # with the following, cache hit rate is around 98% and resulting error is rarely more than a meter:
-    return sqrt($sq_dis) if $sq_dis >= 10000; #  do not cache for distances >= 100 m
-    my $rounded_sq_dis = $sq_dis + 0.5;
-    return $SQR[$rounded_sq_dis] // ($SQR[$rounded_sq_dis] = sqrt($sq_dis));
-}
 sub distance_3d {
     my ($sq_dis2d, $ele, $ele2) = @_;
     my $diff_ele = diff_nonempty($ele, $ele2) // 0; # assuming no altitude change if no altitude available
-    return sqrt_with_cache($sq_dis2d + $diff_ele * $diff_ele);
+    return sqrt($sq_dis2d + $diff_ele * $diff_ele); # using sqrt() directly is faster than caching it, and more accurate
 }
 sub distance {
     my ($lat, $lon, $ele, $lat2, $lon2, $ele2) = @_;
@@ -775,7 +767,7 @@ sub slope {
     my $sq_dis_2d = $DIS2[$i]; # not taking into account: $ele_avg = ($ELE[$i] + $ELE[$prev_i]) / 2
     $value = $ele_diff == 0 ? 0
         : $sq_dis_2d == 0 ? ($ele_diff < 0 ? -90 : 90)
-        : atan2($ele_diff, sqrt_with_cache($sq_dis_2d)) * RAD2DEG;
+        : atan2($ele_diff, sqrt($sq_dis_2d)) * RAD2DEG;
     debug_log "$i $TIM[$i]     slope=$value";
     return ($SLO[$i] = $value);
 }
