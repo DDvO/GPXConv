@@ -340,7 +340,7 @@ use List::Util qw[min max];
 
 # http://stackoverflow.com/questions/178539/how-do-you-round-a-floating-point-number-in-perl
 use Math::Round qw(nearest);
-use Math::Trig  qw(deg2rad pi2);   # use Math::Trig 'great_circle_distance';
+use Math::Trig  qw(pi2);  # use Math::Trig 'great_circle_distance';
 use constant    RAD2DEG => 360 / pi2;
 use File::Temp  qw(tempfile);
 
@@ -710,26 +710,13 @@ sub recalculate_all {
     recalculate_SPD($i);
 }
 
-#my @COS2; # approximation of cos(2phi) for efficiency
-#for (my $phi2 = 0; $phi2 <= 180; $phi2++) {
-#    $COS2[-$phi2] = $COS2[$phi2] = abs(cos(deg2rad(($phi2 + 1) / 2)));
-#    # error in cos(deg2rad(($phi2 / 2))) - $COS2[$phi2]
-#    # max absolute error is < 0.0088
-#    # max relative error is < 0.027  for latitudes below North Cape
-#}
 # https://stackoverflow.com/questions/639695/how-to-convert-latitude-or-longitude-to-meters
-my @COS;
 sub sq_distance_2d {
     my ($lat, $lon, $lat2, $lon2) = @_;
     my $diff_lat = ($lat - $lat2) * METERS_PER_DEGREE_LAT;
     return $diff_lat * $diff_lat if $lon == $lon2; # optimization in special case, no need to use cos()
-    # with the following two approximations, cache hit rate is around 90% and resulting error is rarely more than a meter:
-    my $mean_lat = ($lat + $lat2) / 2;
-    # cosine cache input resolution 0.0001 deg corresponding to < 10 meters:
-    my $rounded_scaled_abs_mean_lat = ($mean_lat < 0 ? -$mean_lat : $mean_lat) * 10000 + 0.5;
-    my $diff_lon = ($lon - $lon2) * METERS_PER_DEGREE_LAT *
-        # $COS2[$lat + $lat2]; # optimization would provide almost no efficiency advantage
-        ($COS[$rounded_scaled_abs_mean_lat] // ($COS[$rounded_scaled_abs_mean_lat] = cos(deg2rad($mean_lat))));
+    # using cos() directly is faster than caching it; using the mean latitude matters only for points far apart
+    my $diff_lon = ($lon - $lon2) * METERS_PER_DEGREE_LAT * cos(($lat + $lat2) / (2 * RAD2DEG));
     # my $diff_lon = ($lon * cos(deg2rad($lat)) - $prev_lon * cos(deg2rad($prev_lat))) * METERS_PER_DEGREE_LAT;
     return $diff_lat * $diff_lat + $diff_lon * $diff_lon;
 }
@@ -820,7 +807,7 @@ sub get_direction { # compute and store in @DIR the direction from PREV($i) to $
     my $prev_i = PREV($i);
     return undef unless defined $prev_i;
     my $curr_lat_diff = $LAT[$i] - $LAT[$prev_i];
-    # scale to same unit as for latitude; using cos() directly is faster than approximating it or using @COS;
+    # scale to same unit as for latitude; using cos() directly is faster than approximating or caching it;
     # for performance reasons, not using the mean latitude of the two points, which would hardly be more accurate:
     my $curr_lon_diff = ($LON[$i] - $LON[$prev_i]) * cos($LAT[$i] / RAD2DEG);
     return undef unless $curr_lat_diff || $curr_lon_diff;
