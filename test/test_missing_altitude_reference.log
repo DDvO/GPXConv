@@ -8,24 +8,30 @@ WARNING: no altitude  up to <trkpt lat="0.0007" lon="0" <ele>14.000 1970-01-01T0
 WARNING: no time      up to <trkpt lat="0.0007" lon="0" <ele>14.000 1970-01-01T00:00:11Z for 1 point over a distance of 0.022 km
 WARNING: no altitude     at <trkpt lat="0.0012" lon="0" <ele>  NONE 1970-01-01T00:00:26Z; trying to interpolate altitude
 WARNING: no altitude  up to <trkpt lat="0.0012" lon="0" <ele>20.000 1970-01-01T00:00:26Z for 1 point over a distance of 0.022 km
-INFO   : last   segment end <trkpt lat="0.0015" lon="0" <ele>  20   1970-01-01T00:00:35Z
+WARNING: no altitude     at <trkpt lat="0.0017" lon="0" <ele>  NONE 1970-01-01T00:00:41Z; trying to interpolate altitude
+INFO   : end of  segment at <trkpt lat="0.0020" lon="0" <ele>  NONE 1970-01-01T00:00:50Z
+WARNING: at segment end     <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:00:50Z no altitude was given; using value from begin of next segment
+INFO   : further segment at <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:01:00Z after a time gap of 0:00:10 h and 0.000 km
+WARNING: no altitude  up to <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:00:50Z for 2 points over a distance of 0.056 km
+INFO   : last   segment end <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:01:00Z
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: start
 At lat,lon,ele = 0.00050,0.00000,  10 time = 1970-01-01T00:00:05Z: max speed        =    41 km/h
 At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
-At lat,lon,ele = 0.00100,0.00000,  20 time = 1970-01-01T00:00:20Z: max altitude     =    20 m
+At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: max altitude     =    30 m
+At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: total  ascent    =   +30 m; avg rate  = +2160 m/h
 At lat,lon,ele = 0.00100,0.00000,  20 time = 1970-01-01T00:00:20Z: max rolling average  ascent (slope) =  8 degrees
 At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
 At lat,lon,ele = 0.00050,0.00000,  10 time = 1970-01-01T00:00:05Z: max  ascent rate = +7200 m/h at 41 km/h
 At lat,lon,ele = 0.00120,0.00000,  20 time = 1970-01-01T00:00:26Z: max descent rate =     0 m/h at 13 km/h
-At lat,lon,ele = 0.00150,0.00000,  20 time = 1970-01-01T00:00:35Z: end
-total length               = 0.168 km
-gross duration             = 0:00:35 h
-total moving time          = 0:00:35 h
-total average moving speed = 17.3 km/h
+At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:01:00Z: end
+total length               = 0.225 km
+gross duration             = 0:01:00 h
+total moving time          = 0:00:50 h
+total average moving speed = 16.2 km/h
 1 point less than 2 sec apart filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end
-INFO   : output 6 points
+INFO   : output 9 points

@@ -1,5 +1,6 @@
 <!-- altitudes at 3rd and 4th point should be 10 and 14, even though 2nd point is ignored as its time, 1 second, is too close;
-     altitude at 6th point should be 20, as it is on a flat stretch -->
+     altitude at 6th point should be 20, as it is on a flat stretch;
+     altitude at 8th point should be 24, with the value for the segment end taken from the begin of the next segment -->
 <trkpt lat="0.0000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
 <trkpt lat="0.0001" lon="0"></trkpt>
 <trkpt lat="0.0005" lon="0"><time>1970-01-01T00:00:05Z</time></trkpt>
@@ -7,3 +8,8 @@
 <trkpt lat="0.0010" lon="0"><ele>20</ele><time>1970-01-01T00:00:20Z</time></trkpt>
 <trkpt lat="0.0012" lon="0"><time>1970-01-01T00:00:26Z</time></trkpt>
 <trkpt lat="0.0015" lon="0"><ele>20</ele><time>1970-01-01T00:00:35Z</time></trkpt>
+<trkpt lat="0.0017" lon="0"><time>1970-01-01T00:00:41Z</time></trkpt>
+<trkpt lat="0.0020" lon="0"><time>1970-01-01T00:00:50Z</time></trkpt>
+</trkseg>
+<trkseg>
+<trkpt lat="0.0020" lon="0"><ele>30</ele><time>1970-01-01T00:01:00Z</time></trkpt>

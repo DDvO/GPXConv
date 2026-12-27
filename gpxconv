@@ -1205,7 +1205,6 @@ sub read_tracks
                         $ELE[$i - 1]  = $prev_ele = $ele;
                         recalculate_all($i - 1, 1); # 2d part did not change
                         $dis = distance_3d($sq_dis2d, $ele, $prev_ele); # recalculation of 3d part
-                        $ele_miss_length += $DIS[$i - 1] if $ele_miss_start != $i_start;
                         warn_trkpt($i - 1, "at segment end    ",
                                    "no altitude was given; using value from begin of next segment");
                     }
@@ -1304,7 +1303,7 @@ sub read_tracks
                 my $ele_curr = $ELE[$ele_miss_start - 1]; # $prev_avail_ele
                 my $ele_diff = $ele - $ele_curr;
                 # $ele_miss_length == 0 is special case of missing altitude over a stretch with all same lat/lon
-                my $ele_gradient = $ele_miss_length > 0 ? $ele_diff / $ele_miss_length : $ele_diff / ($i - $ele_miss_start + 1);
+                my $ele_gradient = $ele_miss_length > 0 ? $ele_diff / $ele_miss_length : $ele_diff / ($i_end - $ele_miss_start + 1);
                 for (my $j = $ele_miss_start; $j < $i_end; $j++) {
                     my $dis_j = $dis_read{$j} // $DIS[$j]; # like for $ele_miss_length
                     $ele_curr += ($ele_miss_length > 0 ? $dis_j : 1) * $ele_gradient;
