@@ -533,7 +533,7 @@ sub parse_point {
     $lon_full_len = max($lon_full_len, length($lon));
 
     my $ele_str = my $ele = "";
-    if ($str =~ s#[ \t]*(<ele>\s*([^\s<]*)\s*</ele>)\n?##s) {
+    if ($str =~ s#[ \t]*(<ele>\s*([^\s<]+)\s*</ele>)\n?##s) { # empty element is treated like missing one
         ($ele_str, my $ele_inner) = ($1, $2);
         abort("FATAL: error parsing elevation value '$ele_inner' in point: $_[0]")
             unless $ele_inner =~ m/^\s*(-?\d*(\.\d+)?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
@@ -543,12 +543,12 @@ sub parse_point {
     }
 
     my $tim = "", my $sec;
-    if ($str =~ s#[ \t]*(<time>\s*([^\s<]*)\s*</time>)\n?##s) {
+    if ($str =~ s#[ \t]*(<time>\s*([^\s<]+)\s*</time>)\n?##s) { # empty element is treated like missing one
         $tim = my $orig_tim = $2;
         $tim =~ s/\.0+Z/Z/;
         $tim_len = max($tim_len, length($tim));
         $sec = str_to_epoch($tim);
-        $sec = 0 if $orig_tim eq "NO" || $orig_tim eq "NO_TIME" || $orig_tim =~ m/^\s*$/;
+        $sec = 0 if $orig_tim eq "NO" || $orig_tim eq "NO_TIME";
         abort("FATAL: error parsing time value '$orig_tim' in point: $_[0]")
             unless defined $sec;
         $sec += 0.001 if $tim =~ m/\.999Z/; # for some reason, at least OruxMaps on Android often reports 0.001 seconds less than a full second

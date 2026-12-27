@@ -1,5 +1,5 @@
 <!-- interpolated times of 2nd and 3rd point, 1 and 1.5 seconds, are too close to the first point -->
 <trkpt lat="0.0000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
-<trkpt lat="0.0001" lon="0"><ele>0</ele></trkpt>
+<trkpt lat="0.0001" lon="0"><ele>0</ele><time></time></trkpt>
 <trkpt lat="0.00015" lon="0"><ele>0</ele></trkpt>
 <trkpt lat="0.0005" lon="0"><ele>0</ele><time>1970-01-01T00:00:05Z</time></trkpt>
