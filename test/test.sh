@@ -52,7 +52,9 @@ echo "### test_merge #####################################################"
 
 echo
 echo "### test_merge_with_gaps ###########################################"
-../gpxconv -smooth test_merge_with_gaps1.gpx -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts >test_merge_with_gaps.out 2>test_merge_with_gaps.log;
+# using the same file for input and output:
+cp test_merge_with_gaps1.gpx test_merge_with_gaps.out
+../gpxconv -smooth test_merge_with_gaps.out -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts 2>test_merge_with_gaps.log;
     diff test_merge_with_gaps{_reference,}.out;
     diff test_merge_with_gaps{_reference,}.log
 
