@@ -2578,7 +2578,12 @@ sub add_stat_wpt {
 
 # add overall statistics and for parts
 
-my $part_last = $part_end // $part // $all;
+# The range n..m given with -segs or -days only selects among the parts that exist in the track:
+# * If m is beyond the last existing part, or not given, the last existing part is used instead.
+# * If no part is selected, because n is beyond the last existing part or m < n,
+#   just the overall statistics are given, and -split does not produce any files.
+# The number of digits used for part numbers, also in -split file names, depends on the last part selected, not on m.
+my $part_last = $#PART_START_INDEX; # last part selected, or $all if there is none
 sub part_number {
     my ($char, $i) = @_;
     return ($char x (length($part_last + $part_offset) - length($i + $part_offset))).($i + $part_offset);

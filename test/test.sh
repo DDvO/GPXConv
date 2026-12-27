@@ -142,7 +142,8 @@ echo "### test_merge_same_position #######################################"
 
 echo
 echo "### test_split #####################################################"
-../gpxconv -segs -split test_split_out test_split.gpx >test_split.out 2>test_split.log;
+# there is no 3rd segment, so this should give just two parts:
+../gpxconv -segs 1..3 -split test_split_out test_split.gpx >test_split.out 2>test_split.log;
     diff test_split{_reference,}.out;
     diff test_split{_reference,}.log;
     diff test_split{_reference,}_out_1.gpx;
