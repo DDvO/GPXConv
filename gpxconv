@@ -1731,6 +1731,7 @@ sub merge_tracks
 sub read_all
 {
     read_tracks(); # regular input file(s)
+    abort("FATAL: no trackpoint found in regular input (possibly after ignoring some)") if $#TIM < 0;
     $PART_START_INDEX[$all] = 0;
     $PART_END_INDEX  [$all] = $#TIM;
     $PREV[$PART_START_INDEX[$all]] = undef;
@@ -1927,7 +1928,7 @@ if ($sanitize) {
     fill_missing_speeds();
 }
 
-abort("FATAL: no trackpoint (possibly after ignoring some)") if $#TIM < 0;
+abort("FATAL: no trackpoint remaining after ignoring all") if !defined $PART_START_INDEX[$all];
 
 
 sub check_waypoints {
