@@ -2963,6 +2963,7 @@ sub print_part_close {
     $head =~ s/(<trk>.*?<cmt>)/$1\n$stats\n/s; # prepend stats to track comment
     print $out ($head =~ s/(<trk>)/$wpts$1/sr); # prepend collected and computed waypoints to track
 
+    # the following three sums are reset only when a point is output, so they cover all points removed since then
     my $recent_dist  = 0; # used only if defined $min_dist
     my $recent_angle = 0; # used only if defined $min_angle
     my $num_ignored  = 0; # sum of numbers of ignored points given in comments of points removed just before
@@ -2972,11 +2973,16 @@ sub print_part_close {
         # check_PREV_NEXT($i);
         abort "internal error: non-terminating loop on printing trackpoints of part $p (all == $all)" if $safetynet_count-- < 0;
         my $cmt = $CMT[$i];
-        if ($i != $PART_END_INDEX[$p]) {
+        if ($i != $PART_END_INDEX[$p] && $i != $PART_START_INDEX[$p] && !$SEG[$i]) {
             # keep points with information that would be lost or misplaced otherwise:
             # statistics, points inserted just before for bridging time gap, and start/pause of merge
             my $keep = $FLG[$i] & STATISTICS_WPT || $TXT[$i] || section($i);
-            if (defined $min_dist && $i != $PART_START_INDEX[$p] && !$SEG[$i]) {
+            if (defined $min_angle) { # done before checking $min_dist, such that turns at points removed due to it count, too
+                my $angle = turning_angle($i); # independent of speed and sanitizing, and including the effect of smoothing
+                # debug_log "$TIM[$i] recent_angle $recent_angle += ".(defined $angle ? "abs($angle)" : $min_angle);
+                $recent_angle += defined $angle ? abs($angle) : $min_angle; # on unknown angle, do not remove due to it
+            }
+            if (defined $min_dist) {
                 # debug_log "$TIM[$i] recent_dist $recent_dist += $DIS[$i]";
                 $recent_dist += $DIS[$i];
                 if ($recent_dist < $min_dist && !$keep) {
@@ -2985,23 +2991,16 @@ sub print_part_close {
                     $num_ignored += remove_ignored_count($cmt);
                     next;
                 }
-                $recent_dist = 0;
             }
-            if (defined $min_angle && $i != $PART_START_INDEX[$p] && !$SEG[$i]) {
-                my $angle = turning_angle($i); # independent of speed and sanitizing, and including the effect of smoothing
-                if (defined $angle) {
-                    # debug_log "$TIM[$i] recent_angle $recent_angle += abs($angle)";
-                    $recent_angle += abs($angle);
-                    if ($recent_angle < $min_angle && !$keep) {
-                        debug_log "$TIM[$i] removed due to recent_angle $recent_angle";
-                        $num_removed_min_angle++;
-                        $num_ignored += remove_ignored_count($cmt);
-                        next;
-                    }
-                }
-                $recent_angle = 0;
+            if (defined $min_angle && $recent_angle < $min_angle && !$keep) {
+                debug_log "$TIM[$i] removed due to recent_angle $recent_angle";
+                $num_removed_min_angle++;
+                $num_ignored += remove_ignored_count($cmt);
+                next;
             }
         }
+        $recent_dist = $recent_angle = 0; # both are relative to the last point output
+
         if ($TXT[$i] # points to be inserted virtually for bridging time gap
             && ($p == $all || $i != $PART_START_INDEX[$p])) {
             my $txt = $TXT[$i];

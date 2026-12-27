@@ -18,7 +18,8 @@
   <trkpt lat="0.00033" lon="0.00003"><ele>3</ele><time>1970-01-01T00:00:04Z</time><cmt>to keep due to max descent rate despite of small distance and small angle</cmt></trkpt>
   <trkpt lat="0.00038" lon="0.00003"><ele>2</ele><time>1970-01-01T00:00:05Z</time><cmt>to remove due to small distance</cmt></trkpt>
   <trkpt lat="0.0004"  lon="0.00003"><ele>1</ele><time>1970-01-01T00:00:06Z</time><cmt>to remove due to small distance</cmt></trkpt>
-  <trkpt lat="0.00045" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:07Z</time><cmt>to keep due to part end despite of small distance</cmt></trkpt>
+  <trkpt lat="0.0004"  lon="0.00010"><ele>1</ele><time>1970-01-01T00:00:07Z</time><cmt>to keep due to large angle at previous point, despite the latter being removed</cmt></trkpt>
+  <trkpt lat="0.0004"  lon="0.00012"><ele>0</ele><time>1970-01-01T00:00:08Z</time><cmt>to keep due to part end despite of small distance</cmt></trkpt>
  </trkseg>
 </trk>
 
