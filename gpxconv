@@ -2973,7 +2973,8 @@ sub print_part_close {
         # check_PREV_NEXT($i);
         abort "internal error: non-terminating loop on printing trackpoints of part $p (all == $all)" if $safetynet_count-- < 0;
         my $cmt = $CMT[$i];
-        if ($i != $PART_END_INDEX[$p] && $i != $PART_START_INDEX[$p] && !$SEG[$i]) {
+        if ($i != $PART_START_INDEX[$p] && $i != $PART_END_INDEX[$p]
+            && !$SEG[$i] && !$SEG[NEXT($i)]) { # not at start or end of part or segment
             # keep points with information that would be lost or misplaced otherwise:
             # statistics, points inserted just before for bridging time gap, and start/pause of merge
             my $keep = $FLG[$i] & STATISTICS_WPT || $TXT[$i] || section($i);
