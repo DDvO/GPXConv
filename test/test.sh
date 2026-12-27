@@ -147,3 +147,9 @@ echo "### test_split #####################################################"
     diff test_split{_reference,}.log;
     diff test_split{_reference,}_out_1.gpx;
     diff test_split{_reference,}_out_2.gpx
+
+echo
+echo "### test_angles ####################################################"
+../gpxconv -min_angle 1 test_angles.gpx >test_angles.out 2>test_angles.log;
+    diff test_angles{_reference,}.out;
+    diff test_angles{_reference,}.log

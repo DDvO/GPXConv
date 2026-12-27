@@ -17,7 +17,7 @@ WARNING: ignored 2 points in a row
 WARNING: ignoring <trkpt lat="0.0"     lon="1.00101" <ele>   0    1970-01-01T00:00:02Z   at speed = 202 km/h as speed is higher than 200
 WARNING: ignoring <trkpt lat="0.0"     lon="1"       <ele>-450.01 1970-01-01T00:15:02Z   as altitude is less than -450
 WARNING: ignored 2 points in a row
-WARNING: ignoring <trkpt lat="0.00000" lon="1.00000" <ele>   2    1970-01-01T00:40:03Z   at speed = 262 km/h as turned by +171 degrees (more than  170)
+WARNING: ignoring <trkpt lat="0.00000" lon="1.00000" <ele>   2    1970-01-01T00:40:03Z   at speed = 262 km/h as turned by +172 degrees (more than  170)
 WARNING: ignoring <trkpt lat="0.00036" lon="1.00072" <ele>   3    1970-01-01T00:40:04Z   at speed =  63 km/h as acceleration = 8.7 m/s/s (more than 5)
 WARNING: ignored 2 points in a row
 WARNING: ignoring <trkpt lat="0.00016" lon="1.00802" <ele>   1    1970-01-01T00:41:01Z   at speed =   4 km/h as deceleration = 13.3 m/s/s (more than 10)

@@ -821,7 +821,9 @@ sub get_direction { # compute and store in @DIR the direction from PREV($i) to $
     my $prev_i = PREV($i);
     return undef unless defined $prev_i;
     my $curr_lat_diff = $LAT[$i] - $LAT[$prev_i];
-    my $curr_lon_diff = $LON[$i] - $LON[$prev_i];
+    # scale to same unit as for latitude; using cos() directly is faster than approximating it or using @COS;
+    # for performance reasons, not using the mean latitude of the two points, which would hardly be more accurate:
+    my $curr_lon_diff = ($LON[$i] - $LON[$prev_i]) * cos($LAT[$i] / RAD2DEG);
     return undef unless $curr_lat_diff || $curr_lon_diff;
     return $DIR[$i] = atan2($curr_lon_diff, $curr_lat_diff);
 }
@@ -843,8 +845,9 @@ sub comp_angle { # calculate horizontal direction change (i.e., turning angle)
             my ($theta1, $theta2) = (get_direction($i), get_direction($next_i));
             if (defined $theta1 && defined $theta2) {
                 # debug (($theta1 * RAD2DEG)." <$i> ".($theta2* RAD2DEG));
-                $theta_diff = ($theta2 - $theta1) * RAD2DEG % 360;
-                $theta_diff -= 360 if $theta_diff >= 180;
+                $theta_diff = ($theta2 - $theta1) * RAD2DEG; # not using '% 360' because it cuts off fractions
+                $theta_diff -= 360 if $theta_diff >=  180;
+                $theta_diff += 360 if $theta_diff <  -180;
             }
         }
     }
