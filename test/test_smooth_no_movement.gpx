@@ -1,0 +1,4 @@
+<!-- all speeds are below 1 km/h; latitude of 2nd point should be smoothened to 0.00001 -->
+<trkpt lat="0.00000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.00003" lon="0"><ele>0</ele><time>1970-01-01T00:00:30Z</time></trkpt>
+<trkpt lat="0.00000" lon="0"><ele>0</ele><time>1970-01-01T00:01:00Z</time></trkpt>

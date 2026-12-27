@@ -111,6 +111,12 @@ echo "### test_smooth_speed ##############################################"
     diff test_smooth_speed{_reference,}.log
 
 echo
+echo "### test_smooth_no_movement ########################################"
+../gpxconv -smooth test_smooth_no_movement.gpx >test_smooth_no_movement.out 2>test_smooth_no_movement.log;
+    diff test_smooth_no_movement{_reference,}.out;
+    diff test_smooth_no_movement{_reference,}.log
+
+echo
 echo "### test_merge_missing_time ########################################"
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;

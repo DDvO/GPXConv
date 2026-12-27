@@ -52,6 +52,9 @@ mv test_merge_speed{,_reference}.out
 mv test_smooth_speed{,_reference}.log
 mv test_smooth_speed{,_reference}.out
 
+mv test_smooth_no_movement{,_reference}.log
+mv test_smooth_no_movement{,_reference}.out
+
 mv test_merge_missing_time{,_reference}.log
 mv test_merge_missing_time{,_reference}.out
 

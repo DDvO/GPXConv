@@ -1764,6 +1764,8 @@ sub sanitize
     my $num_removals_in_row = 0;
     my $sum_timediff_mov0 = 0;
     my $num_pts_mov       = 0;
+    my $sum_timediff_still = 0;
+    my $num_pts_still      = 0;
     for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
         # check_PREV_NEXT($i);
         sub ignore_trkpt {
@@ -1880,6 +1882,9 @@ sub sanitize
                 {
                     $sum_timediff_mov0 += $timediff; # used for smoothing
                     $num_pts_mov++;                  # used for smoothing
+                } elsif ($timediff ne "" && $timediff > 0 && $timediff <= SMOOTHING_MAX_GAP) {
+                    $sum_timediff_still += $timediff; # used for smoothing if there is no movement
+                    $num_pts_still++;                 # used for smoothing if there is no movement
                 }
             }
         }
@@ -1911,7 +1916,9 @@ sub sanitize
     warning("ignored $num_removals_in_row points in a row") if $num_removals_in_row > 1;
     # note that in the GPX output information on points sanitzed at the end of the track will get lost
 
-    $avg_timediff = $num_pts_mov ? $sum_timediff_mov0 / $num_pts_mov : 0 if $smoothing;
+    $avg_timediff = $num_pts_mov   ? $sum_timediff_mov0  / $num_pts_mov
+                  : $num_pts_still ? $sum_timediff_still / $num_pts_still
+                  : 0 if $smoothing; # 0 means there is nothing to smoothen
     # $SUM_TIMEDIFF_MOV[$all] will be calculated independently, as points may have been ignored or smoothened
 }
 
@@ -2057,7 +2064,7 @@ sub average {
     }
     recalculate_all($i) if $pending_recalculation;
 }
-smoothen() if $smoothing;
+smoothen() if $smoothing && $avg_timediff != 0; # weight() divides by $avg_timediff; it is zero only if there are no points to smoothen
 
 ## perform general statistics, optionally also for parts (segements or days)
 ## with optional ascent/descent phase analysis and optional energy calculation
