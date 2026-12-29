@@ -80,6 +80,8 @@ Other options can be set by changing values of the configuration variables.
 (c) 2012-2026 David von Oheimb - License: MIT - ".TOOL_NAME." version ".TOOL_VERSION;
 ################################################################################
 
+BEGIN { require 5.022; } # for the <<>> operator; not using 'use 5.022' because its unicode_strings feature
+                         # would make \s match parts of UTF-8 characters such as 'à'
 use strict;
 use warnings;
 # use feature 'signatures'; # https://perldoc.perl.org/perlsub#Signatures
@@ -993,7 +995,7 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
 
      # not checking for operlap with shell-level redirection of STDOUT using '>'
         abort("missing outfile argument for -o option") if $#ARGV - $i < 1;
-        $outfile = $arg1; # not opened yet because this would empty the file, which may be used also as input
+        $outfile = $arg1 eq "-" ? undef : $arg1; # '-' means STDOUT; file is not opened yet because this would empty the file, which may be used also as input
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-debug") {
         $debug = 1;
@@ -1089,7 +1091,9 @@ sub read_tracks
     my $time_gap_length = 0;
 
     $/ = "<trkpt ";
-    (open M, $merge) || abort("FATAL: cannot open alternative GPX source file $merge: $!") if $merge;
+    # opening files with separate mode argument, and using <<>> rather than <>, prevents execution of commands given as file name
+    ($merge eq "-" ? open(M, "<&", *STDIN) : open(M, "<", $merge))
+        || abort("FATAL: cannot open alternative GPX source file $merge: $!") if $merge;
 
     my $state = 0;
     my ($prev_lat, $prev_lon, $prev_ele, $prev_sec, $prev_dis);
@@ -1101,7 +1105,7 @@ sub read_tracks
     my %dis_read; # distance from point read before, for points where that has been ignored due to its interpolated time
 
     { local $SIG{"__WARN__"} = sub { abort $_[0] }; # https://www.perlmonks.org/?node_id=11149744 Diamond errors
-    while ($_ = ($merge ? <M> : <>)) {
+    while ($_ = ($merge ? <M> : <<>>)) {
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
         push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
         $num_pruned_cmts  += s#[ \t]*<cmt>.*?</cmt>\n?##sg               if $prune_cmts;
@@ -2417,7 +2421,7 @@ sub neg_geoid_height { # potentially $updates $found_corr and $ele_corr
     (my $fh, my $tmp_GeoidEval) = tempfile();
     system "wget --quiet -O $tmp_GeoidEval "
       . "http://geographiclib.sourceforge.net/cgi-bin/GeoidEval?input=$lat+$lon";
-    (open G, $tmp_GeoidEval) || abort("FATAL: cannot open geoid data file $tmp_GeoidEval: $!");
+    open(G, "<", $tmp_GeoidEval) || abort("FATAL: cannot open geoid data file $tmp_GeoidEval: $!");
 
     while (<G>) {
         if (m#EGM84</a>\s*=\s*<font.*?>\s*(-?[\.\d]+)\s*</font>#i) {
@@ -3088,7 +3092,7 @@ if (defined $outfile && -f $outfile) {
     ($out, $tmp_outfile) = eval { tempfile("$final_outfile.XXXX", UNLINK => 1) }; # automatically removed on abort
     abort("FATAL: cannot create temporary file for output file $outfile: $!") unless defined $tmp_outfile;
 } elsif (defined $outfile) {
-    open($out, "> $outfile") || abort("FATAL: cannot open output file $outfile: $!");
+    open($out, ">", $outfile) || abort("FATAL: cannot open output file $outfile: $!");
 }
 if ($split) {
     for (my $p = $all + 1; $p <= $part_last; $p++) {
@@ -3099,7 +3103,7 @@ if ($split) {
 
         my $file_name = $split."_$part_name.gpx";
         my $out;
-        open($out, "> $file_name") || abort("FATAL: cannot open split GPX output file $file_name: $!");
+        open($out, ">", $file_name) || abort("FATAL: cannot open split GPX output file $file_name: $!");
         print_part_close($out, $file_name, $p, $part_head, $PART_WPTS[$p] // "");
     }
 }
