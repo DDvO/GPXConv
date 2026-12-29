@@ -348,6 +348,7 @@ use Math::Trig  qw(pi2);  # use Math::Trig 'great_circle_distance';
 use constant    RAD2DEG => 360 / pi2;
 use File::Temp  qw(tempfile);
 use File::Basename qw(fileparse);
+use Cwd qw(abs_path);
 
 # use DateTime::Format::ISO8601;
 use Time::ParseDate ();
@@ -2981,7 +2982,7 @@ sub print_point {
 }
 
 sub print_part_close {
-    my ($out, $p, $head, $wpts) = @_;
+    my ($out, $file_name, $p, $head, $wpts) = @_;
     my $stats = $stats_start.$STAT[$p].$final_text.$stats_end;
     info($stats) if $p == $all;
     $head =~ s/<trk>.*?<cmt>\K/\n$stats\n/s; # prepend stats to track comment
@@ -3043,7 +3044,7 @@ sub print_part_close {
         last if $i == $PART_END_INDEX[$p];
     }
     print $out "</trkseg>\n</trk>\n</gpx>\n";
-    close $out;
+    close($out) || abort("FATAL: cannot write to $file_name: $!"); # reports also any earlier error on print
 }
 
 sub wpt_part { # the part that waypoint $j belongs to (based on @WIDX, else @WSEC), or undef if not found
@@ -3078,7 +3079,15 @@ for (my $j = 0; $j <= $#WTIM; $j++) {
 info(plural($num_wpts_no_part, "input waypoint")." not within the time range of any split part, included only in overall output")
     if $num_wpts_no_part;
 
-if (defined $outfile) {
+my ($final_outfile, $tmp_outfile);
+if (defined $outfile && -f $outfile) {
+    # check that the file is not write-protected, using ">>" to keep its contents
+    open($out, ">>", $outfile) || abort("FATAL: cannot open output file $outfile: $!");
+    # first write to a temporary file, such that on error the existing file, which may be also an input, is not lost
+    $final_outfile = abs_path($outfile); # follows symbolic links
+    ($out, $tmp_outfile) = eval { tempfile("$final_outfile.XXXX", UNLINK => 1) }; # automatically removed on abort
+    abort("FATAL: cannot create temporary file for output file $outfile: $!") unless defined $tmp_outfile;
+} elsif (defined $outfile) {
     open($out, "> $outfile") || abort("FATAL: cannot open output file $outfile: $!");
 }
 if ($split) {
@@ -3091,7 +3100,7 @@ if ($split) {
         my $file_name = $split."_$part_name.gpx";
         my $out;
         open($out, "> $file_name") || abort("FATAL: cannot open split GPX output file $file_name: $!");
-        print_part_close($out, $p, $part_head, $PART_WPTS[$p] // "");
+        print_part_close($out, $file_name, $p, $part_head, $PART_WPTS[$p] // "");
     }
 }
 
@@ -3106,7 +3115,11 @@ if (defined $outfile) { # use its name, without directory and extension, as name
 }
 print_line(""); # empty line before stats
 $num_points_output = $num_removed_min_dist = $num_removed_min_angle = 0; # do not count also the points in split parts
-print_part_close($out, $all, $all_head, $all_wpts);
+print_part_close($out, $outfile // "STDOUT", $all, $all_head, $all_wpts);
+if (defined $tmp_outfile) {
+    chmod((stat $final_outfile)[2] & 07777, $tmp_outfile); # keep file permissions
+    rename($tmp_outfile, $final_outfile) || abort("FATAL: cannot replace output file $outfile: $!");
+}
 info("output ".points($num_points_output)
      .(defined $min_dist ? ", removing ".points($num_removed_min_dist)." closer than $min_dist m" : "")
      .(defined $min_angle ? ", removing ".points($num_removed_min_angle)." changing course less than $min_angle°" : ""));

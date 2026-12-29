@@ -55,6 +55,11 @@ echo "### test_merge_with_gaps ###########################################"
 # using the same file for input and output:
 cp test_merge_with_gaps1.gpx test_merge_with_gaps.out
 ../gpxconv -smooth test_merge_with_gaps.out -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts 2>test_merge_with_gaps.log;
+# on write error, here due to a file size limit, the existing file must be kept:
+(trap '' XFSZ; ulimit -f 1; ../gpxconv test_merge_with_gaps.out -o test_merge_with_gaps.out 2>/dev/null);
+# also a write-protected file must be kept:
+chmod u-w test_merge_with_gaps.out; ../gpxconv test_merge_with_gaps1.gpx -o test_merge_with_gaps.out 2>/dev/null
+chmod u+w test_merge_with_gaps.out
     diff test_merge_with_gaps{_reference,}.out;
     diff test_merge_with_gaps{_reference,}.log
 
