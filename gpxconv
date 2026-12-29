@@ -214,6 +214,7 @@ use constant STATISTICS_WPT     => 1 <<10; # used to prevent removal on pruning 
 my $debug = 0;
 my $merge;
 my $num_ignored_diff = 0;
+my $num_ignored_back = 0;
 my $num_ignored_hdrs = 0;
 my $begin_sec;
 my $num_ignored_before = 0;
@@ -1103,6 +1104,7 @@ sub read_tracks
     my $prev_tim = "";
     my ($prev_avail_tim, $prev_avail_sec);
     my $prev_avail_ele = "";
+    my $time_jumped_back = 0; # whether point(s) directly before have been ignored due to negative time difference
     (my $ele_miss_length = 0, my $tim_miss_length = 0);
     my $i = $i_start;
     my %dis_read; # distance from point read before, for points where that has been ignored due to its interpolated time
@@ -1202,11 +1204,22 @@ sub read_tracks
             abort("FATAL: cannot find end of trackpoint: <trkpt$_") unless $trkpt;
             ($lat, $lon, $ele, $tim, $sec, $spd, my $rest_unused, $cmt, $src, $fix, $exts, my $ignore) = parse_point("<trkpt$trkpt");
             my $seg = $state < 3; # first trkpt of a segment
-            goto continuation if $ignore
-                || !($ARGV =~ m/test(\.out\d?|_sanitization\.gpx)$/) && !$seg
+            goto continuation if $ignore;
+            if (!($ARGV =~ m/test(\.out\d?|_sanitization\.gpx)$/) && !$seg
                 && ((diff_defined($sec, $prev_sec) // $min_input_timediff) < $min_input_timediff
-                    || $lat == $prev_lat && $lon == $prev_lon && $ele eq $prev_ele && $tim eq $prev_tim)
-                && ++$num_ignored_diff; # silently ignore
+                    || $lat == $prev_lat && $lon == $prev_lon && $ele eq $prev_ele && $tim eq $prev_tim)) {
+                my $diff_sec = diff_defined($sec, $prev_sec) // 0;
+                if ($diff_sec >= 0) {
+                    ++$num_ignored_diff; # silently ignore
+                } else {
+                    ++$num_ignored_back;
+                    warn_trkpt_curr("time jumps back at", "by ".timediff_string(-$diff_sec).
+                                    "; ignoring points until time is past that of previous point") unless $time_jumped_back;
+                    $time_jumped_back = 1; # warn only once per jump, not for each point ignored due to it
+                }
+                goto continuation;
+            }
+            $time_jumped_back = 0;
             ## debug_log "read non-ignored point $i from with lat=$lat lon=$lon ele=$ele tim=$tim sec=".($sec // "none")." spd=".spd_or_none($spd)."; state = $state";
 
             my $diff_time = diff_defined($sec, $prev_avail_sec) // 0;
@@ -2896,6 +2909,7 @@ $final_text .= plural($num_merges,               "section")." merged from altern
 $final_text .= plural($num_merged_points,   "merged point")."\n" if $merge;
 $final_text .= plural($num_skip_points,    "regular point")." skipped during merge\n" if $num_skip_points;
 $final_text .= points($num_ignored_diff  )." less than $min_input_timediff sec apart filtered out\n" if $num_ignored_diff;
+$final_text .= points($num_ignored_back  )." with time before previous point filtered out\n" if $num_ignored_back;
 $final_text .= points($num_ignored_before)." with time before ".epoch_to_str($begin_sec)." filtered out\n" if defined $begin_sec;
 $final_text .= points($num_ignored_after )." with time after  ".epoch_to_str($end_sec  )." filtered out\n" if defined $end_sec;
 $final_text .= points($num_elem_above    )." with $max_elem above $max_elem_limit"      ." filtered out\n" if $max_elem;

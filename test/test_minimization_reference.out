@@ -34,6 +34,7 @@ gross duration             = 0:00:10 h
 total moving time          = 0:00:09 h
 total average moving speed = 22.9 km/h
 1 point less than 1 sec apart filtered out
+2 points with time before previous point filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end

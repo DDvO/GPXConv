@@ -14,6 +14,8 @@
   <trkpt lat="0.00009" lon="0.00009"><ele>0</ele><time>1970-01-01T00:00:00.9Z</time><cmt>to ignore due to small input time difference</cmt></trkpt>
   <trkpt lat="0.0001"  lon="0.00001"><ele>0</ele><time>1970-01-01T00:00:01Z</time><cmt>to remove due to small angle</cmt></trkpt>
   <trkpt lat="0.0002"  lon="0.00003"><ele>0</ele><time>1970-01-01T00:00:02Z</time></trkpt>
+  <trkpt lat="0.0002"  lon="0.00004"><ele>0</ele><time>1970-01-01T00:00:00Z</time><cmt>to ignore due to time going back, with a warning</cmt></trkpt>
+  <trkpt lat="0.0002"  lon="0.00005"><ele>0</ele><time>1970-01-01T00:00:01Z</time><cmt>to ignore due to time still being before the last point not ignored</cmt></trkpt>
   <trkpt lat="0.0003"  lon="0.00003"><ele>4</ele><time>1970-01-01T00:00:03Z</time><cmt>to keep due to max altitude despite of small angle</cmt></trkpt>
   <trkpt lat="0.00033" lon="0.00003"><ele>3</ele><time>1970-01-01T00:00:04Z</time><cmt>to keep due to max descent rate despite of small distance and small angle</cmt></trkpt>
   <trkpt lat="0.00038" lon="0.00003"><ele>2</ele><time>1970-01-01T00:00:05Z</time><cmt>to remove due to small distance</cmt></trkpt>
