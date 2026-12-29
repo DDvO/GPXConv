@@ -32,6 +32,7 @@ echo "### test, after three iterations ###################################"
 
 echo
 echo "### test_minimization ##############################################"
+# the input includes attributes of <trk> and <trkseg>, which GPX does not allow and must be ignored
 ../gpxconv -fly -resolution 1 -min_dist 10 -min_angle 10 test_minimization.gpx >test_minimization.out 2>test_minimization.log;
     diff test_minimization{_reference,}.out;
     diff test_minimization{_reference,}.log

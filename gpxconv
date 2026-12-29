@@ -1107,6 +1107,7 @@ sub read_tracks
     { local $SIG{"__WARN__"} = sub { abort $_[0] }; # https://www.perlmonks.org/?node_id=11149744 Diamond errors
     while ($_ = ($merge ? <M> : <<>>)) {
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
+        s#<trk(seg)?\K\s[^>]*(?<!/)(?=>)##sg; # ignore any attributes of <trk> and <trkseg>, which GPX does not allow
         push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
         $num_pruned_cmts  += s#[ \t]*<cmt>.*?</cmt>\n?##sg               if $prune_cmts;
         $num_pruned_descs += s#[ \t]*<desc>.+?</desc>\n?##sg             if PRUNE_DESCS;

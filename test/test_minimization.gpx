@@ -8,7 +8,7 @@
 <time>2025-06-08T20:00:00Z</time><bounds maxlat="" maxlon="" minlat="0.0" minlon="0.0"/>
 </metadata>
 
-<trk>
+<trk id="1">
  <trkseg>
   <trkpt lat="0.0000"  lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
   <trkpt lat="0.00009" lon="0.00009"><ele>0</ele><time>1970-01-01T00:00:00.9Z</time><cmt>to ignore due to small input time difference</cmt></trkpt>
@@ -22,7 +22,7 @@
   <trkpt lat="0.0004"  lon="0.00012"><ele>0</ele><time>1970-01-01T00:00:08Z</time><cmt>to keep due to max descent slope despite of small distance and small angle</cmt></trkpt>
   <trkpt lat="0.0004"  lon="0.00013"><ele>0</ele><time>1970-01-01T00:00:09Z</time><cmt>to keep due to segment end despite of small distance</cmt></trkpt>
  </trkseg>
- <trkseg>
+ <trkseg id="2">
   <trkpt lat="0.0004"  lon="0.00014"><ele>0</ele><time>1970-01-01T00:00:10Z</time><cmt>to keep due to part end despite of small distance</cmt></trkpt>
  </trkseg>
 </trk>
