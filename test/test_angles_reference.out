@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.3" version="1.1">
+<gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="60.00000" minlon="0.00000" maxlat="60.00300" maxlon="0.00105"/></metadata>
 <!-- 3rd point should be removed as it turns by just 0.9 degrees, while 4th point should be kept as both together turn by 1.7 degrees;
      5th point should be ignored as it turns by 173 degrees, considering that here 1 degree longitude is half as long as latitude;

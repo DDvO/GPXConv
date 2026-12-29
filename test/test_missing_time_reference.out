@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.3" version="1.1">
+<gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00050" maxlon="0.00000"/></metadata>
 <!-- interpolated times of 2nd and 3rd point, 1 and 1.5 seconds, are too close to the first point;
      times of 1st and 4th point, given with 7 decimals but no time zone and with time zone offset, should be 0 and 5 seconds;

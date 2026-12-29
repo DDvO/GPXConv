@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.3" version="1.1">
+<gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00001" maxlon="0.00000"/></metadata>
 <!-- all speeds are below 1 km/h; latitude of 2nd point should be smoothened to 0.00001 -->
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>

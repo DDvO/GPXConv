@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.3" version="1.1">
+<gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00101" maxlon="0.00000"/></metadata>
 <!-- 3rd point is not moved by smoothing, while the 2nd one is; 5th point is ignored, 6th one has same position;
      7th point should have non-zero speed (1 km/h) despite its small distance (0.7 m), even though there was no movement before -->
