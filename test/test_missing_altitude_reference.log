@@ -22,7 +22,7 @@ At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: min altitude 
 At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: max altitude     =    30 m
 At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: total  ascent    =   +30 m; avg rate  = +2160 m/h
 At lat,lon,ele = 0.00100,0.00000,  20 time = 1970-01-01T00:00:20Z: max rolling average  ascent (slope) =  8 degrees
-At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) =  0 degrees
 At lat,lon,ele = 0.00050,0.00000,  10 time = 1970-01-01T00:00:05Z: max  ascent rate = +7200 m/h at 41 km/h
 At lat,lon,ele = 0.00120,0.00000,  20 time = 1970-01-01T00:00:26Z: max descent rate =     0 m/h at 13 km/h
 At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: end

@@ -8,8 +8,8 @@ At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: start
 At lat,lon,ele = 0.00000,-179.99900,0 time = 1970-01-01T00:00:20Z: max speed        =    43 km/h
 At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
 At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
-At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
-At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max rolling average  ascent (slope) =  0 degrees
+At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max rolling average descent (slope) =  0 degrees
 At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 37 km/h
 At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 37 km/h
 At lat,lon,ele = 0.00000, 179.99800,0 time = 1970-01-01T00:40:20Z: end

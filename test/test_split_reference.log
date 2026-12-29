@@ -11,16 +11,22 @@ At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: min altitude    
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max descent rate = none
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: end
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 min altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 max altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 max descent rate = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: segment 1 end
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 min altitude     =     0 m
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 max altitude     =     0 m
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 max rolling average descent (slope) = none
+At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 max  ascent rate = none
+At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 max descent rate = none
 At lat,lon,ele = 0.00101,0.00000,0 time = 1970-01-01T00:01:00Z: segment 2 end
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected

@@ -12,6 +12,8 @@ At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: min altitude    
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max descent rate = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: end
 0 merged points
 0 points inserted due to time gaps > 1800 seconds

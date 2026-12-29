@@ -6,6 +6,8 @@
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele>                                 <name>[max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele>                                 <name>[max rolling average ascent (slope) = none]</name><src>GPXConv</src><sym>↗️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele>                                 <name>[max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
+<wpt lat="0.00000" lon="0.00000"><ele>0</ele>                                 <name>[max ascent rate = none]</name><src>GPXConv</src><sym>⏫</sym></wpt>
+<wpt lat="0.00000" lon="0.00000"><ele>0</ele>                                 <name>[max descent rate = none]</name><src>GPXConv</src><sym>⏬</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including periods between segments)
@@ -14,6 +16,8 @@ At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : min altitude    
 At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : max altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : max rolling average  ascent (slope) = none
 At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : max rolling average descent (slope) = none
+At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,0 time = NONE                : max descent rate = none
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:00:20Z: end
 total length               = 0.111 km
 gross duration             = 0:00:00 h

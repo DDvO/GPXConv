@@ -12,7 +12,7 @@
 # min and max altitude, total ascent and descent, as well as max ascent and descent rate and slope.
 # Reports missing data and by default ignores points containing implausible data w.r.t.
 # altitude, ascent/descent rate, speed, acceleration/deceleration, and direction change.
-# Between segments and on start/end of merged sections, speed and ascent/descent rate are ignored.
+# Between segments and on start/end of merged sections, speed and ascent/descent rate and slope are ignored.
 # Corrects implausible elevation gain/loss after gaps, typically on exit of tunnel or building
 # Optionally filters out points before or after given time limits.
 # Optionally filters out points with an element value below or above given limits.
@@ -810,15 +810,15 @@ sub slope {
 }
 
 use constant N_AVG_SLOPE => 4;
-sub avg_slope { # between the last N_AVG_SLOPE points, assuming 0 where not available
-    my $sum = 0;
+sub avg_slope { # between the last N_AVG_SLOPE points, assuming 0 where not available, or undef if not available for any of them
+    my $sum;
     my $i = $_[0];
     my $prev_i = PREV($i);
     my $n;
     for ($n = 0; $n < N_AVG_SLOPE; $n++) {
         last if $SEG[$i] || section($i);
-        my $slope = slope($prev_i, $i) // 0;
-        $sum += $slope;
+        my $slope = slope($prev_i, $i);
+        $sum += $slope if defined $slope;
         ($i, $prev_i) = ($prev_i, PREV($prev_i));
     }
     # if ($n == 1) { # use as fallback the average with slope of next point, if available
@@ -826,8 +826,8 @@ sub avg_slope { # between the last N_AVG_SLOPE points, assuming 0 where not avai
     #     my $slope2 = defined $i2 ? slope($i2) : undef;
     #     return ($sum + $slope2) / 2 if defined $slope2;
     # }
-    debug_log "$_[0] $TIM[$_[0]] avg_slope=".($n == 0 ? "undef" : $sum / N_AVG_SLOPE);
-    return $n == 0 ? undef : $sum / N_AVG_SLOPE
+    debug_log "$_[0] $TIM[$_[0]] avg_slope=".(defined $sum ? $sum / N_AVG_SLOPE : "undef");
+    return defined $sum ? $sum / N_AVG_SLOPE : undef;
 }
 
 sub get_direction { # compute and store in @DIR the direction from PREV($i) to $i, and return it
@@ -2400,8 +2400,8 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
         }
         my $slope = avg_slope($i);
         if (defined $slope) {
-            set_max(\@MAX__ASC, \@MAX__ASC_INDEX, $slope, $i, $all, $part) if $slope > 0;
-            set_min(\@MAX_DESC, \@MAX_DESC_INDEX, $slope, $i, $all, $part) if $slope < 0;
+            set_max(\@MAX__ASC, \@MAX__ASC_INDEX, $slope, $i, $all, $part) if $slope >= 0;
+            set_min(\@MAX_DESC, \@MAX_DESC_INDEX, $slope, $i, $all, $part) if $slope <= 0;
         }
         my $rate = rate(diff_nonempty($ele, $ELE[$prev_i]), $timediff);
         if ($rate ne "" && !section($i)) {
@@ -2642,21 +2642,27 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
         $Max_loss_spd = substr($Max_loss_spd, 1);
     }
 
-    # make sure to report also non-presence of max ascent & descent rates
+    # if slopes (or rates, respectively) are known but none of them is >= 0, there is no ascent, so take its max as 0;
+    # conversely, if none of them is <= 0, there is no descent, so take its max as 0
+    $MAX__ASC[$p] //= 0 if defined $MAX_DESC[$p];
+    $MAX_DESC[$p] //= 0 if defined $MAX__ASC[$p];
+    $MAX_GAIN[$p] //= 0 if defined $MAX_LOSS[$p];
+    $MAX_LOSS[$p] //= 0 if defined $MAX_GAIN[$p];
+    # make sure to report max ascent & descent slopes and rates also if they are not known at all, as "none",
+    # which is the case if altitude (or for rates, time) information is missing.
+    # Differences to the previous point are not considered on start/end of merged sections, i.e., where section($i) holds
     $MAX__ASC_INDEX[$p] //= $PART_START_INDEX[$p];
-    # print STDERR "#### slope max_desc ($MAX_DESC[$p], $MAX_DESC_INDEX[$p]) = (0, $PART_END_INDEX[$p])\n" if !defined $MAX_DESC_INDEX[$p] && defined $MAX__ASC_INDEX[$p]; 
     $MAX_DESC_INDEX[$p] //= $PART_START_INDEX[$p];
+    $MAX_GAIN_INDEX[$p] //= $PART_START_INDEX[$p];
+    $MAX_LOSS_INDEX[$p] //= $PART_START_INDEX[$p];
 
     sub Avg_slope { return defined $_[0] ? (sprintf SLOPE_PRECISION, $_[0])." degrees" : "none"; }
     my $Max__asc =  Avg_slope($MAX__ASC[$p], $MAX__ASC_INDEX[$p]);
     my $Max_desc = (Avg_slope($MAX_DESC[$p], $MAX_DESC_INDEX[$p])) =~ s/\+0/0/r;
 
-    # make sure to report max ascent & descent rates always pairwise
-    $MAX_GAIN_INDEX[$p] = $PART_END_INDEX[$p] if !defined $MAX_GAIN_INDEX[$p] && defined $MAX_LOSS_INDEX[$p];
-    $MAX_LOSS_INDEX[$p] = $PART_END_INDEX[$p] if !defined $MAX_LOSS_INDEX[$p] && defined $MAX_GAIN_INDEX[$p];
     sub Max_rate { return defined $_[0] ? (sprintf RAT_PRECISION, $_[0])." m/h" : "none"; }
-    my $Max_gain = Max_rate($MAX_GAIN[$p]); # relevant only if defined $MAX_GAIN_INDEX[$p]
-    my $Max_loss = Max_rate($MAX_LOSS[$p]); # relevant only if defined $MAX_LOSS_INDEX[$p]
+    my $Max_gain = Max_rate($MAX_GAIN[$p]);
+    my $Max_loss = Max_rate($MAX_LOSS[$p]);
     $Max_loss =~ s/\+0/ 0/;
 
     #my $Avg_gain=sprintf RAT_PRECISION, $avg_gain;
@@ -2679,9 +2685,9 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     my $max__asc_text = "max rolling average  ascent (slope) = $Max__asc";
     my $max_desc_text = "max rolling average descent (slope) = $Max_desc";
     my $max_gain_text = "max  ascent rate = $Max_gain".
-        ($Max_gain_spd eq "" ? "" : " at $Max_gain_spd km/h"); # relevant only if defined $MAX_GAIN_INDEX[$p]
+        ($Max_gain_spd eq "" ? "" : " at $Max_gain_spd km/h");
     my $max_loss_text = "max descent rate = $Max_loss".
-        ($Max_loss_spd eq "" ? "" : " at $Max_loss_spd km/h"); # relevant only if defined $MAX_LOSS_INDEX[$p]
+        ($Max_loss_spd eq "" ? "" : " at $Max_loss_spd km/h");
     my $part_end_text = $Part."end";
     my $sep = $p == $all ? "\ntotal" : ";";
     $part_end_text .= "$sep length ".($p == $all ? "              ": "     ")."= ".dis_string($SUM_DIS[$p]) if defined $SUM_DIS[$p];

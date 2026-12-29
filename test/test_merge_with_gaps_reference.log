@@ -17,7 +17,7 @@ At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max speed       
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: min altitude     =     1 m
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-01T12:10:00Z: max altitude     =     9 m
 At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max rolling average  ascent (slope) =  0 degrees
-At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: max rolling average descent (slope) =  0 degrees
 At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max  ascent rate =  +100 m/h at 67 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: max descent rate =     0 m/h at 0 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: end

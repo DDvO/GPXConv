@@ -6,9 +6,9 @@
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
-<wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average ascent (slope) = none]</name><src>GPXConv</src><sym>↗️</sym></wpt>
-<wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max speed = 40 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
+<wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max rolling average ascent (slope) = 0 degrees]</name><src>GPXConv</src><sym>↗️</sym></wpt>
+<wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max rolling average descent (slope) = 0 degrees]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max ascent rate = +0 m/h at 40 km/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max descent rate = 0 m/h at 40 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z end; total length = 0.056 km; gross duration = 0:00:05 h; total moving time = 0:00:05 h; total average moving speed = 40.0 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
@@ -19,8 +19,8 @@ At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max speed        =    40 km/h
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max altitude     =     0 m
-At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average  ascent (slope) = none
-At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max rolling average  ascent (slope) =  0 degrees
+At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max rolling average descent (slope) =  0 degrees
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max  ascent rate =    +0 m/h at 40 km/h
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max descent rate =     0 m/h at 40 km/h
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: end

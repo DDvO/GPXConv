@@ -3,8 +3,8 @@
 <!-- no recorded speeds; computed speed at 2nd point needs more digits than at 3rd point, which has the max ascent rate -->
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
-<wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00022" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:08Z</time><name>[1970-01-01T00:00:08Z max speed = 10 km/h]</name><src>GPXConv</src><sym>⏩</sym></wpt>
+<wpt lat="0.00022" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:08Z</time><name>[1970-01-01T00:00:08Z max rolling average descent (slope) = 0 degrees]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00022" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:08Z</time><name>[1970-01-01T00:00:08Z max descent rate = 0 m/h at 10 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>5</ele><time>1970-01-01T00:00:20Z</time><name>[1970-01-01T00:00:20Z max altitude = 5 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>5</ele><time>1970-01-01T00:00:20Z</time><name>[1970-01-01T00:00:20Z max rolling average ascent (slope) = 2 degrees]</name><src>GPXConv</src><sym>↗️</sym></wpt>
@@ -18,7 +18,7 @@ At lat,lon,ele = 0.00022,0.00000,0 time = 1970-01-01T00:00:08Z: max speed       
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: min altitude     =     0 m
 At lat,lon,ele = 0.00050,0.00000,5 time = 1970-01-01T00:00:20Z: max altitude     =     5 m
 At lat,lon,ele = 0.00050,0.00000,5 time = 1970-01-01T00:00:20Z: max rolling average  ascent (slope) =  2 degrees
-At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
+At lat,lon,ele = 0.00022,0.00000,0 time = 1970-01-01T00:00:08Z: max rolling average descent (slope) =  0 degrees
 At lat,lon,ele = 0.00050,0.00000,5 time = 1970-01-01T00:00:20Z: max  ascent rate = +1500 m/h at 9 km/h
 At lat,lon,ele = 0.00022,0.00000,0 time = 1970-01-01T00:00:08Z: max descent rate =     0 m/h at 10 km/h
 At lat,lon,ele = 0.00050,0.00000,5 time = 1970-01-01T00:00:20Z: end
