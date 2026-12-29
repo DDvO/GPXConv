@@ -907,30 +907,30 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
     } elsif ($opt eq "-phases") {
         $phases = 1;
     } elsif ($opt eq "-merge") {
-        abort("missing file argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing file argument for $opt option") if $#ARGV - $i < 1;
         $merge = $arg1;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-segs" || $opt eq "-days") {
         if ($opt eq "-segs") {
-            abort("cannot use both -days and -$opt option") if $days;
+            abort("cannot use both -days and $opt option") if $days;
             $segs = 1;
         } else {
-            abort("cannot use both -segs and -$opt option") if $segs;
+            abort("cannot use both -segs and $opt option") if $segs;
             $days = 1;
         }
         if ($#ARGV - $i >= 1 && $arg1 =~ m/^\d+(\.\.|[-+.\d]*$)/) { # looks like a range, not like a file name such as 2024.gpx
-            abort("argument '$arg1' of -$opt option is not of the form <n>..[<m>][(+|-)<d>] with natural numbers n, m, and integer d")
+            abort("argument '$arg1' of $opt option is not of the form <n>..[<m>][(+|-)<d>] with natural numbers n, m, and integer d")
             unless $arg1 =~ m/^(\d+)\.\.(\d+)?([-+]\d+)?+$/ && $1 > 0;
             ($part_start, $part_end, $part_offset) = ($1, $2, $3); # $part_end < $part_start will lead to empty selection, just like without $opt
             splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
         }
     } elsif ($opt eq "-tz") {
-        abort("missing value argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing value argument for $opt option") if $#ARGV - $i < 1;
         abort("cannot parse value argument in '$opt $arg1'") unless looks_like_number($arg1);
         $tz = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-split") {
-        abort("missing base file name argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing base file name argument for $opt option") if $#ARGV - $i < 1;
         $split = $arg1;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-lean_stat_wpts") {
@@ -940,15 +940,15 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
     } elsif ($opt eq "-warn_wpts") {
         $warn_wpts = 1;
     } elsif ($opt eq "-cmt_wpts") {
-        abort("missing pattern argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing pattern argument for $opt option") if $#ARGV - $i < 1;
         $cmt_wpts = $arg1;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-src_wpts") {
-        abort("missing pattern argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing pattern argument for $opt option") if $#ARGV - $i < 1;
         $src_wpts = $arg1;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-weight") {
-        abort("missing value argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing value argument for $opt option") if $#ARGV - $i < 1;
         abort("cannot parse value argument in '$opt $arg1'") unless looks_like_number($arg1);
         $weight = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
@@ -966,25 +966,25 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-max" || $opt eq "-min") {
         abort("missing element name argument for $opt option") if $#ARGV - $i < 1;
-        abort("missing limit argument for -$opt option") if $#ARGV - $i < 2;
+        abort("missing limit argument for $opt option") if $#ARGV - $i < 2;
         abort("cannot parse limit argument in '$opt $arg1 $arg2'") unless looks_like_number($arg2);
         ($max_elem, $max_elem_limit) = ($arg1, $arg2 + 0) if $opt eq "-max";;
         ($min_elem, $min_elem_limit) = ($arg1, $arg2 + 0) if $opt eq "-min";;
         splice @ARGV, $i + 1, 2; # remove from ARGV the option arguments
     } elsif ($opt eq "-max_ext" || $opt eq "-min_ext") {
         abort("missing extension name argument for $opt option") if $#ARGV - $i < 1;
-        abort("missing limit argument for -$opt option") if $#ARGV - $i < 2;
-        abort("cannt parse limit argument in '$opt $arg1 $arg2'") unless looks_like_number($arg2);
+        abort("missing limit argument for $opt option") if $#ARGV - $i < 2;
+        abort("cannot parse limit argument in '$opt $arg1 $arg2'") unless looks_like_number($arg2);
         ($max_ext, $max_ext_limit) = ($arg1, $arg2 + 0) if $opt eq "-max_ext";
         ($min_ext, $min_ext_limit) = ($arg1, $arg2 + 0) if $opt eq "-min_ext";
         splice @ARGV, $i + 1, 2; # remove from ARGV the option arguments
     } elsif ($opt eq "-min_dist") {
-        abort("missing distance argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing distance argument for $opt option") if $#ARGV - $i < 1;
         abort("illegal non-negative number argument in '$opt $arg1'") unless looks_like_number($arg1) && $arg1 >= 0;
         $min_dist = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-min_angle") {
-        abort("missing angle argument for -$opt option") if $#ARGV - $i < 1;
+        abort("missing angle argument for $opt option") if $#ARGV - $i < 1;
         abort("illegal non-negative number argument in '$opt $arg1'") unless looks_like_number($arg1) && $arg1 >= 0;
         $min_angle = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
