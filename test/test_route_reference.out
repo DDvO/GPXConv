@@ -1,0 +1,35 @@
+<gpx creator="GPXConv v2.9.3" version="1.1">
+<metadata><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00300" maxlon="0.00000"/></metadata>
+<wpt lat="0.00000" lon="0.00000"><ele>   0</ele>                                 <name>[start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
+<wpt lat="0.00300" lon="0.00000"><ele>   2</ele>                                 <name>[end; total length = 0.111 km; gross duration = 0:00:00 h; min altitude = 0 m; max altitude = 2 m]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<trk>
+<name>test route</name>
+<cmt>
+GPXConv statistics (not including periods between segments)
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : start
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : min altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,   2 time = NONE                : max altitude     =     2 m
+At lat,lon,ele = 0.00100,0.00000,   2 time = NONE                : max rolling average  ascent (slope) =  0 degrees
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max rolling average descent (slope) =  0 degrees
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max descent rate = none
+At lat,lon,ele = 0.00300,0.00000,   2 time = NONE                : end
+total length               = 0.111 km
+gross duration             = 0:00:00 h
+1 GPX header ignored (apart from any included names and waypoints)
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+</cmt>
+<trkseg>
+<trkpt lat="0.00000" lon="0.00000"><ele>   0</ele></trkpt>
+<trkpt lat="0.00100" lon="0.00000"><ele>   2</ele><src>substituted altitude</src></trkpt>
+</trkseg>
+<trkseg>
+<trkpt lat="0.00200" lon="0.00000"><ele>   2</ele></trkpt>
+</trkseg>
+<trkseg>
+<trkpt lat="0.00300" lon="0.00000"><ele>   2</ele></trkpt>
+</trkseg>
+</trk>
+</gpx>

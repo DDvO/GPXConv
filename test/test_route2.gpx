@@ -1,0 +1,10 @@
+<gpx>
+<rte>
+<rtept lat="0.001" lon="0"/>
+</rte>
+<trk>
+<trkseg>
+<trkpt lat="0.003" lon="0"><ele>2</ele></trkpt>
+</trkseg>
+</trk>
+</gpx>

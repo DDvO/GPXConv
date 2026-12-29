@@ -17,7 +17,15 @@ echo "### test_minimal ###################################################"
 #   diff test_minimal{,_merge}_reference.log
 
 echo
-echo "### test, initial pass #############################################"
+echo "### test_route #####################################################"
+# as the first file has no trackpoint, its two routes should be taken as tracks, resulting in two segments,
+# while the route in the second file should be ignored because there is also a track
+../gpxconv -lean_stat_wpts test_route.gpx test_route2.gpx >test_route.out 2>test_route.log;
+    diff test_route{_reference,}.out;
+    diff test_route{_reference,}.log
+
+echo
+echo "### test, initial pass#############################################"
 export GPXCONV_TEST_ARGS="-walk -min_ext value 101 -max_ext value 101 -smooth -weight 50 -phases -segs 2..4+100 -cmt_wpts elevation -src_wpts substituted|inserted"
 ../gpxconv $GPXCONV_TEST_ARGS test.gpx  >test.out  2>test.log;
     diff test{_reference,}.out;

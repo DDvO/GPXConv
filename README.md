@@ -5,6 +5,8 @@ GPX track converter: post-process routes and tracks produced by GPS loggers etc.
 * Reads from file(s) given as argument or STDIN and writes to STDOUT or a file.
 * Concatenates segments of multiple given tracks or routes (sequential composition),
   using (header) metadata of the first track, preserving segments, and collecting waypoints.
+* Takes routes as tracks if the input file does not contain any trackpoint;
+  names etc. of route points are not kept.
 * Optionally augments main input by merging data from alternative input (from parallel tracks),
   ignoring metadata and segment information of the alternative input.
 

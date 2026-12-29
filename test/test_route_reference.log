@@ -1,0 +1,35 @@
+INFO   : no trackpoint found, so taking any routes as tracks
+INFO   : initial track, from file test_route.gpx
+INFO   : first   segment at <trkpt lat="0.000" lon="0" <ele>0 NO_TIME
+WARNING: at segment start   <trkpt lat="0.000" lon="0" <ele>0 NO_TIME              no time     given and no previous value available
+WARNING: no altitude     at <trkpt lat="0.001" lon="0" <ele>NONE NO_TIME             ; trying to interpolate altitude
+INFO   : end of  segment at <trkpt lat="0.001" lon="0" <ele>NONE NO_TIME
+INFO   : further track, again from file test_route.gpx
+WARNING: at segment end     <trkpt lat="0.001" lon="0" <ele>   2 NO_TIME              no altitude was given; using value from begin of next segment
+INFO   : further segment at <trkpt lat="0.002" lon="0" <ele>   2 NO_TIME              after a time gap of 0:00:00 h and 0.111 km
+WARNING: at segment start   <trkpt lat="0.002" lon="0" <ele>   2 NO_TIME              no time     given and no previous value available
+WARNING: no altitude  up to <trkpt lat="0.001" lon="0" <ele>   2 NO_TIME              for 1 point over a distance of 0.111 km
+INFO   : ignoring routes, as there are trackpoints
+INFO   : end of  segment at <trkpt lat="0.002" lon="0" <ele>   2 NO_TIME
+INFO   : further track, from file test_route2.gpx
+INFO   : further segment at <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME              after a time gap of 0:00:00 h and 0.111 km
+WARNING: at segment start   <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME              no time     given and no previous value available
+WARNING: no time      up to <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME              for 4 points over a distance of 0.333 km
+INFO   : last   segment end <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME
+
+INFO   : GPXConv statistics (not including periods between segments)
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : start
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : min altitude     =     0 m
+At lat,lon,ele = 0.00100,0.00000,   2 time = NONE                : max altitude     =     2 m
+At lat,lon,ele = 0.00100,0.00000,   2 time = NONE                : max rolling average  ascent (slope) =  0 degrees
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max rolling average descent (slope) =  0 degrees
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max  ascent rate = none
+At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max descent rate = none
+At lat,lon,ele = 0.00300,0.00000,   2 time = NONE                : end
+total length               = 0.111 km
+gross duration             = 0:00:00 h
+1 GPX header ignored (apart from any included names and waypoints)
+0 points inserted due to time gaps > 1800 seconds
+elevation not corrected
+GPXConv statistics end
+INFO   : output 4 points

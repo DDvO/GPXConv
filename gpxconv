@@ -5,6 +5,7 @@
 # Reads from file(s) given as argument or STDIN and writes to STDOUT or a file.
 # Concatenates segments of multiple given tracks or routes (sequential composition),
 # using (header) metadata of the first track, preserving segments, and collecting waypoints.
+# Takes routes as tracks if the input file does not contain any trackpoint; names etc. of route points are not kept.
 # Optionally augments main input by merging data from alternative input (from parallel tracks),
 # ignoring metadata and segment information of the alternative input.
 #
@@ -1109,8 +1110,22 @@ sub read_tracks
     my $i = $i_start;
     my %dis_read; # distance from point read before, for points where that has been ignored due to its interpolated time
 
+    my @records; # further records to process before reading on, resulting from routes taken as tracks
+
     { local $SIG{"__WARN__"} = sub { abort $_[0] }; # https://www.perlmonks.org/?node_id=11149744 Diamond errors
-    while ($_ = ($merge ? <M> : <<>>)) {
+    while ($_ = shift @records // ($merge ? <M> : <<>>)) {
+        # take routes as tracks, but only if the file has no trackpoint, in which case it is read as a single record
+        if (m#<rtept\s#) {
+            if (substr($_, -length($/)) eq $/ || m#</trkpt>#) {
+                info("ignoring routes, as there are trackpoints");
+            } else {
+                info("no trackpoint found, so taking any routes as tracks");
+                s#<rte(?=[\s>])((?:(?!</rte>).)*?)(<rtept\s.*?)</rte>#<trk$1<trkseg>\n$2</trkseg>\n</trk>#sg;
+                s#<(/?)rtept(?=[\s>])#<$1trkpt#g;
+                ($_, @records) = split m#(?<=<trkpt)#;
+            }
+        }
+
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
         s#<trk(seg)?\K\s[^>]*(?<!/)(?=>)##sg; # ignore any attributes of <trk> and <trkseg>, which GPX does not allow
         push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
