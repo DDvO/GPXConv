@@ -423,7 +423,7 @@ sub str_to_epoch {
 # # calculate epoch seconds at midnight on that day in this timezone
 # $epoch_seconds = timegm(0, 0, 0, $dd, $mm, $yyyy);
     $s =~ s/-/\//g;
-    $s =~ s/(T\d+)Z/$1:00Z/; # workaround for the case that only hour is given
+    $s =~ s/T\d+\KZ/:00Z/; # workaround for the case that only hour is given
     $s =~ s/T/ /;
     $s =~ s/Z/+0000/;
     my $sec = Time::ParseDate::parsedate($s);
@@ -558,7 +558,7 @@ sub parse_point {
     my $tim = "", my $sec;
     if ($str =~ s#[ \t]*(<time>\s*([^\s<]+)\s*</time>)\n?##s) { # empty element is treated like missing one
         $tim = my $orig_tim = $2;
-        $tim =~ s/(\.\d{3})\d+/$1/; # ignore any digits beyond milliseconds, as epoch_to_str() does not support them
+        $tim =~ s/\.\d{3}\K\d+//; # ignore any digits beyond milliseconds, as epoch_to_str() does not support them
         $tim =~ s/\.0+Z/Z/;
         $sec = str_to_epoch($tim);
         $sec = 0 if $orig_tim eq "NO" || $orig_tim eq "NO_TIME";
@@ -571,8 +571,8 @@ sub parse_point {
             $sec += TIME_CORRECTION;
             $tim = epoch_to_str($sec);
         } else {
-            $tim =~ s/(T\d\d)Z/$1:00Z/;
-            $tim =~ s/(T\d\d:\d\d)Z/$1:00Z/;
+            $tim =~ s/T\d\d\KZ/:00Z/;
+            $tim =~ s/T\d\d:\d\d\KZ/:00Z/;
         }
     }
     $ele = "" if !$ele_str && $tim eq ""; # for routes generated, e.g., using Google My Maps
@@ -683,7 +683,7 @@ sub print_trkpt {
                .($tail ? (" " x max(0, $tim_len + length(" ") - length($time))).$tail : ""));
     abort("\n\n\n") if $head =~ "^FATAL:";
 
-    $head =~ s|^(INFO)\s*:|$1:|;
+    $head =~ s|^INFO\K\s*:|:|;
     $head =~ s/(.*):\s*$/$1/ ||
     $head =~ s/the( most recently merged)$/this$1 point/ ||
     $head =~ s/(skipping) (regular)$/$1 this $2 point/ ||
@@ -1167,7 +1167,7 @@ sub read_tracks
             if (m#$/#s) {
                 s#$/##s;    #remove trailing "<trkpt "
             } else {
-                s#(^.*</type>).*#$1\n<trkseg>\n#s; #ignore rest of (header-only) file having no trkpt
+                s#^.*</type>\K.*#\n<trkseg>\n#s; #ignore rest of (header-only) file having no trkpt
             }
             s#[ \t]+(\r?\n)$#$1#s; # remove any trailing spaces on line before
             s#[ \t]*(<trkseg>)#$1#s;
@@ -1254,7 +1254,7 @@ sub read_tracks
             }
 
             if ($state == 1) {
-                my $name = $ARGV =~ s/^(test.*?\.out)\d$/$1/r; # avoid variation in test log output due to iteration count in file name
+                my $name = $ARGV =~ s/^test.*?\.out\K\d$//r; # avoid variation in test log output due to iteration count in file name
                 info("initial track".($merge ? " from alternative input $merge" : ", from file $name"));
                 info_trkpt_curr("first   segment at");
             } elsif ($state == 2) {
@@ -1449,7 +1449,7 @@ sub read_tracks
 
             my $sec_str = defined $sec ? epoch_to_str($sec) : "";
             abort_trkpt($i, "internally inconsistent time data: tim=$tim != $sec_str (=$sec) at")
-                if $tim =~ s/(\.\d*?)0+Z/$1Z/r ne $sec_str =~ s/(\.\d*?)0+Z/$1Z/r &&
+                if $tim =~ s/\.\d*?\K0+Z/Z/r ne $sec_str =~ s/\.\d*?\K0+Z/Z/r &&
                 !($tim =~ m/\.999Z/ && defined $sec && $tim eq epoch_to_str($sec - 0.001));
             $i++;
 
@@ -2471,21 +2471,21 @@ sub correct_ele { # may update $ele_corr; uses $ele_corr
 ## prepare output header
 
 # compensate for any missing essential start tags
-$HEAD =~ s/(<\??xml.*?>\r?\n?)?/($1 ? $1 : "")."<gpx>\n"/se unless $HEAD =~ m/<gpx[ >]/;
+$HEAD =~ s/(<\??xml.*?>\r?\n?)?\K/<gpx>\n/s unless $HEAD =~ m/<gpx[ >]/;
 $HEAD = $HEAD."<trkseg>\n" unless $HEAD =~ m/<trkseg>/;
 $HEAD =~ s/(<trkseg>)/<trk>\n$1/s unless $HEAD =~ m/<trk>/;
 
-$HEAD =~ s|(<gpx)([ >])|$1 version="1.1"$2|      unless $HEAD =~ m|<gpx.*? version\s*=.*?>|s;
-$HEAD =~ s|(<gpx)([ >])|$1 creator="$TOOL_ID"$2| unless $HEAD =~ m|<gpx.*? creator\s*=.*?>|s;
+$HEAD =~ s|<gpx\K(?=[ >])| version="1.1"|      unless $HEAD =~ m|<gpx.*? version\s*=.*?>|s;
+$HEAD =~ s|<gpx\K(?=[ >])| creator="$TOOL_ID"| unless $HEAD =~ m|<gpx.*? creator\s*=.*?>|s;
 # $HEAD =~ s|(<gpx[ >])|$1xmlns:x="http://www.garmin.com/xmlschemas/TrackPointExtension/v2" |; # would not fit for our simple speed extension, and if so, should not be duplicated
 #$speed_extension = '<xsd:element name="speed" type="xsd:decimal" minOccurs="0"><xsd:annotation><xsd:documentation>The current speed relative to the previous point, in meters per second</xsd:documentation></xsd:annotation></xsd:element>';
 #$HEAD =~ s|(( )*</metadata>)|$2$2<extensions>$speed_extension</extensions>\n$1|s if $speed_extension ne ""; # add declaration for speed extension
 
-$HEAD =~ s|(<gpx.*?>)(\s*)|$1$2<metadata></metadata>$2|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
+$HEAD =~ s|<gpx.*?>\K(\s*)|$1<metadata></metadata>$1|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
 if ($#NAME >= 0) {
-    $HEAD =~ s|(<metadata>)(\s*)|$1$2<name></name>$2|s unless $HEAD =~ m|<metadata>\s*<name>.*?</name>.*?</metadata>|s;
-    my $names = "<![CDATA[".join("\n", @NAME)."]]>";
-    $HEAD =~ s|(<metadata>\s*<name>).*?(</name>)|$1$names$2|s;
+    my $names = "<name><![CDATA[".join("\n", @NAME)."]]></name>";
+    $HEAD =~ s|<metadata>\s*\K<name>.*?</name>|$names|s # replace any existing name
+        || $HEAD =~ s|<metadata>\K(\s*)|$1$names$1|s; # else insert names
 }
 if ($HEAD =~ m|(\r?\n?[ \t]*)</metadata>|s) { # match multiple lines with 's' option
     my $indent = $1;
@@ -2961,7 +2961,7 @@ for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
 
 abort("FATAL: end of track header not found") unless $HEAD =~ m/<trk>(.*?)<trkseg>/s;
 # add preliminarily empty comment in track; # if not already existing:
-abort("FATAL: end of track header not found") unless $1 =~ m/<cmt>/ || $HEAD =~ s|(<trk>(\s*<name>.*?</name>)?)|$1\n<cmt></cmt>|s;
+abort("FATAL: end of track header not found") unless $1 =~ m/<cmt>/ || $HEAD =~ s|<trk>(\s*<name>.*?</name>)?\K|\n<cmt></cmt>|s;
 # HEAD includes <gpx> <trk> <trkseg>
 
 
@@ -2984,7 +2984,7 @@ sub print_part_close {
     my ($out, $p, $head, $wpts) = @_;
     my $stats = $stats_start.$STAT[$p].$final_text.$stats_end;
     info($stats) if $p == $all;
-    $head =~ s/(<trk>.*?<cmt>)/$1\n$stats\n/s; # prepend stats to track comment
+    $head =~ s/<trk>.*?<cmt>\K/\n$stats\n/s; # prepend stats to track comment
     print $out ($head =~ s/(<trk>)/$wpts$1/sr); # prepend collected and computed waypoints to track
 
     # the following three sums are reset only when a point is output, so they cover all points removed since then
@@ -3085,8 +3085,8 @@ if ($split) {
     for (my $p = $all + 1; $p <= $part_last; $p++) {
         my $part_head = $HEAD;
         my $part_name = part_number('0', $p);
-        $part_head =~ s|(<trk>)|$1<name><![CDATA[$split]]></name>|s unless $part_head =~ m|<trk>\s*<name>|s;
-        $part_head =~ s|(<trk>.*?)(\]*>?</name>)|$1 $part_name$2|s;
+        $part_head =~ s|<trk>\s*<name>.*?\K(?=\]*>?</name>)| $part_name|s # append to any existing name
+            || $part_head =~ s|<trk>\K|<name><![CDATA[$split $part_name]]></name>|; # else insert name
 
         my $file_name = $split."_$part_name.gpx";
         my $out;
