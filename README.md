@@ -20,7 +20,8 @@ GPX track converter: post-process routes and tracks produced by GPS loggers etc.
 * Optionally prunes comments, extensions, or extension elements with value below or above given limits.
 * By default carries over missing altitude and time data between segments.
 * By default fills in missing altitude and time data by interpolation within segments.
-* By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool).
+* By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool),
+  but not in gaps of more than one day.
 * Optionally smoothens tracks.
 * Optionally (via configuration variable) corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
   <!-- see http://www.unavco.org/edu_outreach/tutorial/geoidcorr.html-->

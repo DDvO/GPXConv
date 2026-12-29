@@ -20,7 +20,8 @@
 # Optionally prunes comments, extensions, or extension elements with value below or above given limits.
 # By default carries over missing altitude and time data between segments.
 # By default fills in missing altitude and time data by interpolation within segments.
-# By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool).
+# By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool),
+# but not in gaps of more than one day.
 # Optionally smoothens tracks.
 # Optionally (via configuration variable) corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
 # Optionally produces additional statistics on a per-segment or per-day basis.
@@ -133,6 +134,8 @@ my $insert_points                =     1; # whether to enable inserting points w
 use constant INSERT_SEGMENT      =>    0; # enable inserting segment for long time gaps just before segment start
 use constant INSERTION_MAX_GAP   => 1800; # length of gap in seconds between consecutive trackpoints before
 # insertion should be used (1800 for exiftool default GeoMaxIntSecs; for TrailGuru 3600 would be sufficient)
+use constant INSERTION_GAP_LIMIT => 24 * 3600; # length of gap in seconds beyond which no points are inserted,
+# which prevents inserting a huge number of points in case of a wrong time, such as 1970-01-01
 
 # info warning output control
 my $output_info                  =     1; # whether outputting information is enabled
@@ -2782,6 +2785,11 @@ sub insert_points_in_gaps { # only done virtually, as string to be printed befor
             # note that this is done only between adjacent track points that both have time information
             my $lin_spd = $dis / $diff_time;
             my $gap_text = "gap = ".timediff_str("%2d", $diff_time)." over $dis_text";
+            if ($diff_time > INSERTION_GAP_LIMIT) {
+                warn_trkpt($i, "before", "$gap_text; not inserting points because gap is longer than ".
+                           timediff_string(INSERTION_GAP_LIMIT));
+                next;
+            }
             if (MPS2KMPH * $lin_spd > $INSERTION_MAX_SPEED) {
                 warn_trkpt($i, "before", "$gap_text; not inserting points because linear speed would be ".
                            spd_str($lin_spd)." km/h, higher than $INSERTION_MAX_SPEED");

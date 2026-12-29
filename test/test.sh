@@ -53,6 +53,7 @@ echo "### test_merge #####################################################"
 
 echo
 echo "### test_merge_with_gaps ###########################################"
+# no points should be inserted before the last point because the gap there is longer than one day;
 # using the same file for input and output:
 cp test_merge_with_gaps1.gpx test_merge_with_gaps.out
 ../gpxconv -smooth test_merge_with_gaps.out -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts 2>test_merge_with_gaps.log;
