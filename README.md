@@ -9,19 +9,20 @@ GPX track converter: post-process routes and tracks produced by GPS loggers etc.
   ignoring metadata and segment information of the alternative input.
 
 * Reports statistics including total length and time, moving time, average moving speed and max speed,
-  min and max altitude, total ascent and descent, as well as max ascent and descent rate.
+  min and max altitude, total ascent and descent, as well as max ascent and descent rate and slope.
 * Reports missing data and by default ignores points containing implausible data w.r.t.
   altitude, ascent/descent rate, speed, acceleration/deceleration, and direction change.
 * Between segments and on start/end of merged sections, speed and ascent/descent rate are ignored.
 * Corrects implausible elevation gain/loss after gaps, typically on exit of tunnel or building
 * Optionally filters out points before or after given time limits.
 * Optionally filters out points with an element value below or above given limits.
+* Optionally reduces output size by removing points that are rather close-by or on rather straight line.
 * Optionally prunes comments, extensions, or extension elements with value below or above given limits.
 * By default carries over missing altitude and time data between segments.
 * By default fills in missing altitude and time data by interpolation within segments.
 * By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool).
 * Optionally smoothens tracks.
-* Optionally corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
+* Optionally (via configuration variable) corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
   <!-- see http://www.unavco.org/edu_outreach/tutorial/geoidcorr.html-->
 * Optionally produces additional statistics on a per-segment or per-day basis.
 * Optionally analyzes climbing phases with extra ascent/descent and speed statistics.
@@ -50,18 +51,22 @@ Command-line options:
   -warn_wpts                   - provide warning points also in the form of waypoints
   -cmt_wpts <pattern>          - add info waypoints for trackpoints with matching 'cmt' element
   -src_wpts <pattern>          - add warning waypoints for trackpoints with matching 'src' element
-  -merge <file>                - augment tracks in infile(s) with data from given GPX file
-  -weight <value>              - calculate biking energy for given weight in kg
+  -merge <file>                - augment tracks in infile(s) with data from given alternative GPX file
+  -weight <value>              - calculate biking energy for given total weight of rider and bike in kg
   -begin <time>                - ignore points before given time
   -end <time>                  - ignore points after given time
-  -resolution <seconds>        - minimum time difference between trackpoints (on input)
-  -min <name> <limit>          - ignore points with element value below limit
-  -max <name> <limit>          - ignore points with element value above limit
+                               - times are given like 2024-08-21T18:00:00+02:00, by default in UTC
+  -resolution <seconds>        - minimum time difference between trackpoints on input, default: 2
+  -min_dist <meters>           - output only points that have at least the given distance
+  -min_angle <degree>          - output only points after at least the given deviation angle
+                               - a value around 15 is good for optimizing size vs. accuracy
+  -min <name> <limit>          - filter out points with element value below limit
+  -max <name> <limit>          - filter out points with element value above limit
   -min_ext <name> <limit>      - prune extension elements with value below limit
   -max_ext <name> <limit>      - prune extension elements with value above limit
   -prune_wpts                  - remove waypoints
   -prune_cmts                  - remove comments
-  -prune_exts                  - remove track, waypoint, and trackpoint extensions
+  -prune_exts                  - remove extensions
   -ni                          - do not output information
   -nw                          - do not output warnings
   -o <outfile>                 - output the resulting track to <outfile>
