@@ -2005,6 +2005,9 @@ abort("FATAL: no trackpoint remaining after ignoring all") if !defined $PART_STA
 
 
 sub check_waypoints {
+    my $i2 = $PART_START_INDEX[$all]; # first trackpoint at or just after the time of the current waypoint, or the last one if there is none
+    my $i1; # most recent trackpoint having time info, otherwise undefined; ulimately becomes same as $i2 if no such trackpoint exists
+    my $prev_sec; # time of the waypoint for which $i1 and $i2 have been determined before
     for (my $j = 0; $j <= $#WSEC; $j++) {
         my $id = $WSTR[$j];
         next unless defined $id; # just info/warning wpt
@@ -2021,9 +2024,9 @@ sub check_waypoints {
             warning("no trackpoint found for checking waypoints");
             last;
         }
-        # find trackpoint $i2 at or just after wpt
-        my $i2 = $PART_START_INDEX[$all]; # would be more efficient to do this just before the wpt loop, but then cannot deal with wpts not in time order
-        my $i1; # most recent trackpoint having time info, otherwise undefined; ulimately becomes same as $i2 if no such trackpoint exists
+        # find trackpoint $i2 at or just after wpt, for efficiency continuing the search done for the previous wpt
+        ($i1, $i2) = (undef, $PART_START_INDEX[$all]) if defined $prev_sec && $sec < $prev_sec; # restart on wpts not in time order
+        $prev_sec = $sec;
         while (defined NEXT($i2) && (!defined $SEC[$i2] || $SEC[$i2] < $sec))
         {
             $i1 = $i2 if defined $SEC[$i2];
