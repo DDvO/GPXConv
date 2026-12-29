@@ -30,11 +30,14 @@ GPX track converter: post-process routes and tracks produced by GPS loggers etc.
 * Prints information and warnings (unless disabled), as well as any errors, to STDERR.
 
 Usage:
-```
+
+```text
   gpxconv <option(s) and infile(s)> [> <outfile>] [2> <logfile>]
 ```
+
 Command-line options:
-```
+
+```text
   -h | -help | --help          - print these hints and exit
   -version                     - print tool name and version and exit
   -swim, -walk, -cycle, -drive, -fly - type of recorded activity, default: drive
@@ -73,20 +76,23 @@ Command-line options:
                                - it is used without extension as name of the track and in metadata
   -debug                       - enable internal consistency checks and debug output
 ```
+
 Other options can be set by changing values of the configuration variables.
 
 Here is an example for using GPXConv with its `-merge` option
 to combine two incomplete partially overlapping track recordings:
-```
+
+```sh
 gpxconv 2024-08-21_Kopenhagen1.gpx  -merge  2024-08-21_Kopenhagen2.gpx -lean_stat_wpts \
       > 2024-08-21_Kopenhagen_merged.gpx 2> 2024-08-21_Kopenhagen_merged.log
 ```
+
 It is instructive to compare the output of [GPSVisualizer](https://www.gpsvisualizer.com/map_input?form=leaflet)
 for the two inputs (in red and green) and the merged result (in blue).
 
-<img src="2024-08-21_Kopenhagen_1_and_2.png" width="800">\
-<img src="2024-08-21_Kopenhagen_merged.png"  width="800">
-
+<!-- markdownlint-disable MD033 - HTML is needed for limiting the image width -->
+<img src="2024-08-21_Kopenhagen_1_and_2.png" width="800" alt="the two input tracks, in red and green">\
+<img src="2024-08-21_Kopenhagen_merged.png"  width="800" alt="the merged track, in blue">
 
 <!--
 Local IspellDict: american
