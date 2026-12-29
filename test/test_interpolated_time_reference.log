@@ -1,6 +1,7 @@
 INFO   : initial track, from file test_interpolated_time.gpx
 INFO   : first   segment at <trkpt lat="0.0000" lon="0" <ele>0 1970-01-01T00:00:00Z
 WARNING: no time         at <trkpt lat="0.0003" lon="0" <ele>0 NO_TIME             ; trying to interpolate time
+WARNING: time jumps back at <trkpt lat="0.0004" lon="0" <ele>0 1969-12-31T23:59:59Z by 0:00:01 h; ignoring points until time is past the previous one
 WARNING: no time      up to <trkpt lat="0.0003" lon="0" <ele>0 1970-01-01T00:00:03Z for 1 point over a distance of 0.033 km
 INFO   : last   segment end <trkpt lat="0.0005" lon="0" <ele>0 1970-01-01T00:00:05Z
 
@@ -18,6 +19,8 @@ total length               = 0.056 km
 gross duration             = 0:00:05 h
 total moving time          = 0:00:05 h
 total average moving speed = 40.0 km/h
+1 point less than 2 sec apart filtered out
+1 point with time before previous point filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
 GPXConv statistics end

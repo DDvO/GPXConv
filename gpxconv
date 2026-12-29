@@ -1205,16 +1205,18 @@ sub read_tracks
             ($lat, $lon, $ele, $tim, $sec, $spd, my $rest_unused, $cmt, $src, $fix, $exts, my $ignore) = parse_point("<trkpt$trkpt");
             my $seg = $state < 3; # first trkpt of a segment
             goto continuation if $ignore;
+            my $diff_time = diff_defined($sec, $prev_avail_sec); # also across points with missing time
+            # if the previous point has no time, ignore here only points not past the last available time;
+            # if the time is past it but too close, the points in between will be ignored below when interpolating their time
             if (!($ARGV =~ m/test(\.out\d?|_sanitization\.gpx)$/) && !$seg
-                && ((diff_defined($sec, $prev_sec) // $min_input_timediff) < $min_input_timediff
+                && (defined $diff_time && (defined $prev_sec ? $diff_time < $min_input_timediff : $diff_time <= 0)
                     || $lat == $prev_lat && $lon == $prev_lon && $ele eq $prev_ele && $tim eq $prev_tim)) {
-                my $diff_sec = diff_defined($sec, $prev_sec) // 0;
-                if ($diff_sec >= 0) {
+                if (($diff_time // 0) >= 0) {
                     ++$num_ignored_diff; # silently ignore
                 } else {
                     ++$num_ignored_back;
-                    warn_trkpt_curr("time jumps back at", "by ".timediff_string(-$diff_sec).
-                                    "; ignoring points until time is past that of previous point") unless $time_jumped_back;
+                    warn_trkpt_curr("time jumps back at", "by ".timediff_string(-$diff_time).
+                                    "; ignoring points until time is past the previous one") unless $time_jumped_back;
                     $time_jumped_back = 1; # warn only once per jump, not for each point ignored due to it
                 }
                 goto continuation;
@@ -1222,8 +1224,7 @@ sub read_tracks
             $time_jumped_back = 0;
             ## debug_log "read non-ignored point $i from with lat=$lat lon=$lon ele=$ele tim=$tim sec=".($sec // "none")." spd=".spd_or_none($spd)."; state = $state";
 
-            my $diff_time = diff_defined($sec, $prev_avail_sec) // 0;
-
+            $diff_time //= 0;
             if ($state > 1) {
                 my $severity = $seg ? "WARNING" : "FATAL"; # at segment start, just warn
                 print_trkpt_curr("$severity: before", "negative time difference (-".timediff_string(-$diff_time).")")

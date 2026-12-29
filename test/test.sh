@@ -97,7 +97,8 @@ echo "### test_merge_phase_end ###########################################"
 
 echo
 echo "### test_interpolated_time #########################################"
-../gpxconv test_interpolated_time.gpx >test_interpolated_time.out 2>test_interpolated_time.log;
+# 3rd and 4th point should be ignored as their time is not past the one of the 1st point, while the 2nd one has no time
+../gpxconv test_interpolated_time.gpx>test_interpolated_time.out 2>test_interpolated_time.log;
     diff test_interpolated_time{_reference,}.out;
     diff test_interpolated_time{_reference,}.log
 
