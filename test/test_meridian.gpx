@@ -1,7 +1,8 @@
 <!-- track crosses the 180 degree meridian twice; 2nd point should not be ignored, and its longitude smoothened to 179.99993,
      the average of the first three points: relative to the meridian, (-0.0010 - 0.0002 + 0.0010) / 3 = -0.00007;
      a point should be inserted at longitude 179.99950, in the middle of the 40 minutes gap between the last two points:
-     relative to the meridian, (0.0010 - 0.0020) / 2 = -0.0005; waypoint should be recognized as being close to the track -->
+     relative to the meridian, (0.0010 - 0.0020) / 2 = -0.0005; waypoint should be recognized as being close to the track;
+     bounds should be from 179.99800 in the west to -179.99900 in the east, thus with minlon > maxlon -->
 <wpt lat="0" lon="-179.9998"><ele>0</ele><time>1970-01-01T00:00:15Z</time></wpt>
 <trkpt lat="0" lon="179.9990"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
 <trkpt lat="0" lon="179.9998"><ele>0</ele><time>1970-01-01T00:00:10Z</time></trkpt>

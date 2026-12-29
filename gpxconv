@@ -316,7 +316,8 @@ my $num_merged_points_last = 0;
 my $num_skip_points_last = 0;
 
 my $min_lat, my $max_lat;
-my $min_lon, my $max_lon;
+my $min_lon, my $max_lon; # while collecting, may exceed the range -180..180 on crossing the 180 degree meridian
+my $lon_shift = 0; # multiple of 360 degrees to add to longitudes such that they do not jump on crossing the 180 degree meridian
 
 my ($min_sec, $max_sec);
 my ($min_tim, $max_tim) = ("", ""); # $max_tim is not really used
@@ -2398,8 +2399,13 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
     # perform general statistics, optionally also for parts (segments or days)
     $min_lat = $lat if !(defined $prev_i) || $min_lat > $lat;
     $max_lat = $lat if !(defined $prev_i) || $max_lat < $lat;
-    $min_lon = $lon if !(defined $prev_i) || $min_lon > $lon;
-    $max_lon = $lon if !(defined $prev_i) || $max_lon < $lon;
+    if (defined $prev_i) {
+        my $diff_lon = $lon - $LON[$prev_i];
+        $lon_shift += $diff_lon > 0 ? -360 : 360 if abs($diff_lon) > 180;
+    }
+    my $shifted_lon = $lon + $lon_shift;
+    $min_lon = $shifted_lon if !(defined $prev_i) || $min_lon > $shifted_lon;
+    $max_lon = $shifted_lon if !(defined $prev_i) || $max_lon < $shifted_lon;
     # calculate min and max tim/sec values rather efficiently asumming ascending order:
     $min_tim = $tim if $min_tim eq ""   ; # || defined $sec && $sec < $min_sec;
     $min_sec = $sec if !defined $min_sec; # || defined $sec && $sec < $min_sec;
@@ -2441,8 +2447,11 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
         }
     }
 }
+my $crossing = $min_lon < -180 || $max_lon > 180; # track crosses the 180 degree meridian
+# in this case, $min_lon is the western and $max_lon the eastern limit, such that $min_lon > $max_lon, unless going all around the globe
+($min_lon, $max_lon) = $max_lon - $min_lon >= 360 ? (-180, 180) : (near_lon($min_lon, 0), near_lon($max_lon, 0)) if $crossing;
 $lat_prec_len = max(length(lat_str($max_lat)), length(lat_str($min_lat)));
-$lon_prec_len = max(length(lon_str($max_lon)), length(lon_str($min_lon)));
+$lon_prec_len = max(length(lon_str($max_lon)), length(lon_str($crossing ? -180 : $min_lon)));
 $spd_prec_len = max($spd_prec_len, length(spd_str($MAX_SPD[$all]))) # used only for spd_string
     if defined $MAX_SPD[$all]; # speeds may have been changed since computed first, e.g., by smoothening
 
