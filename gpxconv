@@ -72,6 +72,7 @@ Command-line options:
   -ni                          - do not output information
   -nw                          - do not output warnings
   -o <outfile>                 - output the resulting track to <outfile>
+                               - it is used without extension as name of the track and in metadata
   -debug                       - enable internal consistency checks and debug output
 Other options can be set by changing values of the configuration variables.
 
@@ -345,6 +346,7 @@ use Math::Round qw(nearest);
 use Math::Trig  qw(pi2);  # use Math::Trig 'great_circle_distance';
 use constant    RAD2DEG => 360 / pi2;
 use File::Temp  qw(tempfile);
+use File::Basename qw(fileparse);
 
 # use DateTime::Format::ISO8601;
 use Time::ParseDate ();
@@ -3093,6 +3095,14 @@ if ($split) {
 }
 
 my $all_head = $HEAD;
+if (defined $outfile) { # use its name, without directory and extension, as name of the track, also in the metadata
+    my ($name) = fileparse($outfile, qr/\.[A-Za-z]\w*/); # extension must start with a letter, so not taking, e.g., the end of 2024.08.21 as such
+    $name = "<name><![CDATA[$name]]></name>";
+    foreach my $elem ("metadata", "trk") {
+        $all_head =~ s|<$elem>\s*\K<name>.*?</name>|$name|s # replace any existing name
+            || $all_head =~ s|<$elem>\K|$name|; # else insert name
+    }
+}
 print_line(""); # empty line before stats
 $num_points_output = $num_removed_min_dist = $num_removed_min_angle = 0; # do not count also the points in split parts
 print_part_close($out, $all, $all_head, $all_wpts);

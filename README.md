@@ -65,6 +65,7 @@ Command-line options:
   -ni                          - do not output information
   -nw                          - do not output warnings
   -o <outfile>                 - output the resulting track to <outfile>
+                               - it is used without extension as name of the track and in metadata
   -debug                       - enable internal consistency checks and debug output
 ```
 Other options can be set by changing values of the configuration variables.
