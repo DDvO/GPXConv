@@ -980,11 +980,13 @@ for (my $i = 0; $#ARGV - $i >= 0; ) {
         splice @ARGV, $i + 1, 2; # remove from ARGV the option arguments
     } elsif ($opt eq "-min_dist") {
         abort("missing distance argument for -$opt option") if $#ARGV - $i < 1;
-        $min_dist = $arg1;
+        abort("illegal non-negative number argument in '$opt $arg1'") unless looks_like_number($arg1) && $arg1 >= 0;
+        $min_dist = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-min_angle") {
         abort("missing angle argument for -$opt option") if $#ARGV - $i < 1;
-        $min_angle = $arg1;
+        abort("illegal non-negative number argument in '$opt $arg1'") unless looks_like_number($arg1) && $arg1 >= 0;
+        $min_angle = $arg1 + 0;
         splice @ARGV, $i + 1, 1; # remove from ARGV the option argument
     } elsif ($opt eq "-prune_wpts") {
         $prune_wpts = 1;

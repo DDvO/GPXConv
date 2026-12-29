@@ -25,3 +25,7 @@ total average moving speed = 22.9 km/h
 elevation not corrected
 GPXConv statistics end
 INFO   : output 8 points, removing 2 points closer than 10 m, removing 1 point changing course less than 10°
+illegal non-negative number argument in '-min_dist 10m'
+aborting
+illegal non-negative number argument in '-min_angle -10'
+aborting
