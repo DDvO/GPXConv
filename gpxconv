@@ -487,6 +487,8 @@ sub ele_string {
     $ele = (sprintf ELE_PRECISION0, $ele) =~ s/^\s*-(0(\.0*)?)$/$1/r if $len >= 0;
     return (" " x max(0, abs($len) - length($ele))) . $ele;
 }
+# any spaces needed for alignment are placed before <ele> because gpx.studio has a bug parsing data with leading space
+sub ele_element { return ele_string($_[0], $_[1]) =~ s|^( *)(.*)$|$1<ele>$2</ele>|r; }
 sub dis_str {
     stacktrace() if !defined $_[1] || $_[1] eq "";
     return sprintf $_[0]." km", M2KM * $_[1];
@@ -2576,7 +2578,7 @@ sub wpt {
     my $j = $_[0]; # index of waypoint
     my ($ele, $tim) = (correct_ele($j, -1), $WTIM[$j]);
     return '<wpt lat="' . lat_str($WLAT[$j]) . '" ' . 'lon="' . lon_str($WLON[$j]) . '">'
-        .($ele eq "" ? "     " .(" " x $ele_prec_len) ."      "  : "<ele>" .ele_string($ele_prec_len, $ele) . "</ele>")
+        .($ele eq "" ? "     " .(" " x $ele_prec_len) ."      "  : ele_element($ele_prec_len, $ele))
         .($tim eq "" ? "      "."                    "."       " : "<time>".round_tim($tim)                 ."</time>")
       . $WTXT[$j] . "</wpt>\n";
 }
@@ -3037,7 +3039,7 @@ sub print_point {
     my ($out, $seg, $lat, $lon, $ele, $tim, $cmt, $src, $fix, $ext) = @_;
         print $out "</trkseg>\n<trkseg>\n" if $seg;
         print $out '<trkpt lat="' . lat_str($lat) . '" lon="' . lon_str($lon) . '">';
-        print $out "<ele>"  . ele_string($ele_prec_len, $ele) . "</ele>" if $ele ne "";
+        print $out ele_element($ele_prec_len, $ele)                                 if $ele ne "";
         print $out "<time>" . round_tim($tim) . "</time>"                           if $tim;
         print $out "<cmt>$cmt</cmt>"                          if !DISABLE_TRKPT_CMT && $cmt;
         print $out "<src>$src</src>"                          if !DISABLE_TRKPT_SRC && $src;
