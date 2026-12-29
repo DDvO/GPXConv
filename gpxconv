@@ -1698,9 +1698,9 @@ sub merge_tracks
                     my $dis1_from_infile = distance($lat, $lon, $ele, $prev_lat2, $prev_lon2, $prev_ele2);
                     my $dis2_from_infile = distance($lat, $lon, $ele,      $lat2,      $lon2,      $ele2);
                     my $Dis = dis_string(($dis1_from_infile + $dis2_from_infile) / 2);
-                    $num_points_more = num_points_more();
+                    $num_points_more = num_points_more() - 1; # not counting the one that would just replace the current regular point
                     if ($num_points_more > 0) { # alternative input still has more points
-                        info_trkpt($i, "alternative input is $Dis away and has $num_points_more more points, skipping regular");
+                        info_trkpt($i, "alternative input is $Dis away and has ".plural($num_points_more, "more point").", skipping regular");
                         debug_log point_str($i).": skipping regular input";
                         $skip_point = 1;
                         remove_trkpt($i);

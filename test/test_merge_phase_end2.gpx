@@ -1,2 +1,4 @@
-<!-- ascent phase starts here -->
-<trkpt lat="0" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<!-- ascent phase starts at 1st point; 2nd point must not be used because it would just replace the regular point at 50 seconds,
+     being the only alternative point before the next regular one at 100 seconds, so there are no more points than on regular track -->
+<trkpt lat="0.000" lon="0"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.002" lon="0"><ele>0</ele><time>1970-01-01T00:01:10Z</time></trkpt>

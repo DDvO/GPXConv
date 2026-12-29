@@ -2,10 +2,11 @@ INFO   : initial track, from file test_merge_phase_end1.gpx
 INFO   : first   segment at <trkpt lat="0.001" lon="0" <ele>25 1970-01-01T00:00:50Z
 INFO   : last   segment end <trkpt lat="0.002" lon="0" <ele> 0 1970-01-01T00:01:40Z
 INFO   : initial track from alternative input test_merge_phase_end2.gpx
-INFO   : first   segment at <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
-INFO   : last   segment end <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
+INFO   : first   segment at <trkpt lat="0.000" lon="0" <ele> 0 1970-01-01T00:00:00Z
+INFO   : last   segment end <trkpt lat="0.002" lon="0" <ele> 0 1970-01-01T00:01:10Z
 INFO   : start using alternative input before regular input
-INFO   :      end of alternative input,          next regular point 0:00:50 h after <trkpt lat="0"     lon="0" <ele> 0 1970-01-01T00:00:00Z
+WARNING: next point on regular track is 0.114 km away from the most recently merged <trkpt lat="0.000" lon="0" <ele> 0 1970-01-01T00:00:00Z
+INFO   : pause using alternative input,          next regular point 0:00:50 h after <trkpt lat="0.000" lon="0" <ele> 0 1970-01-01T00:00:00Z
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000, 0 time = 1970-01-01T00:00:00Z: start
