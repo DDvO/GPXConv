@@ -532,15 +532,15 @@ my $bridge_gap_duplicate_txt = "bridging time gap: duplicated point ";
 
 sub parse_point {
     my $str = $_[0];
-    my $is_trkpt = $str =~ m/^<trkpt /;
+    my $is_trkpt = $str =~ m/^<trkpt\s/;
 
     my $lat, my $lon;
     abort("FATAL: cannot find lat/lon part of point: $_[0]")
-        unless $str =~ s#^(<\w+)(\s+(\w+\s*=\s*"[^\"]*"\s*)+)\s*>#$1>#s;
+        unless $str =~ s#^(<\w+)(\s+(\w+\s*=\s*("[^"]*"|'[^']*')\s*)+)\s*>#$1>#s;
     my $lat_lon_str = $2;
-    if ($lat_lon_str =~ m#\slat\s*=\s*"(-?\d*(\.\d+)?)"\s*lon\s*=\s*"(-?\d*(\.\d+)?)"#s) {
+    if ($lat_lon_str =~ m#\slat\s*=\s*["'](-?\d*(\.\d+)?)["']\s*lon\s*=\s*["'](-?\d*(\.\d+)?)["']#s) {
         ($lat, $lon) = ($1, $3);
-    } elsif ($lat_lon_str =~ m#\slon\s*=\s*"(-?\d*(\.\d+)?)"\s*lat\s*=\s*"(-?\d*(\.\d+)?)"#s) {
+    } elsif ($lat_lon_str =~ m#\slon\s*=\s*["'](-?\d*(\.\d+)?)["']\s*lat\s*=\s*["'](-?\d*(\.\d+)?)["']#s) {
         ($lat, $lon) = ($3, $1);
     } else {
         abort("FATAL: error parsing lat/lon part '$lat_lon_str' of point: $_[0]");
@@ -1090,7 +1090,7 @@ sub read_tracks
     my $num_no_time     = 0;
     my $time_gap_length = 0;
 
-    $/ = "<trkpt ";
+    $/ = "<trkpt"; # may be followed by any whitespace, including line breaks
     # opening files with separate mode argument, and using <<>> rather than <>, prevents execution of commands given as file name
     ($merge eq "-" ? open(M, "<&", *STDIN) : open(M, "<", $merge))
         || abort("FATAL: cannot open alternative GPX source file $merge: $!") if $merge;
@@ -1123,7 +1123,8 @@ sub read_tracks
 
         #collect waypoints, possibly in later regular input headers
         my $prev_wpt_time_stripped = "";
-        while (s#(<wpt .+?)(</wpt>)\n?##s)
+        s#<wpt\s[^>]*\K/>#></wpt>#sg; # expand self-closing waypoints
+        while (s#(<wpt\s.+?)(</wpt>)\n?##s)
         {
             my $wpt = $1 . $2;
 
@@ -1171,7 +1172,7 @@ sub read_tracks
 
             warn_smoothing($1) if s#\r?\nGPXConv statistics (.*?)GPXConv statistics end\r?\n##s; # remove any earlier statistics section
             if (m#$/#s) {
-                s#$/##s;    #remove trailing "<trkpt "
+                s#$/##s;    #remove trailing "<trkpt"
             } else {
                 s#^.*</type>\K.*#\n<trkseg>\n#s; #ignore rest of (header-only) file having no trkpt
             }
@@ -1192,10 +1193,11 @@ sub read_tracks
             # when $state == 3: processing further trkpt in trkseg
             my ($sec, $spd, $cmt, $src, $fix, $exts);
 
-            m#(.*?</trkpt>)#s;
-            my $trkpt = $1;
-            abort("FATAL: cannot find end of trackpoint: <trkpt $_") unless $trkpt;
-            ($lat, $lon, $ele, $tim, $sec, $spd, my $rest_unused, $cmt, $src, $fix, $exts, my $ignore) = parse_point("<trkpt $trkpt");
+            goto continuation unless m#^\s#; # skip other elements with similar name, e.g., disabled points: <trkpt_ ...>
+            s#^[^>]*\K/>#></trkpt>#; # expand self-closing trackpoint
+            my ($trkpt) = m#(.*?</trkpt>)#s;
+            abort("FATAL: cannot find end of trackpoint: <trkpt$_") unless $trkpt;
+            ($lat, $lon, $ele, $tim, $sec, $spd, my $rest_unused, $cmt, $src, $fix, $exts, my $ignore) = parse_point("<trkpt$trkpt");
             my $seg = $state < 3; # first trkpt of a segment
             goto continuation if $ignore
                 || !($ARGV =~ m/test(\.out\d?|_sanitization\.gpx)$/) && !$seg
