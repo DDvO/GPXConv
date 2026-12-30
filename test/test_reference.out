@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<gpx creator="" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<gpx xmlns:x="https://github.com/DDvO/GPXConv" creator="" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
 <metadata>
 <name><![CDATA[GPXconv test data]]></name>
 <desc><![CDATA[can be used as given in test.sh]]></desc>
@@ -172,18 +172,18 @@ trk comment</cmt>
 </trkseg>
 <trkseg>
 <trkpt lat="44.00000" lon="2.00400">  <ele>90</ele><time>2001-01-01T09:59:20Z</time></trkpt>
-<trkpt lat="44.00000" lon="2.00400">  <ele>80</ele><time>2001-01-01T09:59:30Z</time><src>interpolated altitude; computed speed</src><extensions><speed> 4</speed></extensions></trkpt>
-<trkpt lat="44.00000" lon="2.00400">  <ele>70</ele><time>2001-01-01T09:59:40Z</time><src>interpolated altitude; computed speed</src><extensions><speed> 4</speed></extensions></trkpt>
-<trkpt lat="44.00000" lon="2.00400">  <ele>60</ele><time>2001-01-01T09:59:50Z</time><cmt>elevation 60 and time 2001-01-01T09:59:50Z to be interpolated</cmt><src>interpolated altitude; interpolated time; computed speed</src><extensions><speed> 4</speed></extensions></trkpt>
-<trkpt lat="44.00000" lon="2.00400">  <ele>50</ele><time>2001-01-01T10:00:00Z</time><cmt>should determine max descent (slope) = -90 degrees</cmt><src>computed speed</src><extensions><speed> 4</speed></extensions></trkpt>
+<trkpt lat="44.00000" lon="2.00400">  <ele>80</ele><time>2001-01-01T09:59:30Z</time><src>interpolated altitude; computed speed</src><extensions><x:kmh> 4</x:kmh></extensions></trkpt>
+<trkpt lat="44.00000" lon="2.00400">  <ele>70</ele><time>2001-01-01T09:59:40Z</time><src>interpolated altitude; computed speed</src><extensions><x:kmh> 4</x:kmh></extensions></trkpt>
+<trkpt lat="44.00000" lon="2.00400">  <ele>60</ele><time>2001-01-01T09:59:50Z</time><cmt>elevation 60 and time 2001-01-01T09:59:50Z to be interpolated</cmt><src>interpolated altitude; interpolated time; computed speed</src><extensions><x:kmh> 4</x:kmh></extensions></trkpt>
+<trkpt lat="44.00000" lon="2.00400">  <ele>50</ele><time>2001-01-01T10:00:00Z</time><cmt>should determine max descent (slope) = -90 degrees</cmt><src>computed speed</src><extensions><x:kmh> 4</x:kmh></extensions></trkpt>
 </trkseg>
 <trkseg>
 <trkpt lat="44.00000" lon="2.00000">  <ele>50</ele><time>2001-01-01T10:00:00Z</time><cmt>ele=50.00 and time=2001-01-01T10:00:00Z to be carried over from previous segment</cmt><src>substituted altitude; substituted time</src></trkpt>
-<trkpt lat="44.00010" lon="2.00000">  <ele>40</ele><time>2001-01-01T10:30:00Z</time><cmt>elevation 40 and time 2001-01-01T10:30:00Z to be interpolated</cmt><src>interpolated altitude; interpolated time; computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
-<trkpt lat="44.00020" lon="2.00000">  <ele>30</ele><time>2001-01-01T11:00:00Z</time><cmt>elevation 30 to be interpolated; time gap too short to be filled</cmt><src>interpolated altitude; computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
-<trkpt lat="44.00030" lon="2.00000">  <ele>20</ele><time>2001-01-01T11:30:00Z</time><cmt>first descent that is counted: -30</cmt><src>computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
-<trkpt lat="44.00060" lon="2.00000">  <ele>50</ele><time>2001-01-01T11:40:00Z</time><cmt>time 2001-01-01T11:40:00Z to be interpolated; first ascent 30, but no slope due to rolling average</cmt><src>interpolated time; computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
-<trkpt lat="44.00000" lon="2.00000"> <ele>-10</ele><time>2001-01-01T12:00:00Z</time><cmt>ele=-10 and time=2001-01-01T12:00:00Z to be carried over from next segment; second descent -60</cmt><src>substituted altitude; substituted time; computed speed</src><extensions><keep_before_speed></keep_before_speed><speed> 0</speed></extensions></trkpt>
+<trkpt lat="44.00010" lon="2.00000">  <ele>40</ele><time>2001-01-01T10:30:00Z</time><cmt>elevation 40 and time 2001-01-01T10:30:00Z to be interpolated</cmt><src>interpolated altitude; interpolated time; computed speed</src><extensions><x:kmh> 0</x:kmh></extensions></trkpt>
+<trkpt lat="44.00020" lon="2.00000">  <ele>30</ele><time>2001-01-01T11:00:00Z</time><cmt>elevation 30 to be interpolated; time gap too short to be filled</cmt><src>interpolated altitude; computed speed</src><extensions><x:kmh> 0</x:kmh></extensions></trkpt>
+<trkpt lat="44.00030" lon="2.00000">  <ele>20</ele><time>2001-01-01T11:30:00Z</time><cmt>first descent that is counted: -30</cmt><src>computed speed</src><extensions><x:kmh> 0</x:kmh></extensions></trkpt>
+<trkpt lat="44.00060" lon="2.00000">  <ele>50</ele><time>2001-01-01T11:40:00Z</time><cmt>time 2001-01-01T11:40:00Z to be interpolated; first ascent 30, but no slope due to rolling average</cmt><src>interpolated time; computed speed</src><extensions><x:kmh> 0</x:kmh></extensions></trkpt>
+<trkpt lat="44.00000" lon="2.00000"> <ele>-10</ele><time>2001-01-01T12:00:00Z</time><cmt>ele=-10 and time=2001-01-01T12:00:00Z to be carried over from next segment; second descent -60</cmt><src>substituted altitude; substituted time; computed speed</src><extensions><keep_before_speed></keep_before_speed><x:kmh> 0</x:kmh></extensions></trkpt>
 </trkseg>
 <trkseg>
 <trkpt lat="45.50000" lon="3.50000"> <ele>-10</ele><time>2001-01-01T12:00:00Z</time></trkpt>
@@ -201,9 +201,9 @@ trk comment</cmt>
 <trkpt lat="-0.02700" lon="0.00000"> <ele>500</ele><time>2001-01-02T17:30:00Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
 </trkseg>
 <trkseg>
-<trkpt lat="-0.00900" lon="0.00000"> <ele>500</ele><time>2001-01-02T18:00:00Z</time><cmt>2 hours time gap before over 8 km, so 3 points to be inserted (but by default not 2 duplicated); gpxtpx:speed to be ignored</cmt><extensions><speed>10</speed><keep_after_speed></keep_after_speed></extensions></trkpt>
+<trkpt lat="-0.00900" lon="0.00000"> <ele>500</ele><time>2001-01-02T18:00:00Z</time><cmt>2 hours time gap before over 8 km, so 3 points to be inserted (but by default not 2 duplicated); gpxtpx:speed to be ignored</cmt><extensions><x:kmh>10</x:kmh><keep_after_speed></keep_after_speed></extensions></trkpt>
 <trkpt lat="-0.00450" lon="0.00000"> <ele>512</ele><time>2001-01-02T18:15:01Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
-<trkpt lat="0.00000" lon="0.00000"> <ele>525</ele><time>2001-01-02T18:30:01Z</time><cmt>a bit more than 0.5 hour time gap before over 1 km, so point to be inserted; third ascent should be counted: 25; all given speed to be ignored except for plausibility check</cmt><src>computed speed</src><extensions><speed> 2</speed></extensions></trkpt>
+<trkpt lat="0.00000" lon="0.00000"> <ele>525</ele><time>2001-01-02T18:30:01Z</time><cmt>a bit more than 0.5 hour time gap before over 1 km, so point to be inserted; third ascent should be counted: 25; all given speed to be ignored except for plausibility check</cmt><src>computed speed</src><extensions><x:kmh> 2</x:kmh></extensions></trkpt>
 <trkpt lat="0.00900" lon="0.00000"><cmt>at the end no elevation and time</cmt><extensions><gpxtpx:TrackPointExtension><gpxtpx:some>text</gpxtpx:some></gpxtpx:TrackPointExtension></extensions></trkpt>
 </trkseg>
 </trk>

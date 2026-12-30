@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.4" version="1.1">
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00101" maxlon="0.00000"/></metadata>
 <!-- 3rd point is not moved by smoothing, while the 2nd one is; 5th point is ignored, 6th one has same position;
      7th point should have non-zero speed (1 km/h) despite its small distance (0.7 m), even though there was no movement before -->
@@ -35,11 +35,11 @@ GPXConv statistics end
 </cmt>
 <trkseg>
 <trkpt lat="0.00100" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
-<trkpt lat="0.00038" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:10Z</time><src>computed speed</src><extensions><speed>25</speed></extensions></trkpt>
-<trkpt lat="0.00000" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>15</speed></extensions></trkpt>
-<trkpt lat="0.00000" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:30Z</time><src>computed speed</src><extensions><speed> 0</speed></extensions></trkpt>
-<trkpt lat="0.00100" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:01:50Z</time><cmt>1 previous point ignored</cmt><src>computed speed</src><extensions><speed> 5</speed></extensions></trkpt>
-<trkpt lat="0.00101" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:01:52Z</time><src>computed speed</src><extensions><speed> 1</speed></extensions></trkpt>
+<trkpt lat="0.00038" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:10Z</time><src>computed speed</src><extensions><x:kmh>25</x:kmh></extensions></trkpt>
+<trkpt lat="0.00000" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><x:kmh>15</x:kmh></extensions></trkpt>
+<trkpt lat="0.00000" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:30Z</time><src>computed speed</src><extensions><x:kmh> 0</x:kmh></extensions></trkpt>
+<trkpt lat="0.00100" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:01:50Z</time><cmt>1 previous point ignored</cmt><src>computed speed</src><extensions><x:kmh> 5</x:kmh></extensions></trkpt>
+<trkpt lat="0.00101" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:01:52Z</time><src>computed speed</src><extensions><x:kmh> 1</x:kmh></extensions></trkpt>
 </trkseg>
 </trk>
 </gpx>

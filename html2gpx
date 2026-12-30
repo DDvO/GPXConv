@@ -39,7 +39,7 @@ while (<>) {
         my $desc = "";
         $desc = "    <desc>$1</desc>\n" if m|<span[^>]*>([^<]+)</span>|;
         print STDOUT '<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<gpx xmlns:x="http://www.garmin.com/xmlschemas/TrackPointExtension/v2" version="1.1" creator="mytkstar.net and html2gpx" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<gpx xmlns:x="https://github.com/DDvO/GPXConv" version="1.1" creator="mytkstar.net and html2gpx" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
 '.$name.$desc.$time.'
   </metadata>
@@ -52,10 +52,10 @@ while (<>) {
     if (m|^(\d+)</th><th>([\d-]+) ([\d:]+)</th><th>([^<]+)</th><th>([^<]+)</th><th>([^<]+)</th><th>([^<]+)</th><th>([^<]+)</th></tr>|) {
         my ($num, $tim, $lat, $lon, $spd, $cou, $typ) = ($1, "$2T$3".TZ, $4, $5, $6, $7, $8);
         my $Tim = epoch_to_str(str_to_epoch($tim)); # convert to Zulu time (Z)
-        #my $Spd = sprintf "%.1f", $6 / 3.6; # in m/s
         my $Spd = sprintf "%3.0f", $spd; # in km/h
-        my $Cou = sprintf "%3d", $cou; 
-        print STDOUT "  <trkpt lat=\"$lat\" lon=\"$lon\"><time>$Tim</time><extensions><speed>$Spd</speed><course>$Cou</course></extensions></trkpt>\n";
+        my $Cou = sprintf "%3d", $cou;
+        # GPX 1.1 allows within <extensions> only elements of other namespaces, so using the one of GPXConv
+        print STDOUT "  <trkpt lat=\"$lat\" lon=\"$lon\"><time>$Tim</time><extensions><x:kmh>$Spd</x:kmh><x:course>$Cou</x:course></extensions></trkpt>\n";
         next;
     }
     print STDERR "WARNING: ignoring line $/$_\n";

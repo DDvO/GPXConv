@@ -23,6 +23,8 @@
 # By default fills in missing altitude and time data by interpolation within segments.
 # By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool),
 # but not in gaps of more than one day.
+# Provides the speed in km/h, as far as recorded or computed, in trackpoint extension elements of the form <x:kmh>,
+# using a namespace of its own for conformance with GPX 1.1. Other tools may ignore them.
 # Optionally smoothens tracks.
 # Optionally (via configuration variable) corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
 # Optionally produces additional statistics on a per-segment or per-day basis.
@@ -34,6 +36,8 @@
 use constant TOOL_NAME    => "GPXConv";
 use constant TOOL_VERSION => "2.9.4";
 my $TOOL_ID = TOOL_NAME." v".TOOL_VERSION;
+use constant GPX_NAMESPACE => "http://www.topografix.com/GPX/1/1";
+use constant EXT_NAMESPACE => "https://github.com/DDvO/GPXConv"; # for our extension <x:kmh>, giving the speed in km/h
 use constant MIN_INPUT_TIMEDIFF => 2;
 
 my $usage =
@@ -67,6 +71,7 @@ Command-line options:
                                - a value around 15 is good for optimizing size vs. accuracy
   -min <name> <limit>          - filter out points with element value below limit
   -max <name> <limit>          - filter out points with element value above limit
+                               - use name x:kmh for the speed in km/h in files produced by this tool
   -min_ext <name> <limit>      - prune extension elements with value below limit
   -max_ext <name> <limit>      - prune extension elements with value above limit
   -prune_wpts                  - remove waypoints
@@ -100,7 +105,7 @@ use constant PRUNE_DESCS          => 0; # do not remove descriptions
 use constant PRUNE_LINKS          => 0; # do not remove links
 use constant PRUNE_EXTENSIONS     => 0; # by default do not remove extensions
 use constant PRUNE_RECORDED_SPEED => 1; # remove existing speed extensions with recorded speed (<gpxtpx:speed>)
-use constant INCLUDE_SPEED        => 1; # include our simple speed extensions with recorded or computed speed (<speed>)
+use constant INCLUDE_SPEED        => 1; # include our simple speed extensions with recorded or computed speed (<x:kmh>)
 use constant DISABLE_TRKPT_CMT    => 0; # do not add 'cmt' entries to trackpoints, e.g., comments on ignored points
 use constant DISABLE_TRKPT_SRC    => 0; # do not add 'src' entries to trackpoints, e.g., on time gaps and interpolated data
 use constant DISABLE_TRKPT_FIX    => 0; # do not add 'fix' entries to trackpoints, on points inserted with interpolated data
@@ -617,15 +622,16 @@ sub parse_point {
     }
 
     my $spd = "";
-    if ($is_trkpt && $ext =~ m#<(\w+:)?speed>([^<]*)</(\w+:)?speed>#s) {
-        abort("FATAL: inconsistent tags '<$1speed>' and '</$3speed>' in speed extension of in point: $_[0]") if ($1 // "") ne ($3 // "");
-        my ($prefix, $spd_str) = ($1, $2);
+    if ($is_trkpt && $ext =~ m#<([\w.-]+:)?(speed|kmh)>([^<]*)</([\w.-]+:)?\2>#s) {
+        my ($prefix, $elem, $spd_str, $end_prefix) = ($1 // "", $2, $3, $4 // "");
+        abort("FATAL: inconsistent tags '<$prefix$elem>' and '</$end_prefix$elem>' in speed extension of in point: $_[0]") if $prefix ne $end_prefix;
         abort("FATAL: error parsing speed extension value '$spd_str' in point: $_[0]")
             unless $spd_str =~ m/^\s*(-?\d*(\.\d+)?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
         # we assume that recorded speed takes altitude into account (i.e., is not just horizontal/lateral speed),
         # see also https://forums.geocaching.com/GC/index.php?/topic/209525-gps-speed-3d-or-2d/
         $spd = $1;
-        $spd *= 1 / MPS2KMPH unless $prefix; # usually, speed is given m/s, while our abbreviated extension uses km/h
+        # usually, speed is given in m/s, while our extension <x:kmh> and its former variant <speed> without prefix use km/h
+        $spd *= 1 / MPS2KMPH if $elem eq "kmh" || $prefix eq "";
         $spd_prec_len = max($spd_prec_len, length(spd_str($spd))); # used only for spd_string
     }
 
@@ -2544,9 +2550,16 @@ $HEAD =~ s/(<trkseg>)/<trk>\n$1/s unless $HEAD =~ m/<trk>/;
 
 $HEAD =~ s|<gpx\K(?=[ >])| version="1.1"|      unless $HEAD =~ m|<gpx.*? version\s*=.*?>|s;
 $HEAD =~ s|<gpx\K(?=[ >])| creator="$TOOL_ID"| unless $HEAD =~ m|<gpx.*? creator\s*=.*?>|s;
-# $HEAD =~ s|(<gpx[ >])|$1xmlns:x="http://www.garmin.com/xmlschemas/TrackPointExtension/v2" |; # would not fit for our simple speed extension, and if so, should not be duplicated
-#$speed_extension = '<xsd:element name="speed" type="xsd:decimal" minOccurs="0"><xsd:annotation><xsd:documentation>The current speed relative to the previous point, in meters per second</xsd:documentation></xsd:annotation></xsd:element>';
-#$HEAD =~ s|(( )*</metadata>)|$2$2<extensions>$speed_extension</extensions>\n$1|s if $speed_extension ne ""; # add declaration for speed extension
+
+# declare our namespace, unless already done, because GPX allows within <extensions> only elements of other namespaces.
+# GPX does not require a schema for them. The prefix is kept short because it is used twice per trackpoint
+my ($ext_prefix) = $HEAD =~ m|<gpx\s[^>]*?\bxmlns:([\w.-]+)\s*=\s*(["'])\Q${\EXT_NAMESPACE}\E\2|;
+if (INCLUDE_SPEED && !defined $ext_prefix) {
+    $ext_prefix = "x";
+    $ext_prefix .= "x" while $HEAD =~ m|<gpx\s[^>]*?\bxmlns:$ext_prefix\s*=|; # already used for another namespace
+    $HEAD =~ s|<gpx\K(?=[ >])| xmlns:$ext_prefix="${\EXT_NAMESPACE}"|;
+}
+$HEAD =~ s|<gpx\K(?=[ >])| xmlns="${\GPX_NAMESPACE}"| unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns\s*=|;
 
 $HEAD =~ s|<gpx.*?>\K(\s*)|$1<metadata></metadata>$1|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
 if ($#NAME >= 0) {
@@ -3063,9 +3076,9 @@ for (my $i = $PART_START_INDEX[$all]; defined $i; $i = NEXT($i)) {
     my $exts = $EXT[$i];
     $exts =~ s#<gpxtpx:TrackPointExtension>\s*<gpxtpx:speed>.*?</gpxtpx:speed>\s*</gpxtpx:TrackPointExtension>##sg if PRUNE_RECORDED_SPEED;
     if (INCLUDE_SPEED && $SPD[$i] ne "") { # may be recorded or computed, depending on $FLG[$i] & COMPUTED_SPEED
-        my $spdstr = "<speed>".spd_string($SPD[$i])."</speed>";
+        my $spdstr = "<$ext_prefix:kmh>".spd_string($SPD[$i])."</$ext_prefix:kmh>";
         $exts .= $spdstr # add new speed extension at the end of existing extensions
-            unless $exts =~ s|<speed>.*?</speed>|$spdstr|sg; # substitute previous speed extension at same place
+            unless $exts =~ s#<(([\w.-]+:)?kmh|speed)>.*?</\1>#$spdstr#sg; # substitute previous speed extension at same place
     }
     $EXT[$i] = $exts;
 }

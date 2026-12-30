@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.4" version="1.1">
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.01020" maxlon="0.00000"/></metadata>
 <!-- 2nd merged point has interpolated time and is far from last regular point, so its speed needs more digits than the last one -->
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
@@ -34,8 +34,8 @@ GPXConv statistics end
 </cmt>
 <trkseg>
 <trkpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
-<trkpt lat="0.01010" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:10Z</time><cmt>start alternative</cmt><src>interpolated time; computed speed</src><extensions><speed>404</speed></extensions></trkpt>
-<trkpt lat="0.01020" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>  4</speed></extensions></trkpt>
+<trkpt lat="0.01010" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:10Z</time><cmt>start alternative</cmt><src>interpolated time; computed speed</src><extensions><x:kmh>404</x:kmh></extensions></trkpt>
+<trkpt lat="0.01020" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><x:kmh>  4</x:kmh></extensions></trkpt>
 </trkseg>
 </trk>
 </gpx>

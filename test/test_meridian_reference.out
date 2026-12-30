@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.4" version="1.1">
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="179.99800" maxlat="0.00000" maxlon="-179.99900"/></metadata>
 <!-- track crosses the 180 degree meridian twice; 2nd point should not be ignored, and its longitude smoothened to 179.99993,
      the average of the first three points: relative to the meridian, (-0.0010 - 0.0002 + 0.0010) / 3 = -0.00007;
@@ -38,10 +38,10 @@ GPXConv statistics end
 </cmt>
 <trkseg>
 <trkpt lat="0.00000" lon="179.99900"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
-<trkpt lat="0.00000" lon="179.99993"><ele>0</ele><time>1970-01-01T00:00:10Z</time><src>computed speed</src><extensions><speed>37</speed></extensions></trkpt>
-<trkpt lat="0.00000" lon="-179.99900"><ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>43</speed></extensions></trkpt>
+<trkpt lat="0.00000" lon="179.99993"><ele>0</ele><time>1970-01-01T00:00:10Z</time><src>computed speed</src><extensions><x:kmh>37</x:kmh></extensions></trkpt>
+<trkpt lat="0.00000" lon="-179.99900"><ele>0</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><x:kmh>43</x:kmh></extensions></trkpt>
 <trkpt lat="0.00000" lon="179.99950"><ele>0</ele><time>1970-01-01T00:20:20Z</time><src>bridging time gap: inserted point</src><fix>none</fix></trkpt>
-<trkpt lat="0.00000" lon="179.99800"><ele>0</ele><time>1970-01-01T00:40:20Z</time><src>computed speed</src><extensions><speed> 1</speed></extensions></trkpt>
+<trkpt lat="0.00000" lon="179.99800"><ele>0</ele><time>1970-01-01T00:40:20Z</time><src>computed speed</src><extensions><x:kmh> 1</x:kmh></extensions></trkpt>
 </trkseg>
 </trk>
 </gpx>

@@ -24,6 +24,8 @@ GPX track converter: post-process routes and tracks produced by GPS loggers etc.
 * By default fills in missing altitude and time data by interpolation within segments.
 * By default inserts interpolated points in long time gaps (default 1800 seconds sufficient for exiftool),
   but not in gaps of more than one day.
+* Provides the speed in km/h, as far as recorded or computed, in trackpoint extension elements of the form `<x:kmh>`,
+  using a namespace of its own for conformance with GPX 1.1. Other tools may ignore them.
 * Optionally smoothens tracks.
 * Optionally (via configuration variable) corrects elevation w.r.t. geoid height (= ellipsoidal - orthometric height).
   <!-- see http://www.unavco.org/edu_outreach/tutorial/geoidcorr.html-->
@@ -68,6 +70,7 @@ Command-line options:
                                - a value around 15 is good for optimizing size vs. accuracy
   -min <name> <limit>          - filter out points with element value below limit
   -max <name> <limit>          - filter out points with element value above limit
+                               - use name x:kmh for the speed in km/h in files produced by this tool
   -min_ext <name> <limit>      - prune extension elements with value below limit
   -max_ext <name> <limit>      - prune extension elements with value above limit
   -prune_wpts                  - remove waypoints
@@ -101,5 +104,5 @@ for the two inputs (in red and green) and the merged result (in blue).
 Local IspellDict: american
 LocalWords: GPXConv STDOUT STDERR exiftool gpxconv trackpoint trackpoints waypoint
 LocalWords: infile outfile logfile nw ni segs ext wpts cmts exts stat wpt cmt src gpx img png
-LocalWords: GPSVisualizer Kopenhagen
+LocalWords: GPSVisualizer Kopenhagen namespace kmh
 -->

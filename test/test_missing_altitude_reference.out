@@ -1,4 +1,4 @@
-<gpx creator="GPXConv v2.9.4" version="1.1">
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00200" maxlon="0.00000"/></metadata>
 <!-- altitudes at 3rd and 4th point should be 10 and 14, even though 2nd point is ignored as its time, 1 second, is too close;
      altitude at 6th point should be 20, as it is on a flat stretch;
@@ -38,13 +38,13 @@ GPXConv statistics end
 </cmt>
 <trkseg>
 <trkpt lat="0.00000" lon="0.00000">   <ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
-<trkpt lat="0.00050" lon="0.00000">  <ele>10</ele><time>1970-01-01T00:00:05Z</time><src>interpolated altitude; computed speed</src><extensions><speed>41</speed></extensions></trkpt>
-<trkpt lat="0.00070" lon="0.00000">  <ele>14</ele><time>1970-01-01T00:00:11Z</time><src>interpolated altitude; interpolated time; computed speed</src><extensions><speed>14</speed></extensions></trkpt>
-<trkpt lat="0.00100" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><speed>14</speed></extensions></trkpt>
-<trkpt lat="0.00120" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:26Z</time><src>interpolated altitude; computed speed</src><extensions><speed>13</speed></extensions></trkpt>
-<trkpt lat="0.00150" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:35Z</time><src>computed speed</src><extensions><speed>13</speed></extensions></trkpt>
-<trkpt lat="0.00170" lon="0.00000">  <ele>24</ele><time>1970-01-01T00:00:41Z</time><src>interpolated altitude; computed speed</src><extensions><speed>14</speed></extensions></trkpt>
-<trkpt lat="0.00200" lon="0.00000">  <ele>30</ele><time>1970-01-01T00:00:50Z</time><src>substituted altitude; computed speed</src><extensions><speed>14</speed></extensions></trkpt>
+<trkpt lat="0.00050" lon="0.00000">  <ele>10</ele><time>1970-01-01T00:00:05Z</time><src>interpolated altitude; computed speed</src><extensions><x:kmh>41</x:kmh></extensions></trkpt>
+<trkpt lat="0.00070" lon="0.00000">  <ele>14</ele><time>1970-01-01T00:00:11Z</time><src>interpolated altitude; interpolated time; computed speed</src><extensions><x:kmh>14</x:kmh></extensions></trkpt>
+<trkpt lat="0.00100" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:20Z</time><src>computed speed</src><extensions><x:kmh>14</x:kmh></extensions></trkpt>
+<trkpt lat="0.00120" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:26Z</time><src>interpolated altitude; computed speed</src><extensions><x:kmh>13</x:kmh></extensions></trkpt>
+<trkpt lat="0.00150" lon="0.00000">  <ele>20</ele><time>1970-01-01T00:00:35Z</time><src>computed speed</src><extensions><x:kmh>13</x:kmh></extensions></trkpt>
+<trkpt lat="0.00170" lon="0.00000">  <ele>24</ele><time>1970-01-01T00:00:41Z</time><src>interpolated altitude; computed speed</src><extensions><x:kmh>14</x:kmh></extensions></trkpt>
+<trkpt lat="0.00200" lon="0.00000">  <ele>30</ele><time>1970-01-01T00:00:50Z</time><src>substituted altitude; computed speed</src><extensions><x:kmh>14</x:kmh></extensions></trkpt>
 </trkseg>
 <trkseg>
 <trkpt lat="0.00200" lon="0.00000">  <ele>30</ele><time>1970-01-01T00:00:50Z</time></trkpt>
