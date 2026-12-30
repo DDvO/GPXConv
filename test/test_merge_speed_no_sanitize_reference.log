@@ -8,6 +8,7 @@ WARNING: no time      up to <trkpt lat="0.0101" lon="0" <ele>0 1970-01-01T00:00:
 INFO   : last   segment end <trkpt lat="0.0102" lon="0" <ele>0 1970-01-01T00:00:20Z
 INFO   : start using alternative input after end of regular input;   first point at <trkpt lat="0.0101" lon="0" <ele>0 1970-01-01T00:00:10Z
 INFO   :      end of alternative input                                        after <trkpt lat="0.0102" lon="0" <ele>0 1970-01-01T00:00:20Z
+INFO   : output 3 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
@@ -19,13 +20,12 @@ At lat,lon,ele = 0.01020,0.00000,0 time = 1970-01-01T00:00:20Z: max rolling aver
 At lat,lon,ele = 0.01020,0.00000,0 time = 1970-01-01T00:00:20Z: max  ascent rate =    +0 m/h at 4 km/h
 At lat,lon,ele = 0.01020,0.00000,0 time = 1970-01-01T00:00:20Z: max descent rate =     0 m/h at 4 km/h
 At lat,lon,ele = 0.01020,0.00000,0 time = 1970-01-01T00:00:20Z: end
-total length               = 1.134 km
-gross duration             = 0:00:20 h
-total moving time          = 0:00:20 h
-total average moving speed = 204.0 km/h
 1 section merged from alternative input
 2 merged points
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:20 h
+total length               = 1.134 km
+total moving time          = 0:00:20 h
+total average moving speed = 204.0 km/h
 GPXConv statistics end
-INFO   : output 3 points

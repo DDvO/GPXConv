@@ -10,6 +10,7 @@ INFO   :      end of alternative input,          next regular point 1:04:00 h af
 INFO   : before <trkpt lat="0.18" lon="0" <ele>2 2001-01-01T11:00:00Z gap =  1:00:00 h over  1.111 km; inserting 1 point each 0:30:00 h
 INFO   : before <trkpt lat="0.11" lon="0" <ele>9 2001-01-01T12:10:00Z gap =  1:04:00 h over  1.111 km; inserting 2 points each 0:21:20 h
 WARNING: before <trkpt lat="0.11" lon="0" <ele>9 2001-01-02T12:10:01Z gap = 24:00:01 h over  0.000 km; not inserting points because gap is longer than 24:00:00 h
+INFO   : output 13 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.19000,0.00000,1 time = 2001-01-01T10:00:00Z: start
@@ -21,14 +22,13 @@ At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: max rolling aver
 At lat,lon,ele = 0.12000,0.00000,8 time = 2001-01-01T11:06:00Z: max  ascent rate =  +100 m/h at 67 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: max descent rate =     0 m/h at 0 km/h
 At lat,lon,ele = 0.11000,0.00000,9 time = 2001-01-02T12:10:01Z: end
-total length               = 8.891 km
-gross duration             = 26:10:01 h
-total moving time          = 0:06:00 h
-total average moving speed = 66.7 km/h
 1 section merged from alternative input
 7 merged points
 smoothened 2 of 5 points with both neighbors up to 60 seconds apart
 3 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 26:10:01 h (1.1 days)
+total length               = 8.891 km
+total moving time          = 0:06:00 h
+total average moving speed = 66.7 km/h
 GPXConv statistics end
-INFO   : output 13 points

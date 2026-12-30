@@ -68,6 +68,7 @@ WARNING: missing time   at <trkpt lat="0.009"     lon="0"        <ele>  NONE NO_
 WARNING: before <trkpt lat="-0.081"    lon="0"        <ele> 500   2001-01-02T16:00:00Z gap =  1:00:00 h over 5128.930 km; not inserting points because linear speed would be 5129 km/h, higher than 10
 INFO   : before <trkpt lat="-0.009"    lon="0"        <ele> 500   2001-01-02T18:00:00Z gap =  2:00:00 h over  8.002 km; inserting 3 points each 0:30:00 h
 INFO   : before <trkpt lat="0.000"     lon="0"        <ele> 525   2001-01-02T18:30:01Z gap =  0:30:01 h over  1.001 km; inserting 1 point each 0:15:01 h
+INFO   : output 27 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 44.00001,2.28002,NONE time = NONE                : start
@@ -81,11 +82,6 @@ At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: max rolling 
 At lat,lon,ele = 44.00060,2.00000,  50 time = 2001-01-01T11:40:00Z: max  ascent rate =  +180 m/h at 0 km/h
 At lat,lon,ele = 44.00000,2.00400,  80 time = 2001-01-01T09:59:30Z: max descent rate = -3600 m/h at 4 km/h
 At lat,lon,ele =  0.00900,0.00000,NONE time = NONE                : end
-total length               = 63.195 km
-gross duration             = 32:31:01 h
-total moving time          = 0:30:41 h
-total average moving speed = 2.0 km/h
-total biking energy        = -25 kJ, leaving out 8 points where time or altitude information is missing or at start or end of merge sections
 At lat,lon,ele = 44.00000,2.00400,  80 time = 2001-01-01T09:59:30Z: segment 102 max speed        =     4 km/h
 At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 min altitude     =    50 m
 At lat,lon,ele = 44.00000,2.00400,  90 time = 2001-01-01T09:59:20Z: segment 102 max altitude     =    90 m
@@ -94,7 +90,7 @@ At lat,lon,ele = 44.00000,2.00400,  90 time = 2001-01-01T09:59:20Z: segment 102 
 At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 max rolling average descent (slope) = -90 degrees
 At lat,lon,ele = 44.00000,2.00400,  90 time = 2001-01-01T09:59:20Z: segment 102 max  ascent rate =    +0 m/h
 At lat,lon,ele = 44.00000,2.00400,  80 time = 2001-01-01T09:59:30Z: segment 102 max descent rate = -3600 m/h at 4 km/h
-At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 end; length      = 0.040 km; duration = 0:00:40 h; moving time = 0:00:40 h; average moving speed = 3.6 km/h
+At lat,lon,ele = 44.00000,2.00400,  50 time = 2001-01-01T10:00:00Z: segment 102 end; duration    = 0:00:40 h; length = 0.040 km; moving time = 0:00:40 h; average moving speed = 3.6 km/h
 At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 max speed        =     0 km/h
 At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 min altitude     =   -10 m
 At lat,lon,ele = 44.00000,2.00000,  50 time = 2001-01-01T10:00:00Z: segment 103 max altitude     =    50 m
@@ -104,7 +100,7 @@ At lat,lon,ele = 44.00000,2.00000,  50 time = 2001-01-01T10:00:00Z: segment 103 
 At lat,lon,ele = 44.00030,2.00000,  20 time = 2001-01-01T11:30:00Z: segment 103 max rolling average descent (slope) = -31 degrees
 At lat,lon,ele = 44.00060,2.00000,  50 time = 2001-01-01T11:40:00Z: segment 103 max  ascent rate =  +180 m/h at 0 km/h
 At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 max descent rate =  -180 m/h at 0 km/h
-At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 end; length      = 0.179 km; duration = 2:00:00 h
+At lat,lon,ele = 44.00000,2.00000, -10 time = 2001-01-01T12:00:00Z: segment 103 end; duration    = 2:00:00 h; length = 0.179 km
 At lat,lon,ele = 45.50000,3.50000, -10 time = 2001-01-01T12:00:00Z: segment 104 min altitude     =   -10 m
 At lat,lon,ele = 45.50000,3.50000, -10 time = 2001-01-01T12:00:00Z: segment 104 max altitude     =   -10 m
 At lat,lon,ele = 45.60000,3.52000, -10 time = NONE                : segment 104 max rolling average  ascent (slope) =  0 degrees
@@ -135,5 +131,13 @@ At lat,lon,ele =  0.00000,0.00000, 525 time = 2001-01-02T18:30:01Z: 6th max rate
 smoothened 0 of 3 points with both neighbors up to 60 seconds apart
 4 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+number of segments         = 7 (selected segments 2 ... 4)
+gross duration             = 32:31:01 h (1.4 days) including periods between segments
+total duration             = 2:30:41 h
+total length               = 63.195 km
+total moving time          = 0:30:41 h
+total average moving speed = 2.0 km/h
+total ascent               = +155 m
+total descent              = -130 m
+total biking energy        = -25 kJ, leaving out 8 points where time or altitude information is missing or at start or end of merge sections
 GPXConv statistics end
-INFO   : output 27 points

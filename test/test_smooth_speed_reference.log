@@ -1,6 +1,7 @@
 INFO   : initial track, from file test_smooth_speed.gpx
 INFO   : first   segment at <trkpt lat="0.000000" lon="0" <ele>0 1970-01-01T00:00:00Z
 INFO   : last   segment end <trkpt lat="0.000270" lon="0" <ele>0 1970-01-01T00:00:12Z
+INFO   : output 3 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
@@ -12,12 +13,11 @@ At lat,lon,ele = 0.00008,0.00000,0 time = 1970-01-01T00:00:02Z: max rolling aver
 At lat,lon,ele = 0.00008,0.00000,0 time = 1970-01-01T00:00:02Z: max  ascent rate =    +0 m/h at 15 km/h
 At lat,lon,ele = 0.00008,0.00000,0 time = 1970-01-01T00:00:02Z: max descent rate =     0 m/h at 15 km/h
 At lat,lon,ele = 0.00027,0.00000,0 time = 1970-01-01T00:00:12Z: end
-total length               = 0.030 km
-gross duration             = 0:00:12 h
-total moving time          = 0:00:12 h
-total average moving speed = 9.0 km/h
 smoothened 1 of 1 point with both neighbors up to 60 seconds apart
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:12 h
+total length               = 0.030 km
+total moving time          = 0:00:12 h
+total average moving speed = 9.0 km/h
 GPXConv statistics end
-INFO   : output 3 points

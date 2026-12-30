@@ -14,6 +14,7 @@ WARNING: at segment end     <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T0
 INFO   : further segment at <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:00:50Z after a time gap of 0:00:00 h and 0.000 km
 WARNING: no altitude  up to <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:00:50Z for 2 points over a distance of 0.056 km
 INFO   : last   segment end <trkpt lat="0.0020" lon="0" <ele>  30   1970-01-01T00:00:50Z
+INFO   : output 9 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: start
@@ -26,12 +27,12 @@ At lat,lon,ele = 0.00000,0.00000,   0 time = 1970-01-01T00:00:00Z: max rolling a
 At lat,lon,ele = 0.00050,0.00000,  10 time = 1970-01-01T00:00:05Z: max  ascent rate = +7200 m/h at 41 km/h
 At lat,lon,ele = 0.00120,0.00000,  20 time = 1970-01-01T00:00:26Z: max descent rate =     0 m/h at 13 km/h
 At lat,lon,ele = 0.00200,0.00000,  30 time = 1970-01-01T00:00:50Z: end
-total length               = 0.225 km
-gross duration             = 0:00:50 h
-total moving time          = 0:00:50 h
-total average moving speed = 16.2 km/h
 1 point less than 2 sec apart filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:50 h
+total length               = 0.225 km
+total moving time          = 0:00:50 h
+total average moving speed = 16.2 km/h
+total ascent               = +30 m
 GPXConv statistics end
-INFO   : output 9 points

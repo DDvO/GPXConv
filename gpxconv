@@ -288,6 +288,7 @@ my @WSEC; # computed from @WTIM, possibly adapted, or undefined if not available
 my @WTXT; # inner waypoint text after </time>, or "" if not available
 my @WSTR; # for diagnostics only: full original but indented waypoint text surrounded by '...', or undefined for statistics waypoint
 my @WIDX; # index of trkpt related to this wpt belongs, or -1
+my $end_wpt_added = 0; # whether the overall "end" statistics waypoint has been added, which is kept as the last one
 
 # ascent/descent phase data
 
@@ -480,6 +481,10 @@ sub timediff_str {
     return sprintf($_[0].":%02d:%02d h", $t, $m, $s);
 }
 sub timediff_string { return timediff_str("%d", $_[0]); }
+sub duration_string { # like timediff_string(), adding the number of days if at least 24 hours
+    my $days = $_[0] / (24 * H2S);
+    return timediff_string($_[0]).($days >= 1 ? sprintf(" (%.1f days)", $days) : "");
+}
 
 sub ele_string {
     my ($len, $ele) = @_;
@@ -2243,6 +2248,8 @@ sub next_part {
 my $seg = 0 if $segs;
 my $day = 0, my $prev_date, my $date if $days;
 my ($part_start_sec, $part_end_sec);
+my $total_duration = 0; # sum of times within segments
+my $prev_avail_seg_sec; # last available time in current segment, if any
 
 my @POS; # position in track; needed for comparing order because indexes of merged points are not in track order
 # phase analysis ignores merge start/pause
@@ -2262,6 +2269,10 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
     if (!$SEG[$i]) {
         $prev_sec = $SEC[$prev_i];
         $timediff = diff_defined($sec, $prev_sec) // "";
+        $total_duration += diff_defined($sec, $prev_avail_seg_sec) // 0;
+        $prev_avail_seg_sec = $sec if defined $sec;
+    } else {
+        $prev_avail_seg_sec = $sec;
     }
 
     # local inititialization of optional statistics for parts (segements or days)
@@ -2629,22 +2640,29 @@ sub add_stat_wpt {
     # assuming that the array is already ordered
 
     my $sec_or_inf = $sec // $MAX_UNDEF_TIME;
+    # make sure that the overall "end" wpt is always placed last, regardless of its time and of any wpts added later
+    my $is_end = $txt =~ m/^<name>\[(\S+Z )?end; /;
+    my $last = $#WSEC - ($end_wpt_added ? 1 : 0); # last index to be considered for ordering
     my $j = 0;
-    while ($j <= $#WSEC && ($WSEC[$j] // $MAX_UNDEF_TIME) < $sec_or_inf) {
+    while ($j <= $last && ($is_end || ($WSEC[$j] // $MAX_UNDEF_TIME) < $sec_or_inf)) {
         $j++;
     }
-    while ($j <= $#WSEC && ($WSEC[$j] // $MAX_UNDEF_TIME) == $sec_or_inf
-           && !($txt =~ m/(Z |\[)start\]/) # make sure that "start" wpt is placed first
-           && ($txt =~ m/(Z |\[)end; / || !($WTXT[$j] =~ m/(Z |\[)end; /))) { # make sure that "end" wpt is placed last
+    while ($j <= $last && ($WSEC[$j] // $MAX_UNDEF_TIME) == $sec_or_inf
+           && !($txt =~ m/(Z |\[)start\]/)) { # make sure that "start" wpt is placed first
         return if # do not add duplicates before point of insertion
             $WLAT[$j] == $lat && $WLON[$j] == $lon && eq_nonempty ($WELE[$j], $ele) &&
             $WTIM[$j] eq $tim && $WTXT[$j] eq $txt;
         $j++;
     }
-    for (my $k = $j; $k <= $#WSEC; $k++) {
-        return if # do not add duplicates at point of insertion or after it
+    for (my $k = $is_end ? 0 : $j; $k <= $#WSEC; $k++) {
+        next unless
             $WLAT[$k] == $lat && $WLON[$k] == $lon && eq_nonempty ($WELE[$k], $ele) &&
             $WTIM[$k] eq $tim && $WTXT[$k] eq $txt;
+        return unless $is_end; # do not add duplicates at point of insertion or after it
+        # remove same "end" wpt found in the input, as it is going to be placed last
+        splice @$_, $k, 1 foreach (\@WLAT, \@WLON, \@WELE, \@WTIM, \@WSEC, \@WTXT, \@WSTR, \@WIDX);
+        $j--;
+        last;
     }
     splice @WLAT, $j, 0, $lat;
     splice @WLON, $j, 0, $lon;
@@ -2654,6 +2672,7 @@ sub add_stat_wpt {
     splice @WTXT, $j, 0, $txt;
     splice @WSTR, $j, 0, undef;
     splice @WIDX, $j, 0, $i;
+    $end_wpt_added = 1 if $is_end;
     $FLG[$i] |= STATISTICS_WPT if $i >= 0;
 
 }
@@ -2671,6 +2690,7 @@ sub part_number {
     return ($char x (length($part_last + $part_offset) - length($i + $part_offset))).($i + $part_offset);
 }
 
+my $total_stats; # lines on overall durations, length, etc., each with a preceding newline
 for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     $STAT[$p] = $overall_stat if $p != $all; # prepend overall statistics to all parts
 
@@ -2735,21 +2755,34 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
         ($Max_loss_spd eq "" ? "" : " at $Max_loss_spd km/h");
     my $part_end_text = $Part."end";
     my $sep = $p == $all ? "\ntotal" : ";";
-    $part_end_text .= "$sep length ".($p == $all ? "              ": "     ")."= ".dis_string($SUM_DIS[$p]) if defined $SUM_DIS[$p];
     if ($p == $all) {
-        $part_end_text .= "\ngross duration             = ".timediff_string(diff_defined($max_sec, $min_sec) // 0) if defined $SUM_DIS[$all];
-    } else {
-        $part_end_text .= "$sep duration = ".timediff_string($DURATION[$p]) if $DURATION[$p];
+        my $total_text = duration_string($total_duration);
+        my $gross_text = duration_string(diff_defined($max_sec, $min_sec) // 0);
+        $part_end_text .= ($gross_text eq $total_text ? "" : "\ngross duration             = $gross_text including periods between segments").
+            "$sep duration             = $total_text";
+    } elsif ($DURATION[$p] || !defined $SUM_DIS[$p]) { # not if unknown, while on a single point it is 0, like the length
+        $part_end_text .= "$sep duration    = ".timediff_string($DURATION[$p] // 0);
     }
+    $part_end_text .= "$sep length ".($p == $all ? "              " : $part_end_text =~ m/duration/ ? "" : "     ")
+        ."= ".dis_string($SUM_DIS[$p] // 0);
     if ($SUM_TIMEDIFF_MOV[$p]) {
         $part_end_text .= "$sep moving time ".($p == $all ? "         ": "")."= ".
             timediff_string($SUM_TIMEDIFF_MOV[$p]); # ", with speed being at least ${\MIN_SPEED_MOVING} km/h\n";
         $part_end_text .= "$sep average moving speed = ".
             (sprintf AVG_PRECISION, MPS2KMPH * $SUM_DIS_MOV[$p] / $SUM_TIMEDIFF_MOV[$p])." km/h";
     }
+    if ($p == $all) {
+        $part_end_text .= "$sep ascent               = ".(sprintf "%+.0f", $SUM__ASCENT[$all])." m" if $SUM__ASCENT[$all];
+        $part_end_text .= "$sep descent              = ".(sprintf "%+.0f", $SUM_DESCENT[$all])." m" if $SUM_DESCENT[$all];
+    }
     if ($p == $all && $weight) {
         $part_end_text .= "\ntotal biking energy        = ".(sprintf "%.0f", $sum_energy / 1000)." kJ";
         $part_end_text .= ", leaving out ".points($num_energy_missing)." where time or altitude information is missing or at start or end of merge sections" if $num_energy_missing;
+    }
+    my $extra = ""; # further text only for the waypoint at the end
+    if ($p == $all) { # in the statistics text, the overall values are not given here but at its very end
+        $extra = $total_stats = substr($part_end_text, length("end"));
+        $part_end_text = "end";
     }
     add_stat_point($MAX_SPD_INDEX  [$p], $Part.$max_spd_text , undef, EMOJI_PREFIX."⏩", $p);
     add_stat_point($MIN_ELE_INDEX  [$p], $Part.$min_ele_text , undef, EMOJI_PREFIX."🔽", $p);
@@ -2761,7 +2794,6 @@ for (my $overall_stat, my $p = $all; $p <= $part_last; $p++) {
     add_stat_point($MAX_GAIN_INDEX [$p], $Part.$max_gain_text, undef, EMOJI_PREFIX."⏫", $p);
     add_stat_point($MAX_LOSS_INDEX [$p], $Part.$max_loss_text, undef, EMOJI_PREFIX."⏬", $p);
     $LAT[$PART_END_INDEX[$all]] += 0.00001 if $p != $all && $p == $part_last; # make sure that last "part end" wpt is placed separately
-    my $extra = "";
     if ($lean_stat_wpts) {
         $extra .= $_ eq "" ? "" : "; $_" for ($max_spd_text, $min_ele_text, $max_ele_text); # skip any not available
     }
@@ -2964,9 +2996,20 @@ my $num_sanitized = $num_removals_ele + $num_removals_dir + $num_removals_spd + 
     + $num_removals_dec + $num_removals_gain + $num_removals_loss + $num_removals_diff;
 my $sanitized_text = $num_sanitized ? plural($num_sanitized, "sanitized trackpoint")." nor " : "";
 my $stats_start = TOOL_NAME." statistics (not including $sanitized_text"."periods between segments)\n";
-my $stats_end = "elevation ". (!GEOID_ELE_CORRECTION ? "not corrected" :
-                               "corrected by " . ($found_corr ? "last retrieved" : "assumed") . " geoid height = $ele_corr m") . "\n"
-    . TOOL_NAME." statistics end";
+$final_text .= "elevation ". (!GEOID_ELE_CORRECTION ? "not corrected" :
+                              "corrected by " . ($found_corr ? "last retrieved" : "assumed") . " geoid height = $ele_corr m") . "\n";
+if ($days || $segs) { # give the number of days or segments in the whole track, like for the other overall values
+    my $kind = $days ? "day" : "segment";
+    my $num_parts = $days ? $day : $seg;
+    $final_text .= sprintf("%-26s = %d", "number of ${kind}s", $num_parts);
+    $final_text .= $part_last == $all ? " (no $kind selected)" # see comment on $part_last
+        : $part_last == $part_start ? " (selected $kind $part_start)"
+        : " (selected ${kind}s $part_start ... $part_last)"
+        if $part_start > 1 || $part_last < $num_parts;
+    $final_text .= "\n";
+}
+$final_text .= substr("$total_stats\n", 1); # without the newline at its start
+my $stats_end = TOOL_NAME." statistics end";
 
 # remove any instance of our comment on ignored points from the given variable and return the number of points it gave, else 0
 sub remove_ignored_count {
@@ -3051,7 +3094,6 @@ sub print_point {
 sub print_part_close {
     my ($out, $file_name, $p, $head, $wpts) = @_;
     my $stats = $stats_start.$STAT[$p].$final_text.$stats_end;
-    info($stats) if $p == $all;
     $head =~ s/<trk>.*?<cmt>\K/\n$stats\n/s; # prepend stats to track comment
     print $out ($head =~ s/(<trk>)/$wpts$1/sr); # prepend collected and computed waypoints to track
 
@@ -3180,7 +3222,6 @@ if (defined $outfile) { # use its name, without directory and extension, as name
             || $all_head =~ s|<$elem>\K|$name|; # else insert name
     }
 }
-print_line(""); # empty line before stats
 $num_points_output = $num_removed_min_dist = $num_removed_min_angle = 0; # do not count also the points in split parts
 print_part_close($out, $outfile // "STDOUT", $all, $all_head, $all_wpts);
 if (defined $tmp_outfile) {
@@ -3190,5 +3231,8 @@ if (defined $tmp_outfile) {
 info("output ".points($num_points_output)
      .(defined $min_dist ? ", removing ".points($num_removed_min_dist)." closer than $min_dist m" : "")
      .(defined $min_angle ? ", removing ".points($num_removed_min_angle)." changing course less than $min_angle°" : ""));
+
+print_line(""); # empty line before stats
+info($stats_start.$STAT[$all].$final_text.$stats_end);
 
 exit 0;

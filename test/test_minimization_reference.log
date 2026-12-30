@@ -4,6 +4,7 @@ WARNING: time jumps back at <trkpt lat="0.0002"  lon="0.00004" <ele>0 1970-01-01
 INFO   : end of  segment at <trkpt lat="0.0004"  lon="0.00013" <ele>0 1970-01-01T00:00:09Z
 INFO   : further segment at <trkpt lat="0.0004"  lon="0.00014" <ele>0 1970-01-01T00:00:10Z   after a time gap of 0:00:01 h and 0.001 km
 INFO   : last   segment end <trkpt lat="0.0004"  lon="0.00014" <ele>0 1970-01-01T00:00:10Z
+INFO   : output 8 points, removing 2 points closer than 10 m, removing 1 point changing course less than 10°
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
@@ -15,16 +16,16 @@ At lat,lon,ele = 0.00040,0.00012,0 time = 1970-01-01T00:00:08Z: max rolling aver
 At lat,lon,ele = 0.00030,0.00003,4 time = 1970-01-01T00:00:03Z: max  ascent rate = +14400 m/h at 43 km/h
 At lat,lon,ele = 0.00033,0.00003,3 time = 1970-01-01T00:00:04Z: max descent rate = -3600 m/h at 13 km/h
 At lat,lon,ele = 0.00040,0.00014,0 time = 1970-01-01T00:00:10Z: end
-total length               = 0.057 km
-gross duration             = 0:00:10 h
-total moving time          = 0:00:09 h
-total average moving speed = 22.9 km/h
 1 point less than 1 sec apart filtered out
 2 points with time before previous point filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+gross duration             = 0:00:10 h including periods between segments
+total duration             = 0:00:09 h
+total length               = 0.057 km
+total moving time          = 0:00:09 h
+total average moving speed = 22.9 km/h
 GPXConv statistics end
-INFO   : output 8 points, removing 2 points closer than 10 m, removing 1 point changing course less than 10°
 illegal non-negative number argument in '-min_dist 10m'
 aborting
 illegal non-negative number argument in '-min_angle -10'

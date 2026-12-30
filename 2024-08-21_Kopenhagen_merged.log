@@ -8,6 +8,7 @@ INFO   : first   segment at <trkpt lat="55.6748613" lon="12.5856195" <ele>-10.85
 INFO   : last   segment end <trkpt lat="55.6811973" lon="12.5900902" <ele> -7.96 2024-08-21T19:46:19Z
 INFO   : start using alternative input before regular input
 INFO   : pause using alternative input,          next regular point 0:00:07 h after <trkpt lat="55.6800846" lon="12.5890196" <ele>  0.03 2024-08-21T18:00:06Z
+INFO   : output 371 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 55.67486,12.58562,-11 time = 2024-08-21T17:17:18Z: start
@@ -21,13 +22,15 @@ At lat,lon,ele = 55.67712,12.59016,  3 time = 2024-08-21T20:12:50Z: max rolling 
 At lat,lon,ele = 55.67819,12.59064, 21 time = 2024-08-21T20:11:06Z: max  ascent rate = +3015 m/h at 10 km/h
 At lat,lon,ele = 55.67744,12.59096, 14 time = 2024-08-21T20:12:08Z: max descent rate = -2254 m/h at 5 km/h
 At lat,lon,ele = 55.67498,12.58505,  1 time = 2024-08-21T20:49:30Z: end
-total length               = 8.111 km
-gross duration             = 3:32:12 h
-total moving time          = 1:59:30 h
-total average moving speed = 3.8 km/h
 1 section merged from alternative input
 81 merged points
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+gross duration             = 3:32:12 h including periods between segments
+total duration             = 3:17:18 h
+total length               = 8.111 km
+total moving time          = 1:59:30 h
+total average moving speed = 3.8 km/h
+total ascent               = +64 m
+total descent              = -57 m
 GPXConv statistics end
-INFO   : output 371 points

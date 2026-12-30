@@ -2,6 +2,7 @@ INFO   : initial track, from file test_meridian.gpx
 INFO   : first   segment at <trkpt lat="0" lon="179.9990"  <ele>0 1970-01-01T00:00:00Z
 INFO   : last   segment end <trkpt lat="0" lon="179.9980"  <ele>0 1970-01-01T00:40:20Z
 INFO   : before <trkpt lat="0" lon="179.9980"  <ele>0 1970-01-01T00:40:20Z gap =  0:40:00 h over  0.333 km; inserting 1 point each 0:20:00 h
+INFO   : output 5 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000, 179.99900,0 time = 1970-01-01T00:00:00Z: start
@@ -13,12 +14,11 @@ At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max rolling a
 At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 37 km/h
 At lat,lon,ele = 0.00000, 179.99993,0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 37 km/h
 At lat,lon,ele = 0.00000, 179.99800,0 time = 1970-01-01T00:40:20Z: end
-total length               = 0.556 km
-gross duration             = 0:40:20 h
-total moving time          = 0:00:20 h
-total average moving speed = 40.0 km/h
 smoothened 1 of 1 point with both neighbors up to 60 seconds apart
 1 point inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:40:20 h
+total length               = 0.556 km
+total moving time          = 0:00:20 h
+total average moving speed = 40.0 km/h
 GPXConv statistics end
-INFO   : output 5 points

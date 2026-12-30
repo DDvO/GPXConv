@@ -11,7 +11,7 @@
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max rolling average descent (slope) = 0 degrees]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max ascent rate = +0 m/h at 40 km/h]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z max descent rate = 0 m/h at 40 km/h]</name><src>GPXConv</src><sym>⏬</sym></wpt>
-<wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z end; total length = 0.056 km; gross duration = 0:00:05 h; total moving time = 0:00:05 h; total average moving speed = 40.0 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="0.00050" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:05Z</time><name>[1970-01-01T00:00:05Z end; total duration = 0:00:05 h; total length = 0.056 km; total moving time = 0:00:05 h; total average moving speed = 40.0 km/h]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including periods between segments)
@@ -24,15 +24,15 @@ At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max rolling aver
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max  ascent rate =    +0 m/h at 40 km/h
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: max descent rate =     0 m/h at 40 km/h
 At lat,lon,ele = 0.00050,0.00000,0 time = 1970-01-01T00:00:05Z: end
-total length               = 0.056 km
-gross duration             = 0:00:05 h
-total moving time          = 0:00:05 h
-total average moving speed = 40.0 km/h
 2 points less than 2 sec apart filtered out
 0 points with time before 1970-01-01T00:00:00Z filtered out
 0 points with time after  1970-01-01T00:00:05Z filtered out
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:05 h
+total length               = 0.056 km
+total moving time          = 0:00:05 h
+total average moving speed = 40.0 km/h
 GPXConv statistics end
 </cmt>
 <trkseg>

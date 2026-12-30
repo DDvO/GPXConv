@@ -9,7 +9,7 @@
 <wpt lat="0.00000" lon="0.00000">                                                <name>[max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000">                                                <name>[max ascent rate = none]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00000" lon="0.00000">                                                <name>[max descent rate = none]</name><src>GPXConv</src><sym>⏬</sym></wpt>
-<wpt lat="0.00000" lon="0.00000">                                                <name>[end]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="0.00000" lon="0.00000">                                                <name>[end; total duration = 0:00:00 h; total length = 0.000 km]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including periods between segments)
@@ -21,6 +21,8 @@ At lat,lon,ele = 0.00000,0.00000,NONE time = NONE                : max descent r
 At lat,lon,ele = 0.00000,0.00000,NONE time = NONE                : end
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:00 h
+total length               = 0.000 km
 GPXConv statistics end
 </cmt>
 <trkseg>

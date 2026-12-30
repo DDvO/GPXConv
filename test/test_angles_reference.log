@@ -2,6 +2,7 @@ INFO   : initial track, from file test_angles.gpx
 INFO   : first   segment at <trkpt lat="60.000" lon="0.00000" <ele>0 1970-01-01T00:00:00Z
 INFO   : last   segment end <trkpt lat="60.003" lon="0.00105" <ele>0 1970-01-01T00:02:00Z
 WARNING: ignoring <trkpt lat="60.005" lon="0.00027" <ele>0 1970-01-01T00:00:54Z at speed = 36 km/h as turned by +173 degrees (more than  170)
+INFO   : output 4 points, removing 2 points changing course less than 1°
 
 INFO   : GPXConv statistics (not including 1 sanitized trackpoint nor periods between segments)
 At lat,lon,ele = 60.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
@@ -13,12 +14,11 @@ At lat,lon,ele = 60.00100,0.00000,0 time = 1970-01-01T00:00:10Z: max rolling ave
 At lat,lon,ele = 60.00100,0.00000,0 time = 1970-01-01T00:00:10Z: max  ascent rate =    +0 m/h at 40 km/h
 At lat,lon,ele = 60.00100,0.00000,0 time = 1970-01-01T00:00:10Z: max descent rate =     0 m/h at 40 km/h
 At lat,lon,ele = 60.00300,0.00105,0 time = 1970-01-01T00:02:00Z: end
-total length               = 0.387 km
-gross duration             = 0:02:00 h
-total moving time          = 0:02:00 h
-total average moving speed = 11.6 km/h
 1 point ignored due to direction change out of range -170..+170 degrees
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:02:00 h
+total length               = 0.387 km
+total moving time          = 0:02:00 h
+total average moving speed = 11.6 km/h
 GPXConv statistics end
-INFO   : output 4 points, removing 2 points changing course less than 1°

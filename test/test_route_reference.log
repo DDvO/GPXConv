@@ -16,6 +16,7 @@ INFO   : further segment at <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME        
 WARNING: at segment start   <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME              no time     given and no previous value available
 WARNING: no time      up to <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME              for 4 points over a distance of 0.333 km
 INFO   : last   segment end <trkpt lat="0.003" lon="0" <ele>   2 NO_TIME
+INFO   : output 4 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : start
@@ -26,10 +27,9 @@ At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max rolling a
 At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max  ascent rate = none
 At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max descent rate = none
 At lat,lon,ele = 0.00300,0.00000,   2 time = NONE                : end
-total length               = 0.111 km
-gross duration             = 0:00:00 h
 1 GPX header ignored (apart from any included names and waypoints)
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:00 h
+total length               = 0.111 km
 GPXConv statistics end
-INFO   : output 4 points

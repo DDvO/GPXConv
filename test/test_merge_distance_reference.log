@@ -6,6 +6,7 @@ INFO   : first   segment at <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:00:2
 INFO   : last   segment end <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:00:20Z
 INFO   : start using alternative input after end of regular input;   first point at <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:00:20Z
 INFO   :      end of alternative input                                        after <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:00:20Z
+INFO   : output 2 points
 
 INFO   : GPXConv statistics (not including periods between segments)
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: start
@@ -16,11 +17,10 @@ At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling aver
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max  ascent rate = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max descent rate = none
 At lat,lon,ele = 0.00100,0.00000,0 time = 1970-01-01T00:00:20Z: end
-total length               = 0.111 km
-gross duration             = 0:00:20 h
 1 section merged from alternative input
 1 merged point
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:20 h
+total length               = 0.111 km
 GPXConv statistics end
-INFO   : output 2 points

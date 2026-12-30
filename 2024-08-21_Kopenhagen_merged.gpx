@@ -1,7 +1,7 @@
 <gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><time>2024-08-21T17:17:18Z</time><bounds minlat="55.67486" minlon="12.58002" maxlat="55.69543" maxlon="12.59927"/></metadata>
 <wpt lat="55.67486" lon="12.58562"><ele>-11</ele><time>2024-08-21T17:17:18Z</time><name>[start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
-<wpt lat="55.67498" lon="12.58505">  <ele>1</ele><time>2024-08-21T20:49:30Z</time><name>[end; total length = 8.111 km; gross duration = 3:32:12 h; total moving time = 1:59:30 h; total average moving speed = 3.8 km/h; max speed = 15 km/h; min altitude = -11 m; max altitude = 26 m]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="55.67498" lon="12.58505">  <ele>1</ele><time>2024-08-21T20:49:30Z</time><name>[end; gross duration = 3:32:12 h including periods between segments; total duration = 3:17:18 h; total length = 8.111 km; total moving time = 1:59:30 h; total average moving speed = 3.8 km/h; total ascent = +64 m; total descent = -57 m; max speed = 15 km/h; min altitude = -11 m; max altitude = 26 m]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including periods between segments)
@@ -16,14 +16,17 @@ At lat,lon,ele = 55.67712,12.59016,  3 time = 2024-08-21T20:12:50Z: max rolling 
 At lat,lon,ele = 55.67819,12.59064, 21 time = 2024-08-21T20:11:06Z: max  ascent rate = +3015 m/h at 10 km/h
 At lat,lon,ele = 55.67744,12.59096, 14 time = 2024-08-21T20:12:08Z: max descent rate = -2254 m/h at 5 km/h
 At lat,lon,ele = 55.67498,12.58505,  1 time = 2024-08-21T20:49:30Z: end
-total length               = 8.111 km
-gross duration             = 3:32:12 h
-total moving time          = 1:59:30 h
-total average moving speed = 3.8 km/h
 1 section merged from alternative input
 81 merged points
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+gross duration             = 3:32:12 h including periods between segments
+total duration             = 3:17:18 h
+total length               = 8.111 km
+total moving time          = 1:59:30 h
+total average moving speed = 3.8 km/h
+total ascent               = +64 m
+total descent              = -57 m
 GPXConv statistics end
 </cmt>
 <trkseg>

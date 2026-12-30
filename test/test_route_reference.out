@@ -1,7 +1,7 @@
 <gpx creator="GPXConv v2.9.4" version="1.1">
 <metadata><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00300" maxlon="0.00000"/></metadata>
 <wpt lat="0.00000" lon="0.00000">   <ele>0</ele>                                 <name>[start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
-<wpt lat="0.00300" lon="0.00000">   <ele>2</ele>                                 <name>[end; total length = 0.111 km; gross duration = 0:00:00 h; min altitude = 0 m; max altitude = 2 m]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="0.00300" lon="0.00000">   <ele>2</ele>                                 <name>[end; total duration = 0:00:00 h; total length = 0.111 km; min altitude = 0 m; max altitude = 2 m]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <name>test route</name>
 <cmt>
@@ -14,11 +14,11 @@ At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max rolling a
 At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max  ascent rate = none
 At lat,lon,ele = 0.00000,0.00000,   0 time = NONE                : max descent rate = none
 At lat,lon,ele = 0.00300,0.00000,   2 time = NONE                : end
-total length               = 0.111 km
-gross duration             = 0:00:00 h
 1 GPX header ignored (apart from any included names and waypoints)
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
+total duration             = 0:00:00 h
+total length               = 0.111 km
 GPXConv statistics end
 </cmt>
 <trkseg>
