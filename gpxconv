@@ -2291,7 +2291,7 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
             if !defined $prev_i
             # assuming that dates, as far as available, are ascending:
             || (defined $date && defined $prev_date && $date ne $prev_date);
-        $prev_date = $date if $days;
+        $prev_date = $date if defined $date; # thus points without time count for the day of the points before them
     }
     $new_part = 1 if $segs && $SEG[$i];
     if ($new_part) {

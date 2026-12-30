@@ -61,6 +61,8 @@ echo "### test_merge #####################################################"
     diff test_merge{_reference,}.log;
     diff test_merge{_reference,}_out_1.gpx;
     diff test_merge{_reference,}_out_2.gpx
+# the 2nd day must be recognized also if the points just before it have no time:
+../gpxconv -days -tz 0 test.gpx 2>&1 >/dev/null | grep -q "^number of days  *= 2$" || echo "> wrong number of days"
 
 echo
 echo "### test_merge_with_gaps ###########################################"
