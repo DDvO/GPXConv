@@ -461,6 +461,7 @@ sub epoch_to_str {
 #  return UnixDate($_[0], "%Y-%m-%dT%H:%M:%SZ");
     my $sec = shift;
     my $millisec = nearest(.001, $sec - int($sec)); # fractional seconds
+    $sec++ if $millisec >= 1; # rounded up to next full second, typically needed due to a floating-point error
     my $millisecs = substr(substr($millisec, 1)."00", 0, 4);
     my $tm = gmtime($sec);
     return sprintf(

@@ -99,6 +99,10 @@ chmod u-w test_merge_with_gaps.out; ../gpxconv test_merge_with_gaps1.gpx -o test
 chmod u+w test_merge_with_gaps.out
     diff test_merge_with_gaps{_reference,}.out;
     diff test_merge_with_gaps{_reference,}.log
+# the time of the point in the middle, calculated as slightly less due to floating-point error, must not be 1 second too early:
+echo '<trkpt lat="0" lon="0"><ele>0</ele><time>2000-01-01T11:00:00Z</time></trkpt>
+<trkpt lat="0" lon="0"><ele>0</ele><time>2000-01-01T13:30:04Z</time></trkpt>' |
+    ../gpxconv 2>/dev/null | grep -q "^<trkpt.*T12:15:02Z" || echo "> wrong time of inserted point"
 
 echo
 echo "### test_merge_phases ##############################################"
