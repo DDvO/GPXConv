@@ -312,6 +312,8 @@ my $descent_phases_suppressed = 0;
 # global state variables
 
 my $HEAD;
+my %NAMESPACE; # maps each prefix declared in the header of any input file to its namespace, as declared first
+my %NAMESPACE_FILE; # maps each such prefix to the name of the file declaring it first, for diagnostics only
 my @NAME;
 my $found_corr = 0;
 
@@ -1091,6 +1093,21 @@ my $MAX_SPEED_DEVIATION = $MAX_PLAUSIBLE_SPEED * MAX_SPEED_DEVIATION;
 
 ## read all trackpoints from all track segments, optionally completing them
 
+# collect namespace declarations because only the header of the first file is kept, while points of further files may need them
+sub collect_namespaces {
+    my ($header, $file) = @_;
+    my ($attributes) = $header =~ m|<gpx(\s[^>]*)>|;
+    return unless defined $attributes;
+    while ($attributes =~ m|\sxmlns:([\w.-]+)\s*=\s*(["'])(.*?)\2|sg) {
+        my ($prefix, $namespace) = ($1, $3);
+        ($NAMESPACE{$prefix}, $NAMESPACE_FILE{$prefix}) = ($namespace, $file) unless defined $NAMESPACE{$prefix};
+        warning("extension prefix '$prefix' has different meanings: $NAMESPACE{$prefix} in file $NAMESPACE_FILE{$prefix}, ".
+                "but $namespace in file $file; the output uses the former, ".
+                "so any extensions <$prefix:...> taken from $file may be misinterpreted by other tools")
+            if $NAMESPACE{$prefix} ne $namespace;
+    }
+}
+
 sub read_tracks
 {
     our ($lat, $lon, $ele, $tim, $sec, $spd);
@@ -1214,10 +1231,12 @@ sub read_tracks
             }
             s#[ \t]+(\r?\n)$#$1#s; # remove any trailing spaces on line before
             s#[ \t]*(<trkseg>)#$1#s;
-            $HEAD  = $_ unless $merge; # ignore header of alternative input
+            $HEAD  = $_ unless $merge; # ignore header of alternative input, except for namespaces
+            collect_namespaces($_, $merge || $ARGV);
             $state = 1; # expecting the very first trkpt
         } elsif (m#(<gpx[ >])#s) { # processing further GPX header, typically from next file
             ++$num_ignored_hdrs;
+            collect_namespaces($_, $merge || $ARGV);
             warn_smoothing($1) if m#\r?\nGPXConv statistics (.*?)GPXConv statistics end\r?\n#s;
             if (!$merge && $#TIM >= 0) { # typically, new file
                 info_trkpt($i - 1, "end of  segment at") if $i != $i_start;
@@ -2550,6 +2569,12 @@ $HEAD =~ s/(<trkseg>)/<trk>\n$1/s unless $HEAD =~ m/<trk>/;
 
 $HEAD =~ s|<gpx\K(?=[ >])| version="1.1"|      unless $HEAD =~ m|<gpx.*? version\s*=.*?>|s;
 $HEAD =~ s|<gpx\K(?=[ >])| creator="$TOOL_ID"| unless $HEAD =~ m|<gpx.*? creator\s*=.*?>|s;
+
+# declare prefixes that so far are declared only in the header of further input files, as far as used by their points
+foreach my $prefix (sort keys %NAMESPACE) {
+    $HEAD =~ s|<gpx\K(?=[ >])| xmlns:$prefix="$NAMESPACE{$prefix}"|
+        unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns:\Q$prefix\E\s*=| || !grep { defined $_ && m|\b\Q$prefix\E:| } @EXT, @WTXT;
+}
 
 # declare our namespace, unless already done, because GPX allows within <extensions> only elements of other namespaces.
 # GPX does not require a schema for them. The prefix is kept short because it is used twice per trackpoint

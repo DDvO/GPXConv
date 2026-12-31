@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<gpx>
+<gpx xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v2">
 <trk>
 <trkseg>
-<trkpt lat="0.18" lon="0"><ele> 2</ele><time>2001-01-01T11:00:00Z</time></trkpt>
+<trkpt lat="0.18" lon="0"><ele> 2</ele><time>2001-01-01T11:00:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>90</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>
 <trkpt lat="0.17" lon="0"><ele> 3</ele><time>2001-01-01T11:01:00Z</time></trkpt>
 <trkpt lat="0.16" lon="0"><ele> 4</ele><time>2001-01-01T11:02:00Z</time></trkpt>
 <trkpt lat="0.15" lon="0"><ele> 5</ele><time>2001-01-01T11:03:00Z</time></trkpt>
