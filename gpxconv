@@ -1234,7 +1234,7 @@ sub read_tracks
             $HEAD  = $_ unless $merge; # ignore header of alternative input, except for namespaces
             collect_namespaces($_, $merge || $ARGV);
             $state = 1; # expecting the very first trkpt
-        } elsif (m#(<gpx[ >])#s) { # processing further GPX header, typically from next file
+        } elsif (m#<gpx[\s>]#) { # processing further GPX header, typically from next file
             ++$num_ignored_hdrs;
             collect_namespaces($_, $merge || $ARGV);
             warn_smoothing($1) if m#\r?\nGPXConv statistics (.*?)GPXConv statistics end\r?\n#s;
@@ -1545,7 +1545,7 @@ sub read_tracks
             # reset intra-segment values
         }
         if ($i != $i_start && m#<trk>#) { # further track
-            info("further track, again from file $ARGV") unless m#<gpx[ >]#s;
+            info("further track, again from file $ARGV") unless m#<gpx[\s>]#;
         }
     }
     } # end of local
@@ -2563,16 +2563,17 @@ sub correct_ele { # may update $ele_corr; uses $ele_corr
 ## prepare output header
 
 # compensate for any missing essential start tags
-$HEAD =~ s/(<\??xml.*?>\r?\n?)?\K/<gpx>\n/s unless $HEAD =~ m/<gpx[ >]/;
+$HEAD =~ s/(<\??xml.*?>\r?\n?)?\K/<gpx>\n/s unless $HEAD =~ m/<gpx[\s>]/;
 $HEAD = $HEAD."<trkseg>\n" unless $HEAD =~ m/<trkseg>/;
 $HEAD =~ s/(<trkseg>)/<trk>\n$1/s unless $HEAD =~ m/<trk>/;
 
-$HEAD =~ s|<gpx\K(?=[ >])| version="1.1"|      unless $HEAD =~ m|<gpx.*? version\s*=.*?>|s;
-$HEAD =~ s|<gpx\K(?=[ >])| creator="$TOOL_ID"| unless $HEAD =~ m|<gpx.*? creator\s*=.*?>|s;
+# note that any whitespace, including line breaks, may follow after '<gpx' and between its attributes
+$HEAD =~ s|<gpx\K(?=[\s>])| version="1.1"|      unless $HEAD =~ m|<gpx\b[^>]*\sversion\s*=|;
+$HEAD =~ s|<gpx\K(?=[\s>])| creator="$TOOL_ID"| unless $HEAD =~ m|<gpx\b[^>]*\screator\s*=|;
 
 # declare prefixes that so far are declared only in the header of further input files, as far as used by their points
 foreach my $prefix (sort keys %NAMESPACE) {
-    $HEAD =~ s|<gpx\K(?=[ >])| xmlns:$prefix="$NAMESPACE{$prefix}"|
+    $HEAD =~ s|<gpx\K(?=[\s>])| xmlns:$prefix="$NAMESPACE{$prefix}"|
         unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns:\Q$prefix\E\s*=| || !grep { defined $_ && m|\b\Q$prefix\E:| } @EXT, @WTXT;
 }
 
@@ -2582,9 +2583,9 @@ my ($ext_prefix) = $HEAD =~ m|<gpx\s[^>]*?\bxmlns:([\w.-]+)\s*=\s*(["'])\Q${\EXT
 if (INCLUDE_SPEED && !defined $ext_prefix) {
     $ext_prefix = "x";
     $ext_prefix .= "x" while $HEAD =~ m|<gpx\s[^>]*?\bxmlns:$ext_prefix\s*=|; # already used for another namespace
-    $HEAD =~ s|<gpx\K(?=[ >])| xmlns:$ext_prefix="${\EXT_NAMESPACE}"|;
+    $HEAD =~ s|<gpx\K(?=[\s>])| xmlns:$ext_prefix="${\EXT_NAMESPACE}"|;
 }
-$HEAD =~ s|<gpx\K(?=[ >])| xmlns="${\GPX_NAMESPACE}"| unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns\s*=|;
+$HEAD =~ s|<gpx\K(?=[\s>])| xmlns="${\GPX_NAMESPACE}"| unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns\s*=|;
 
 $HEAD =~ s|<metadata\s*/>|<metadata></metadata>|; # expand self-closing metadata
 $HEAD =~ s|<gpx.*?>\K(\s*)|$1<metadata></metadata>$1|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
@@ -2601,7 +2602,7 @@ if ($HEAD =~ m|(\r?\n?[ \t]*)</metadata>|s) { # match multiple lines with 's' op
       . '" minlon="' . lon_str($min_lon)
       . '" maxlat="' . lat_str($max_lat)
       . '" maxlon="' . lon_str($max_lon) . '"/>';
-    $HEAD =~ s|\r?\n?[ \t]*<bounds .*?/>||sg; # remove any pre-existing bounds entry
+    $HEAD =~ s|\r?\n?[ \t]*<bounds\s.*?/>||sg; # remove any pre-existing bounds entry
     abort("FATAL: cannot add <bounds> to header")
         # insert before any extensions of the metadata, not taking those of the track, which may follow later
         unless $HEAD =~ s|<metadata>((?!</metadata>).)*?\K(\r?\n?[ \t]*<extensions>)|$indent$bounds$2|s

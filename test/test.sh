@@ -21,7 +21,8 @@ echo "### test_route #####################################################"
 # as the first file has no trackpoint, its two routes should be taken as tracks, resulting in two segments,
 # while the route in the second file should be ignored because there is also a track;
 # the first file has no line break before the first route, which should not lead to a Perl warning,
-# and self-closing metadata, which should be filled rather than adding further metadata
+# and self-closing metadata, which should be filled rather than adding further metadata;
+# both files have a line break directly after '<gpx', which must not hinder recognizing this element
 ../gpxconv -lean_stat_wpts test_route.gpx test_route2.gpx >test_route.out 2>test_route.log;
     diff test_route{_reference,}.out;
     diff test_route{_reference,}.log
