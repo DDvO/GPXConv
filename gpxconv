@@ -1158,6 +1158,9 @@ sub read_tracks
             }
         }
 
+        # escape any '>' within attribute values of <gpx>, which XML allows, such that below the first '>' is the end of the tag
+        s#<gpx\K(\s(?:[^>"']++|"[^"]*"|'[^']*')*)(?=>)# $1 =~ s/>/&gt;/gr #e;
+
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
         s#<trk(seg)?\K\s[^>]*(?<!/)(?=>)##sg; # ignore any attributes of <trk> and <trkseg>, which GPX does not allow
         push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;

@@ -22,7 +22,8 @@ echo "### test_route #####################################################"
 # while the route in the second file should be ignored because there is also a track;
 # the first file has no line break before the first route, which should not lead to a Perl warning,
 # and self-closing metadata, which should be filled rather than adding further metadata;
-# both files have a line break directly after '<gpx', which must not hinder recognizing this element
+# both files have a line break directly after '<gpx', which must not hinder recognizing this element,
+# and the first one has a '>' within an attribute value of <gpx>, which must not be taken as the end of the tag
 ../gpxconv -lean_stat_wpts test_route.gpx test_route2.gpx >test_route.out 2>test_route.log;
     diff test_route{_reference,}.out;
     diff test_route{_reference,}.log
