@@ -3,6 +3,9 @@ INFO   : first   segment at <trkpt lat="0.000" lon="0" <ele>0 1970-01-01T00:00:0
 INFO   : end of  segment at <trkpt lat="0.000" lon="0" <ele>0 1970-01-01T00:00:00Z
 INFO   : further segment at <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:01:00Z after a time gap of 0:01:00 h and 0.111 km
 INFO   : last   segment end <trkpt lat="0.001" lon="0" <ele>0 1970-01-01T00:01:00Z
+WARNING: according to its time information, waypoint '
+  <wpt lat="0.002" lon="0"><ele>0</ele><time>1970-01-01T00:00:30Z</time><name>between parts</name></wpt>
+' appears not close to track (interpolated distance = 167 m > 100); it should be approximately at <trkpt lat="0.0005" lon="0" <ele>0
 INFO   : 1 input waypoint not within the time range of any split part, included only in overall output
 INFO   : output 2 points
 

@@ -2079,7 +2079,7 @@ sub check_waypoints {
             && $LAT[$next_i2] == $wlat && $LON[$next_i2] == $wlon && $ELE[$next_i2] eq $wele;
         warning("no trackpoint found at same time or later than waypoint $id; will ".
                 ($i1 < $i2 ? "extrapolate distance from the one before" : "take the difference from the last one"))
-            unless defined $next_i2;
+            unless defined $SEC[$i2] && $SEC[$i2] >= $sec; # only the last trackpoint may have no time or be earlier
 
         # calculate and report distance to nearest trackpoint
         my $diff_sec_i2_i1 = diff_defined($SEC[$i2], $SEC[$i1]);
