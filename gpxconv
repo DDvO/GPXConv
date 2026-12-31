@@ -1229,7 +1229,9 @@ sub read_tracks
             if (m#$/#s) {
                 s#$/##s;    #remove trailing "<trkpt"
             } else {
-                s#^.*</type>\K.*#\n<trkseg>\n#s; #ignore rest of (header-only) file having no trkpt
+                # ignore rest of (header-only) file having no trkpt, such that tracks of further files can be added:
+                # any segments and the end of its first track, or if it has no track, just the end of the file
+                s#<trk>(?:(?!<trkseg|</trk>).)*\K.*#\n<trkseg>\n#s || s#</gpx\s*>.*##s;
             }
             s#[ \t]+(\r?\n)$#$1#s; # remove any trailing spaces on line before
             s#[ \t]*(<trkseg>)#$1#s;

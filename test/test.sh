@@ -27,6 +27,10 @@ echo "### test_route #####################################################"
 ../gpxconv -lean_stat_wpts test_route.gpx test_route2.gpx >test_route.out 2>test_route.log;
     diff test_route{_reference,}.out;
     diff test_route{_reference,}.log
+# if the first file has just waypoints, its end must not be included in the output:
+echo '<gpx><wpt lat="0" lon="0"/></gpx>' >test_no_track.gpx
+[ "$(../gpxconv test_no_track.gpx test_route2.gpx 2>/dev/null | grep -c "</gpx>")" = 1 ] || echo "> wrong number of </gpx>"
+rm -f test_no_track.gpx
 
 echo
 echo "### test, initial pass#############################################"
