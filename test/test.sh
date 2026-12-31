@@ -44,7 +44,8 @@ echo "### test, after three iterations ###################################"
 echo
 echo "### test_minimization ##############################################"
 # the input includes attributes of <trk> and <trkseg>, which GPX does not allow and must be ignored,
-# and extensions of the track but not of the metadata, before which <bounds> and <time> must not be inserted
+# and extensions of the track but not of the metadata, before which <bounds> and <time> must not be inserted;
+# the second segment starts 1 second before the end of the first one, which should be given as a negative time gap
 ../gpxconv -fly -resolution 1 -min_dist 10 -min_angle 10 test_minimization.gpx >test_minimization.out 2>test_minimization.log;
 # invalid values must be rejected:
 ../gpxconv -min_dist 10m  test_minimization.gpx >/dev/null 2>>test_minimization.log;

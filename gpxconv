@@ -479,13 +479,12 @@ sub round_tim { # round to nearest second
 }
 
 sub timediff_str {
-    stacktrace() if !defined $_[1] || $_[1] eq "";
-    my $t = $_[1] + 0.5; # for rounding to nearest second
-    my $s = $t % 60;
-    $t = ($t - $s) / 60;
-    my $m = $t % 60;
-    $t = ($t - $m) / 60;
-    return sprintf($_[0].":%02d:%02d h", $t, $m, $s);
+    my ($hours_format, $timediff) = @_;
+    stacktrace() if !defined $timediff || $timediff eq "";
+    my $sec = nearest(1, $timediff);
+    my $sign = $sec < 0 ? "-" : ""; # negative at start of a segment that goes back in time
+    $sec = abs($sec);
+    return $sign.sprintf("$hours_format:%02d:%02d h", $sec / H2S, $sec / 60 % 60, $sec % 60);
 }
 sub timediff_string { return timediff_str("%d", $_[0]); }
 sub duration_string { # like timediff_string(), adding the number of days if at least 24 hours
