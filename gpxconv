@@ -1663,7 +1663,8 @@ sub merge_tracks
         debug_log "at ".(defined $i ? point_str($i) : "infile EOF")." vs. ".($in_merge < 0 ? "alternative EOF" : point_str($j));
 
         our ($prev_i, $next_i) = (PREV($i), NEXT($i));
-        if (!$skip_point && defined $prev_i && defined $SEC[$prev_i] && defined $sec) {
+        if (!$skip_point && defined $prev_i && defined $SEC[$prev_i] && defined $sec
+            && !$SEG[$i]) { # at segment start, any such inconsistency has already been warned about by read_tracks()
             my $diff_time = $sec - $SEC[$prev_i]; # difference from previous, possibly merged point
             abort_trkpt($i, "before", "negative time difference (-".timediff_string(-$diff_time).")")
                 if $diff_time < 0;
@@ -1673,7 +1674,7 @@ sub merge_tracks
                     if $lat != $LAT[$prev_i] || $lon != $LON[$prev_i];
                 warn_trkpt($i, "point before      ",
                            "has same time but different altitude: $ELE[$prev_i] m")
-                    if $ele != $ELE[$prev_i];
+                    if diff_nonempty($ele, $ELE[$prev_i]); # altitude may be missing at one or both points
             }
         }
 

@@ -1,5 +1,5 @@
 <gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
-<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00000" maxlon="0.00000"/></metadata>
+<metadata><time>1970-01-01T00:00:00Z</time><bounds minlat="0.00000" minlon="0.00000" maxlat="0.00200" maxlon="0.00000"/></metadata>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z start]</name><src>GPXConv</src><sym>▶️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z min altitude = 0 m]</name><src>GPXConv</src><sym>🔽</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max altitude = 0 m]</name><src>GPXConv</src><sym>🔼</sym></wpt>
@@ -7,7 +7,7 @@
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max rolling average descent (slope) = none]</name><src>GPXConv</src><sym>↘️</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max ascent rate = none]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z max descent rate = none]</name><src>GPXConv</src><sym>⏬</sym></wpt>
-<wpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z end; total duration = 0:00:00 h; total length = 0.000 km]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
+<wpt lat="0.00200" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><name>[1970-01-01T00:00:00Z end; total duration = 0:00:00 h; total length = 0.000 km]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>
 GPXConv statistics (not including periods between segments)
@@ -18,7 +18,7 @@ At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling aver
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max rolling average descent (slope) = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max  ascent rate = none
 At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: max descent rate = none
-At lat,lon,ele = 0.00000,0.00000,0 time = 1970-01-01T00:00:00Z: end
+At lat,lon,ele = 0.00200,0.00000,0 time = 1970-01-01T00:00:00Z: end
 0 merged points
 0 points inserted due to time gaps > 1800 seconds
 elevation not corrected
@@ -28,6 +28,9 @@ GPXConv statistics end
 </cmt>
 <trkseg>
 <trkpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+</trkseg>
+<trkseg>
+<trkpt lat="0.00200" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time><src>substituted time</src></trkpt>
 </trkseg>
 </trk>
 </gpx>

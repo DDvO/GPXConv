@@ -170,6 +170,7 @@ echo "### test_smooth_no_movement ########################################"
 
 echo
 echo "### test_merge_missing_time ########################################"
+# the 2nd segment of the regular input gets the end time of the 1st one, which must not lead to an abort due to the different position
 ../gpxconv test_merge_missing_time1.gpx -merge test_merge_missing_time2.gpx >test_merge_missing_time.out 2>test_merge_missing_time.log;
     diff test_merge_missing_time{_reference,}.out;
     diff test_merge_missing_time{_reference,}.log
