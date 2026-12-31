@@ -549,6 +549,10 @@ sub lon_string {
 my $bridge_gap_insert_txt    = "bridging time gap: inserted point";
 my $bridge_gap_duplicate_txt = "bridging time gap: duplicated point ";
 
+# decimal number as defined by XML Schema, so allowing for a leading '+' and a trailing '.', plus an optional exponent,
+# which GPX does not allow but some tools may produce for tiny values, e.g., 9.0E-5
+my $NUMBER = qr/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/;
+
 sub parse_point {
     my $str = $_[0];
     my $is_trkpt = $str =~ m/^<trkpt\s/;
@@ -557,10 +561,10 @@ sub parse_point {
     abort("FATAL: cannot find lat/lon part of point: $_[0]")
         unless $str =~ s#^(<\w+)(\s+(\w+\s*=\s*("[^"]*"|'[^']*')\s*)+)\s*>#$1>#s;
     my $lat_lon_str = $2;
-    if ($lat_lon_str =~ m#\slat\s*=\s*["'](-?\d*(\.\d+)?)["']\s*lon\s*=\s*["'](-?\d*(\.\d+)?)["']#s) {
-        ($lat, $lon) = ($1, $3);
-    } elsif ($lat_lon_str =~ m#\slon\s*=\s*["'](-?\d*(\.\d+)?)["']\s*lat\s*=\s*["'](-?\d*(\.\d+)?)["']#s) {
-        ($lat, $lon) = ($3, $1);
+    if ($lat_lon_str =~ m#\slat\s*=\s*["']($NUMBER?)["']\s*lon\s*=\s*["']($NUMBER?)["']#s) {
+        ($lat, $lon) = ($1, $2);
+    } elsif ($lat_lon_str =~ m#\slon\s*=\s*["']($NUMBER?)["']\s*lat\s*=\s*["']($NUMBER?)["']#s) {
+        ($lat, $lon) = ($2, $1);
     } else {
         abort("FATAL: error parsing lat/lon part '$lat_lon_str' of point: $_[0]");
     }
@@ -571,7 +575,7 @@ sub parse_point {
     if ($str =~ s#[ \t]*(<ele>\s*([^\s<]+)\s*</ele>)\n?##s) { # empty element is treated like missing one
         ($ele_str, my $ele_inner) = ($1, $2);
         abort("FATAL: error parsing elevation value '$ele_inner' in point: $_[0]")
-            unless $ele_inner =~ m/^\s*(-?\d*(\.\d+)?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
+            unless $ele_inner =~ m/^\s*($NUMBER?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
         $ele = $1; # may be empty or 0
         $ele_prec_len = max($ele_prec_len, length((sprintf ELE_PRECISION0, $ele)));
         $ele_full_len = max($ele_full_len, length($ele));
@@ -627,7 +631,7 @@ sub parse_point {
         my ($prefix, $elem, $spd_str, $end_prefix) = ($1 // "", $2, $3, $4 // "");
         abort("FATAL: inconsistent tags '<$prefix$elem>' and '</$end_prefix$elem>' in speed extension of in point: $_[0]") if $prefix ne $end_prefix;
         abort("FATAL: error parsing speed extension value '$spd_str' in point: $_[0]")
-            unless $spd_str =~ m/^\s*(-?\d*(\.\d+)?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
+            unless $spd_str =~ m/^\s*($NUMBER?)(\.\d*)?\s*$/; # ignores any decimals past any second decimal dot, e.g, takes ".12" on ".12.34" input
         # we assume that recorded speed takes altitude into account (i.e., is not just horizontal/lateral speed),
         # see also https://forums.geocaching.com/GC/index.php?/topic/209525-gps-speed-3d-or-2d/
         $spd = $1;
@@ -647,8 +651,8 @@ sub parse_point {
     $ignore = 1 if
         (diff_defined($sec, $begin_sec) // 0) < 0 && ++$num_ignored_before ||
         (diff_defined($sec,   $end_sec) // 0) > 0 && ++$num_ignored_after  ||
-         $max_elem  && $_[0] =~ m#<$max_elem>\s*(-?[\.\d]+)\s*</$max_elem>#s && $1 > $max_elem_limit && ++$num_elem_above ||
-         $min_elem  && $_[0] =~ m#<$min_elem>\s*(-?[\.\d]+)\s*</$min_elem>#s && $1 < $min_elem_limit && ++$num_elem_below ||
+         $max_elem  && $_[0] =~ m#<$max_elem>\s*($NUMBER)\s*</$max_elem>#s && $1 > $max_elem_limit && ++$num_elem_above ||
+         $min_elem  && $_[0] =~ m#<$min_elem>\s*($NUMBER)\s*</$min_elem>#s && $1 < $min_elem_limit && ++$num_elem_below ||
         # silently ignore any point inserted or duplicated by earlier run of this tool:
         ($src =~ m#^($bridge_gap_insert_txt|$bridge_gap_duplicate_txt(after|before))$# && $fix eq "none");
 
@@ -1174,8 +1178,8 @@ sub read_tracks
         $num_pruned_exts  += s#[ \t]*<extensions>.*?</extensions>\n?##sg if $prune_exts;
         if (!$prune_exts && ($min_ext || $max_ext)) {
             s@(<extensions>)(.*?)(</extensions>\n?)@ my ($start, $ext, $end) = ($1, $2, $3);
-                $ext =~ s#(<$min_ext>\s*(-?[\.\d]+)\s*</$min_ext>)#$2 < $min_ext_limit ? ($num_ext_below++, "") : $1#esg if $min_ext;
-                $ext =~ s#(<$max_ext>\s*(-?[\.\d]+)\s*</$max_ext>)#$2 > $max_ext_limit ? ($num_ext_above++, "") : $1#esg if $max_ext;
+                $ext =~ s#(<$min_ext>\s*($NUMBER)\s*</$min_ext>)#$2 < $min_ext_limit ? ($num_ext_below++, "") : $1#esg if $min_ext;
+                $ext =~ s#(<$max_ext>\s*($NUMBER)\s*</$max_ext>)#$2 > $max_ext_limit ? ($num_ext_above++, "") : $1#esg if $max_ext;
                 $ext eq "" ? "" : "$start$ext$end"
             @esg;
         }

@@ -5,7 +5,7 @@
 <trkpt lat="0.0001" lon="0"><ele></ele></trkpt>
 <trkpt lat="0.0005" lon="0"><time>1970-01-01T00:00:05Z</time></trkpt>
 <trkpt lat="0.0007" lon="0"/>
-<trkpt lat='0.0010' lon='0'><ele>20</ele><time>1970-01-01T00:00:20Z</time></trkpt>
+<trkpt lat='1.0E-3' lon='0'><ele>+20.</ele><time>1970-01-01T00:00:20Z</time></trkpt>
 <trkpt lat="0.0012" lon="0"><time>1970-01-01T00:00:26Z</time></trkpt>
 <trkpt
   lat="0.0015" lon="0"><ele>20</ele><time>1970-01-01T00:00:35Z</time></trkpt>

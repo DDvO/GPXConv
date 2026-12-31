@@ -133,7 +133,7 @@ echo "### test_interpolated_time #########################################"
 
 echo
 echo "### test_missing_altitude ##########################################"
-# the input includes a self-closing point, single quotes, and a line break after '<trkpt'
+# the input includes a self-closing point, single quotes, a line break after '<trkpt', and unusual forms of numbers
 ../gpxconv test_missing_altitude.gpx >test_missing_altitude.out 2>test_missing_altitude.log;
     diff test_missing_altitude{_reference,}.out;
     diff test_missing_altitude{_reference,}.log
