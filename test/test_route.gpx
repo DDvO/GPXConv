@@ -1,5 +1,4 @@
-<gpx>
-<rte>
+<gpx><rte>
 <name>test route</name>
 <rtept lat="0.000" lon="0"><ele>0</ele><name>start</name></rtept>
 <rtept lat="0.001" lon="0"/>
