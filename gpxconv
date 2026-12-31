@@ -1115,6 +1115,17 @@ sub collect_namespaces {
     }
 }
 
+# decode the character references in the given XML text as needed for use in CDATA, except for a '>' that would end the CDATA section
+sub decode_text {
+    my $str = $_[0];
+    my %char = (amp => "&", lt => "<", gt => ">", quot => '"', apos => "'");
+    $str =~ s/(?<!\]\])&(?:(amp|lt|gt|quot|apos)|#(\d+)|#x([[:xdigit:]]+));/
+        my $c = defined $1 ? $char{$1} : chr($2 \/\/ hex $3);
+        utf8::encode($c);
+        $c/ge;
+    return $str;
+}
+
 sub read_tracks
 {
     our ($lat, $lon, $ele, $tim, $sec, $spd);
@@ -1171,7 +1182,7 @@ sub read_tracks
 
         # anywhere (in headers, tracks, waypoints, trackpoints, ...):
         s#<trk(seg)?\K\s[^>]*(?<!/)(?=>)##sg; # ignore any attributes of <trk> and <trkseg>, which GPX does not allow
-        push @NAME, $2 if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
+        push @NAME, defined $1 ? $2 : decode_text($2) if m|<metadata>\s*<name>(<!\[CDATA\[)?(.*?)(\]\]>)?</name>|s;
         $num_pruned_cmts  += s#[ \t]*<cmt>.*?</cmt>\n?##sg               if $prune_cmts;
         $num_pruned_descs += s#[ \t]*<desc>.+?</desc>\n?##sg             if PRUNE_DESCS;
         $num_pruned_links += s#[ \t]*<link.*?>.+?</link>\n?##sg          if PRUNE_LINKS;

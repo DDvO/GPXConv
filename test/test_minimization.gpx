@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <gpx>
 <metadata>
-<name><![CDATA[GPXconv minimization test data]]></name>
+<name>GPXconv minimization &amp; pruning test data</name>
 <link href="https://github.com/DDvO/GPXConv">
 <text>GPXconv minimization test data</text>
 </link>

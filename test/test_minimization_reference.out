@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:x="https://github.com/DDvO/GPXConv" creator="GPXConv v2.9.4" version="1.1">
 <metadata>
-<name><![CDATA[GPXconv minimization test data]]></name>
+<name><![CDATA[GPXconv minimization & pruning test data]]></name>
 <link href="https://github.com/DDvO/GPXConv">
 <text>GPXconv minimization test data</text>
 </link>
