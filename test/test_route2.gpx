@@ -1,7 +1,7 @@
 <gpx
 >
 <rte>
-<rtept lat="0.001" lon="0"/>
+<rtept lat="0.001" lon="0"><time>1970-01-01T00:00:00Z</time></rtept>
 </rte>
 <trk>
 <trkseg>

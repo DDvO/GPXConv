@@ -2614,7 +2614,7 @@ if ($HEAD =~ m|(\r?\n?[ \t]*)</metadata>|s) { # match multiple lines with 's' op
 
     if ($min_tim ne "") {
         $min_tim = round_tim($min_tim);
-        $HEAD =~ s|\r?\n?[ \t]*<time>.*?</time>||sg; # remove any pre-existing time entry
+        1 while $HEAD =~ s|^((?!<rte[\s>]).)*?\K\r?\n?[ \t]*<time>.*?</time>||s; # remove any pre-existing time entry, but not of routes
         abort("FATAL: cannot add <time> to header")
             unless $HEAD =~ s|(\r?\n?[ \t]*<keywords>)|$indent<time>$min_tim</time>$1|s
             ||     $HEAD =~ s|(\r?\n?[ \t]*<bounds[ >])|$indent<time>$min_tim</time>$1|s;
@@ -2622,9 +2622,9 @@ if ($HEAD =~ m|(\r?\n?[ \t]*)</metadata>|s) { # match multiple lines with 's' op
 } else {
     abort("FATAL: cannot find </metadata>, which is usually part of header");
 }
-# for readability, make sure that <metadata>, <trk> (with any waypoints added before it), and first <trkpt> start on a new line
+# for readability, make sure that <metadata>, <rte> or <trk> (with any waypoints added before it), and first <trkpt> start on a new line
 $HEAD =~ s/<gpx[^>]*>\K(?=<metadata>)/\n/;
-$HEAD =~ s/(\r?\n)*[ \t]*(?=<trk>)/\n/; # also remove empty lines (after metadata) and indentation before <trk>
+$HEAD =~ s/(\r?\n)*[ \t]*(?=<$_[\s>])/\n/ foreach ("rte", "trk"); # also remove empty lines (after metadata) and indentation before them
 $HEAD =~ s/\s*<trkseg>\s*$/\n<trkseg>\n/;
 
 # statistics must be generated before interpolating, which may shift indexes
@@ -3142,7 +3142,7 @@ sub print_part_close {
     my ($out, $file_name, $p, $head, $wpts) = @_;
     my $stats = $stats_start.$STAT[$p].$final_text.$stats_end;
     $head =~ s/<trk>.*?<cmt>\K/\n$stats\n/s; # prepend stats to track comment
-    print $out ($head =~ s/(<trk>)/$wpts$1/sr); # prepend collected and computed waypoints to track
+    print $out ($head =~ s/(?=<(rte|trk)[\s>])/$wpts/r); # prepend collected and computed waypoints to any routes and track, as GPX requires
 
     # the following three sums are reset only when a point is output, so they cover all points removed since then
     my $recent_dist  = 0; # used only if defined $min_dist

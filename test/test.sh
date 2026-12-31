@@ -31,6 +31,8 @@ echo "### test_route #####################################################"
 echo '<gpx><wpt lat="0" lon="0"/></gpx>' >test_no_track.gpx
 [ "$(../gpxconv test_no_track.gpx test_route2.gpx 2>/dev/null | grep -c "</gpx>")" = 1 ] || echo "> wrong number of </gpx>"
 rm -f test_no_track.gpx
+# any route kept because there is also a track must be placed after the waypoints, and the times of its points must be kept:
+../gpxconv test_route2.gpx 2>/dev/null | grep -E "^<(wpt|rtept) " | tail -1 | grep -q "<rtept.*<time>" || echo "> wrong route"
 
 echo
 echo "### test, initial pass#############################################"
