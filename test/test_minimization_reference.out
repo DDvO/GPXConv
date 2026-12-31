@@ -40,6 +40,7 @@ total moving time          = 0:00:09 h
 total average moving speed = 22.9 km/h
 GPXConv statistics end
 </cmt>
+<extensions><t:color xmlns:t="urn:test">red</t:color></extensions>
 <trkseg>
 <trkpt lat="0.00000" lon="0.00000"><ele>0</ele><time>1970-01-01T00:00:00Z</time></trkpt>
 <trkpt lat="0.00020" lon="0.00003"><ele>0</ele><time>1970-01-01T00:00:02Z</time><src>computed speed</src><extensions><x:kmh>41</x:kmh></extensions></trkpt>

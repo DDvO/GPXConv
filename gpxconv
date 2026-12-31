@@ -2602,7 +2602,8 @@ if ($HEAD =~ m|(\r?\n?[ \t]*)</metadata>|s) { # match multiple lines with 's' op
       . '" maxlon="' . lon_str($max_lon) . '"/>';
     $HEAD =~ s|\r?\n?[ \t]*<bounds .*?/>||sg; # remove any pre-existing bounds entry
     abort("FATAL: cannot add <bounds> to header")
-        unless $HEAD =~ s|(\r?\n?[ \t]*<extensions>)|$indent$bounds$1|s
+        # insert before any extensions of the metadata, not taking those of the track, which may follow later
+        unless $HEAD =~ s|<metadata>((?!</metadata>).)*?\K(\r?\n?[ \t]*<extensions>)|$indent$bounds$2|s
         ||     $HEAD =~ s|(\r?\n?[ \t]*</metadata>)|$indent$bounds$1|s;
 
     if ($min_tim ne "") {
