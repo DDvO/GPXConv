@@ -2618,6 +2618,7 @@ $HEAD =~ s|<gpx\K(?=[\s>])| xmlns="${\GPX_NAMESPACE}"| unless $HEAD =~ m|<gpx\s[
 
 $HEAD =~ s|<metadata\s*/>|<metadata></metadata>|; # expand self-closing metadata
 $HEAD =~ s|<gpx.*?>\K(\s*)|$1<metadata></metadata>$1|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
+$HEAD =~ s#<(metadata|trk)>\s*\K<name\s*/>\s*##g; # remove self-closing names because a name may be added later
 if ($#NAME >= 0) {
     my $names = "<name><![CDATA[".join("\n", @NAME)."]]></name>";
     $HEAD =~ s|<metadata>\s*\K<name>.*?</name>|$names|s # replace any existing name

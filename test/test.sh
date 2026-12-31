@@ -94,6 +94,7 @@ echo
 echo "### test_merge_with_gaps ###########################################"
 # no points should be inserted before the last point because the gap there is longer than one day;
 # the prefix gpxtpx, which is declared only in the header of the second file, should be declared also in the output;
+# the empty name in the metadata of the first file should be replaced;
 # using the same file for input and output:
 cp test_merge_with_gaps1.gpx test_merge_with_gaps.out
 ../gpxconv -smooth test_merge_with_gaps.out -merge test_merge_with_gaps2.gpx -o test_merge_with_gaps.out -lean_stat_wpts 2>test_merge_with_gaps.log;
