@@ -74,6 +74,10 @@ echo "### test_merge #####################################################"
     diff test_merge{_reference,}.log;
     diff test_merge{_reference,}_out_1.gpx;
     diff test_merge{_reference,}_out_2.gpx
+# merging that starts before the last regular point, which gets skipped, and continues after it must be counted as just one section:
+echo '<trkpt lat="0" lon="1"><ele>1</ele><time>2000-01-01T23:02:00Z</time></trkpt>
+<trkpt lat="0" lon="1"><ele>3</ele><time>2000-01-01T23:11:00Z</time></trkpt>' |
+    ../gpxconv -begin 2000-01-01T23:02:00Z -merge test_merge2.gpx 2>&1 >/dev/null | grep -q "^1 section merged" || echo "> wrong number of sections"
 # the 2nd day must be recognized also if the points just before it have no time:
 ../gpxconv -days -tz 0 -split test_days test.gpx 2>&1 >/dev/null | grep -q "^number of days  *= 2$" || echo "> wrong number of days"
 # the file for the 1st day must contain all of its segments:

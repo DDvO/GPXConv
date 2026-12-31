@@ -1826,7 +1826,7 @@ sub merge_tracks
                 $num_merged_points++;
                 if ($infile_EOF == 1) {
                     $infile_EOF = 2;
-                    $num_merges++;
+                    $num_merges++ unless $skip_point; # else the last regular point was skipped, so continuing the same section
                     my $inserted = $PART_END_INDEX[$all];
                     info_trkpt($inserted, "$start_merge after end of regular input;   first point at", "") unless $skip_point;
                     $FLG[$inserted] |= START_MERGE unless $skip_point;
