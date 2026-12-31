@@ -2897,14 +2897,17 @@ for (my $p = 0; $p <= $#PHASE_END_INDEX; $p++) {
     my $duration = $PHASE_DURATION[$p];
     $Len .= "; duration = " . timediff_string($duration) if $duration;
     my $max_spd_idx = $PHASE_MAX_SPD_INDEX[$p];
+    # leaving out average values if they are unknown because time is missing at the start or end of the phase
     my $Spd = phase_text($p)
-        . "max speed =  ".spd_full($SPD[$max_spd_idx])." km/h; "
-        . "avg speed  = ".spd_full($PHASE_SPD[    $p])." km/h"
+        .  "max speed =  ".spd_full($SPD[$max_spd_idx])." km/h"
+        .($PHASE_SPD[$p] eq "" ? "" :
+        "; avg speed  = ".spd_full($PHASE_SPD[    $p])." km/h")
         if defined $max_spd_idx;
     my $max_rate_idx = $PHASE_MAX_RATE_INDEX[$p];
     my $Rate = phase_text($p)
-        . "max rate  =" . (sprintf RAT_PRECISION2, $PHASE_MAX_RATE[$p]) . "  m/h; "
-        . "avg rate   =" . (sprintf RAT_PRECISION, $PHASE_RATE    [$p]) . "  m/h"
+        .  "max rate  =" . (sprintf RAT_PRECISION2, $PHASE_MAX_RATE[$p]) . "  m/h"
+        .($PHASE_RATE[$p] eq "" ? "" :
+        "; avg rate   =" . (sprintf RAT_PRECISION,  $PHASE_RATE    [$p]) . "  m/h")
         if defined $max_rate_idx;
     add_stat_point($PHASE_END_INDEX     [$p], $Len );
     add_stat_point($PHASE_MAX_SPD_INDEX [$p], $Spd ) if defined $max_spd_idx;

@@ -100,6 +100,11 @@ echo "### test_merge_phases ##############################################"
 ../gpxconv -cycle -phases test_merge_phases1.gpx -merge test_merge_phases2.gpx >test_merge_phases.out 2>test_merge_phases.log;
     diff test_merge_phases{_reference,}.out;
     diff test_merge_phases{_reference,}.log
+# for a phase starting without a time, no average speed and rate should be given because they are unknown:
+echo '<trkpt lat="0.000" lon="0"><ele>0</ele></trkpt>
+<trkpt lat="0.001" lon="0"><ele>20</ele><time>1970-01-01T00:00:00Z</time></trkpt>
+<trkpt lat="0.002" lon="0"><ele>40</ele><time>1970-01-01T00:00:30Z</time></trkpt>' |
+    ../gpxconv -cycle -phases 2>&1 >/dev/null | grep "1st max.*avg" | sed "s/^/> /"
 
 echo
 echo "### test_distance ##################################################"
