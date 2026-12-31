@@ -24,6 +24,7 @@
 <wpt lat="0.00100" lon="0.00000"><ele>0</ele><time>1970-01-01T00:01:00Z</time><name>[1970-01-01T00:01:00Z segment 2 max ascent rate = none]</name><src>GPXConv</src><sym>⏫</sym></wpt>
 <wpt lat="0.00100" lon="0.00000"><ele>0</ele><time>1970-01-01T00:01:00Z</time><name>[1970-01-01T00:01:00Z segment 2 max descent rate = none]</name><src>GPXConv</src><sym>⏬</sym></wpt>
 <wpt lat="0.00101" lon="0.00000"><ele>0</ele><time>1970-01-01T00:01:00Z</time><name>[1970-01-01T00:01:00Z segment 2 end; duration = 0:00:00 h; length = 0.000 km]</name><src>GPXConv</src><sym>🈁</sym></wpt>
+<wpt lat="0.00050" lon="0.00000"><ele>0</ele>                                 <name>[WARNING: according to its time information, waypoint 'between parts' appears not close to track (interpolated distance = 167 m > 100); it should be approximately here]</name><src>GPXConv</src></wpt>
 <wpt lat="0.00100" lon="0.00000"><ele>0</ele><time>1970-01-01T00:01:00Z</time><name>[1970-01-01T00:01:00Z end; gross duration = 0:01:00 h including periods between segments; total duration = 0:00:00 h; total length = 0.000 km]</name><src>GPXConv</src><sym>⏹️</sym></wpt>
 <trk>
 <cmt>

@@ -710,9 +710,13 @@ sub print_trkpt {
     $head =~ s/(.*):\s*$/$1/ ||
     $head =~ s/the( most recently merged)$/this$1 point/ ||
     $head =~ s/(skipping) (regular)$/$1 this $2 point/ ||
+    $head =~ s/(should be approximately) at$/$1 here/ ||
     $head =~ m/(start|end)\s*$/ ||
     $head =~ s/ at$// ||
     $head =~ s/$/ this point/;
+    # replace any waypoint included in the message by its name because the name of a waypoint must not contain further elements
+    $head =~ s#'\s*<wpt\s.*?(?:<name>(.*?)</name>.*?)?</wpt>\s*'# defined $1 ? "'$1'" : "without name" #es;
+    $tim = "" if $tim eq "NO"; # used for not printing the time
     $tail = "" unless $tail; # enforce output also in case $lean_stat_wpts
     add_stat_wpt($i, $head, $tail, undef, $lat, $lon, $ele, $tim, $sec) if $head =~ m|^INFO:|    && $info_wpts;
     add_stat_wpt($i, $head, $tail, undef, $lat, $lon, $ele, $tim, $sec) if $head =~ m|^WARNING:| && $warn_wpts;

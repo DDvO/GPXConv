@@ -183,8 +183,9 @@ echo "### test_merge_same_position #######################################"
 echo
 echo "### test_split #####################################################"
 # there is no 3rd segment, so this should give just two parts;
-# the 1st waypoint is not close to the track, but there is a later trackpoint, so no warning should be given that there is none:
-../gpxconv -segs 1..3 -split test_split_out test_split.gpx >test_split.out 2>test_split.log;
+# the 1st waypoint is not close to the track, but there is a later trackpoint, so no warning should be given that there is none;
+# the warning on its distance should be given also as a waypoint, which should mention just its name and not have a time:
+../gpxconv -warn_wpts -segs 1..3 -split test_split_out test_split.gpx >test_split.out 2>test_split.log;
     diff test_split{_reference,}.out;
     diff test_split{_reference,}.log;
     diff test_split{_reference,}_out_1.gpx;
