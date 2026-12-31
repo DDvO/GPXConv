@@ -2065,17 +2065,19 @@ sub check_waypoints {
     my $i2 = $PART_START_INDEX[$all]; # first trackpoint at or just after the time of the current waypoint, or the last one if there is none
     my $i1; # most recent trackpoint having time info, otherwise undefined; ulimately becomes same as $i2 if no such trackpoint exists
     my $prev_sec; # time of the waypoint for which $i1 and $i2 have been determined before
+    my $curr_j;
     for (my $j = 0; $j <= $#WSEC; $j++) {
         my $id = $WSTR[$j];
         next unless defined $id; # just info/warning wpt
+        (my $prev_j, $curr_j) = ($curr_j, $j); # $prev_j is index of previous input waypoint, skipping any info/warning wpts in between
         my $sec = $WSEC[$j];
         unless (defined $sec && $sec) {
             warning("waypoint $id does not have time information; skipping proximity check")
                 unless $id =~ m/\[(INFO|WARNING): /;
             next;
         }
-        if ($j > 0 && !($WSTR[$j] =~ m|<src>GPXConv</src>|) && (diff_defined($sec, $WSEC[$j - 1]) // 0) < 0) {
-            warning("waypoint $id has earlier time than the waypoint found before: $WSTR[$j - 1]");
+        if (defined $prev_j && !($id =~ m|<src>GPXConv</src>|) && (diff_defined($sec, $WSEC[$prev_j]) // 0) < 0) {
+            warning("waypoint $id has earlier time than the waypoint found before: $WSTR[$prev_j]");
         }
         if ($#TIM < 0) { # can not happen due to above check
             warning("no trackpoint found for checking waypoints");

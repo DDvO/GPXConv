@@ -15,6 +15,11 @@ echo "### test_minimal ###################################################"
     diff test_minimal_merge{_reference,}.log
 #   diff test_minimal{,_merge}_reference.out
 #   diff test_minimal{,_merge}_reference.log
+# with -info_wpts, there must be no Perl warning on waypoints not being in time order:
+echo '<wpt lat="0" lon="0"><time>1970-01-01T00:00:10Z</time></wpt>
+<wpt lat="0" lon="0"><time>1970-01-01T00:00:05Z</time></wpt>
+<trkpt lat="0" lon="0"><time>1970-01-01T00:00:10Z</time></trkpt>' |
+    ../gpxconv -info_wpts 2>&1 >/dev/null | grep "^Use of uninit" | sed "s/^/> /"
 
 echo
 echo "### test_route #####################################################"
