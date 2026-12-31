@@ -2586,6 +2586,7 @@ if (INCLUDE_SPEED && !defined $ext_prefix) {
 }
 $HEAD =~ s|<gpx\K(?=[ >])| xmlns="${\GPX_NAMESPACE}"| unless $HEAD =~ m|<gpx\s[^>]*?\bxmlns\s*=|;
 
+$HEAD =~ s|<metadata\s*/>|<metadata></metadata>|; # expand self-closing metadata
 $HEAD =~ s|<gpx.*?>\K(\s*)|$1<metadata></metadata>$1|s unless $HEAD =~ m|<gpx.*?>\s*<metadata>.*?</metadata>|s;
 if ($#NAME >= 0) {
     my $names = "<name><![CDATA[".join("\n", @NAME)."]]></name>";
