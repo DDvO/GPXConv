@@ -65,7 +65,10 @@ echo "### test_merge #####################################################"
     diff test_merge{_reference,}_out_1.gpx;
     diff test_merge{_reference,}_out_2.gpx
 # the 2nd day must be recognized also if the points just before it have no time:
-../gpxconv -days -tz 0 test.gpx 2>&1 >/dev/null | grep -q "^number of days  *= 2$" || echo "> wrong number of days"
+../gpxconv -days -tz 0 -split test_days test.gpx 2>&1 >/dev/null | grep -q "^number of days  *= 2$" || echo "> wrong number of days"
+# the file for the 1st day must contain all of its segments:
+[ "$(grep -c "^<trkseg>" test_days_1.gpx)" = 5 ] || echo "> wrong number of segments in 1st day"
+rm -f test_days_[12].gpx
 
 echo
 echo "### test_merge_with_gaps ###########################################"

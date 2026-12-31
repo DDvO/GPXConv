@@ -3189,7 +3189,7 @@ sub print_part_close {
         }
         $cmt = carry_over_ignored_count($num_ignored, $cmt) if $num_ignored;
         $num_ignored = 0;
-        print_point($out, $p == $all && defined PREV($i) && $SEG[$i], $LAT[$i], $LON[$i],
+        print_point($out, $i != $PART_START_INDEX[$p] && $SEG[$i], $LAT[$i], $LON[$i],
                     correct_ele(-1, $i), $TIM[$i], $cmt, $SRC[$i], $FIX[$i],$EXT[$i]);
         $num_points_output++;
         last if $i == $PART_END_INDEX[$p];
