@@ -328,7 +328,7 @@ my $min_lon, my $max_lon; # while collecting, may exceed the range -180..180 on 
 my $lon_shift = 0; # multiple of 360 degrees to add to longitudes such that they do not jump on crossing the 180 degree meridian
 
 my ($min_sec, $max_sec);
-my ($min_tim, $max_tim) = ("", ""); # $max_tim is not really used
+my $min_tim = "";
 
 my ($tz, $sec_offset);
 my ($segs, $days);
@@ -2353,8 +2353,11 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
     } else {
         $part_start_sec = $part_end_sec = $SEC[$i] unless defined $part_start_sec;
     }
-    # preliminary values are updated on each iteration:
-    $part_end_sec = $SEC[$i] if defined $SEC[$i];
+    # preliminary values are updated on each iteration, where also within a day, time may go back at the start of a segment:
+    if (defined $sec) {
+        $part_start_sec = $sec if $sec < $part_start_sec;
+        $part_end_sec   = $sec if $sec > $part_end_sec;
+    }
     if (defined $part) {
         $PART_END_INDEX[$part] = $i;
         $DURATION[$part] = diff_defined($part_end_sec, $part_start_sec);
@@ -2471,11 +2474,10 @@ for (my $pos = 0, my $direction, my $prev_sec, my $timediff,
     my $shifted_lon = $lon + $lon_shift;
     $min_lon = $shifted_lon if !(defined $prev_i) || $min_lon > $shifted_lon;
     $max_lon = $shifted_lon if !(defined $prev_i) || $max_lon < $shifted_lon;
-    # calculate min and max tim/sec values rather efficiently asumming ascending order:
-    $min_tim = $tim if $min_tim eq ""   ; # || defined $sec && $sec < $min_sec;
-    $min_sec = $sec if !defined $min_sec; # || defined $sec && $sec < $min_sec;
-    $max_tim = $tim if $tim ne ""  ; # if $max_tim eq ""    || defined $sec && $sec > $max_sec;
-    $max_sec = $sec if defined $sec; # if !defined $max_sec || defined $sec && $sec > $max_sec;
+    if (defined $sec) { # not assuming ascending order because time may go back at the start of a segment
+        ($min_sec, $min_tim) = ($sec, $tim) if !defined $min_sec || $sec < $min_sec;
+        $max_sec = $sec                     if !defined $max_sec || $sec > $max_sec;
+    }
     sub set_min_or_max {
         my ($M, $M_IDX, $val, $i, $all, $part, $min) = @_;
         ($$M[$all ], $$M_IDX[$all ]) = ($val , $i) if !defined $$M[$all ] || ($min ? $val < $$M[$all ] : $val > $$M[$all ]);
