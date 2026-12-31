@@ -31,13 +31,25 @@ sub epoch_to_str {
     # return sprintf("%04d-%02d-%02dT%02d:%02d:%02dZ", $tm->year+1900, $tm->mon+1, $tm->mday, $tm->hour, $tm->min, $tm->sec);
 }
 
+sub escape_text { # escape characters not allowed in XML text
+    return $_[0] =~ s/&/&amp;/gr =~ s/</&lt;/gr;
+}
+sub html_to_xml { # adapt HTML text, where XML knows only five of the named character references
+    return $_[0] =~ s/&nbsp;/ /gr =~ s/&(?!(amp|lt|gt|quot|apos|#\d+|#x[[:xdigit:]]+);)/&amp;/gr;
+}
+
+my $num_files = 0;
 $/ = "<tr><th>";
 while (<>) {
     if (m|<b>From:([\d-]+) ([\d:]+)|) { # ignoring " &nbsp;To.([\d-]+) ([\d:]+)</b>"
+        if ($num_files++) { # on further files, just start a further track because there must be only one header
+            print STDOUT "  </trkseg>\n</trk>\n<trk>\n  <trkseg>\n";
+            next;
+        }
         my $time = "    <time>$1T$2</time>";
-        my $name = "    <name>$ARGV</name>\n";
+        my $name = "    <name>".escape_text($ARGV)."</name>\n";
         my $desc = "";
-        $desc = "    <desc>$1</desc>\n" if m|<span[^>]*>([^<]+)</span>|;
+        $desc = "    <desc>".html_to_xml($1)."</desc>\n" if m|<span[^>]*>([^<]+)</span>|;
         print STDOUT '<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <gpx xmlns:x="https://github.com/DDvO/GPXConv" version="1.1" creator="mytkstar.net and html2gpx" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
